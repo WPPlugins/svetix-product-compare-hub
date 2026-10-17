@@ -1,0 +1,1374 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Product Compare Hub\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: pcx-i18n\n"
+
+msgid "\"Back to catalog\" page"
+msgstr "Pagina \"Torna al catalogo\""
+
+msgid "%d sample products removed."
+msgstr "%d prodotti di esempio rimossi."
+
+msgid "(fixed comparison)"
+msgstr "(confronto fisso)"
+
+msgid "(language flags)"
+msgstr "(bandierine lingua)"
+
+msgid "(one product)"
+msgstr "(un solo prodotto)"
+
+msgid "+ %d more"
+msgstr "+ %d altre"
+
+msgid "+ Add attribute"
+msgstr "+ Aggiungi attributo"
+
+msgid "+ Add color"
+msgstr "+ Aggiungi colore"
+
+msgid "+ Add group"
+msgstr "+ Aggiungi gruppo"
+
+msgid "+ Add term"
+msgstr "+ Aggiungi voce"
+
+msgid "0 = show all products on one page."
+msgstr "0 = mostra tutti i prodotti in un'unica pagina."
+
+msgid "5G"
+msgstr "5G"
+
+msgid "A comparison bar: pick up to 6 products and compare them side by side (optionally showing only the differences)."
+msgstr "Una barra di confronto: scegli fino a 6 prodotti e confrontali fianco a fianco (a scelta mostrando solo le differenze)."
+
+msgid "A product page with gallery, colour switch, lightbox, full spec sheet grouped by attribute group, highlights and related products."
+msgstr "Una pagina prodotto con galleria, cambio colore, lightbox, scheda tecnica completa divisa per gruppi, punti di forza e prodotti correlati."
+
+msgid "A ready-made theme sets every color at once (background, text, accent gradient). \"Custom\" uses the three accent colors below on a light background."
+msgstr "Un tema pronto imposta tutti i colori insieme (sfondo, testo, gradiente accento). \"Personalizzato\" usa i tre colori accento qui sotto su sfondo chiaro."
+
+msgid "A screen technology where every pixel emits its own light. It delivers true blacks, vivid colors and high contrast, and saves energy when showing dark content. LCD/IPS screens use a backlight instead."
+msgstr "Tecnologia di schermo in cui ogni pixel emette luce propria. Offre neri assoluti, colori vivaci e alto contrasto, e consuma meno con i contenuti scuri. Gli schermi LCD/IPS usano invece una retroilluminazione."
+
+msgid "Abyss"
+msgstr "Abisso"
+
+msgid "Accent colors (custom theme)"
+msgstr "Colori accento (tema personalizzato)"
+
+msgid "Active"
+msgstr "Attiva"
+
+msgid "Active noise cancelling"
+msgstr "Cancellazione attiva del rumore"
+
+msgid "Active noise cancelling (ANC)"
+msgstr "Cancellazione attiva del rumore (ANC)"
+
+msgid "Add every color (or variant) with its hex code and gallery images. The first image of each color is the main image shown when that color is selected. Products without colors simply use the main image / featured image."
+msgstr "Aggiungi ogni colore (o variante) con il suo codice esadecimale e le immagini della galleria. La prima immagine di ogni colore è quella principale mostrata quando quel colore è selezionato. I prodotti senza colori usano semplicemente l'immagine principale / in evidenza."
+
+msgid "Add new"
+msgstr "Aggiungi nuovo"
+
+msgid "Add new brand"
+msgstr "Aggiungi nuova marca"
+
+msgid "Add new category"
+msgstr "Aggiungi nuova categoria"
+
+msgid "Add new product"
+msgstr "Aggiungi nuovo prodotto"
+
+msgid "Add products (with brand, category, description, colors and images)."
+msgstr "Aggiungi i prodotti (con marca, categoria, descrizione, colori e immagini)."
+
+msgid "Add this catalog to your home screen: it opens like an app, full screen."
+msgstr "Aggiungi questo catalogo alla schermata Home: si apre come un’app, a tutto schermo."
+
+msgid "Add to comparison"
+msgstr "Aggiungi al confronto"
+
+msgid "Add your products"
+msgstr "Aggiungi i tuoi prodotti"
+
+msgid "Alignment"
+msgstr "Allineamento"
+
+msgid "All brands"
+msgstr "Tutte le marche"
+
+msgid "All categories"
+msgstr "Tutte le categorie"
+
+msgid "All plugin texts (buttons, filters, comparison, glossary popups, admin screens) and the names of the default attribute groups, attributes and glossary entries. Names you type yourself and the content of your products are shown as you wrote them."
+msgstr "Tutti i testi del plugin (pulsanti, filtri, confronto, popup del glossario, schermate admin) e i nomi dei gruppi, attributi e voci di glossario predefiniti. I nomi che scrivi tu e il contenuto dei tuoi prodotti vengono mostrati come li hai scritti."
+
+msgid "All products"
+msgstr "Tutti i prodotti"
+
+msgid "All products in one list. To use this order on the site choose \"Custom\" under \"Catalog order\" in Settings."
+msgstr "Tutti i prodotti in un unico elenco. Per usare questo ordine sul sito scegli \"Personalizzato\" alla voce \"Ordine catalogo\" nelle Impostazioni."
+
+msgid "Also drives the catalog order: newest products first. Products without a date are shown last."
+msgstr "Determina anche l'ordine del catalogo: prodotti più recenti prima. I prodotti senza data vengono mostrati in fondo."
+
+msgid "An IP code such as IP67 or IP68 describes protection against dust (first digit) and water (second digit). Higher digits mean better protection, for example against immersion in fresh water."
+msgstr "Un codice IP come IP67 o IP68 descrive la protezione contro la polvere (prima cifra) e l'acqua (seconda cifra). Cifre più alte significano protezione maggiore, per esempio contro l'immersione in acqua dolce."
+
+msgid "App icon"
+msgstr "Icona dell’app"
+
+msgid "App installed ✓"
+msgstr "App installata ✓"
+
+msgid "App name"
+msgstr "Nome dell’app"
+
+msgid "Applies to the \"Brand\" filter and to the grouping of the \"Product\" dropdown. New brands appear at the end until you move them."
+msgstr "Vale per il filtro \"Marca\" e per il raggruppamento della tendina \"Prodotto\". Le nuove marche compaiono in fondo finché non le sposti."
+
+msgid "April"
+msgstr "Aprile"
+
+msgid "Attributes"
+msgstr "Attributi"
+
+msgid "Attributes (spec sheet)"
+msgstr "Attributi (scheda tecnica)"
+
+msgid "Attributes saved. Product edit screens, spec sheets, filters and the comparison table now follow the new structure."
+msgstr "Attributi salvati. Le schede di modifica dei prodotti, le schede tecniche, i filtri e la tabella di confronto seguono ora la nuova struttura."
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Audio codec"
+msgstr "Codec audio"
+
+msgid "Audio codecs"
+msgstr "Codec audio"
+
+msgid "August"
+msgstr "Agosto"
+
+msgid "Available colors"
+msgstr "Colori disponibili"
+
+msgid "Back to catalog"
+msgstr "Torna al catalogo"
+
+msgid "Back to the demo page"
+msgstr "Torna alla pagina demo"
+
+msgid "Background behind the main image"
+msgstr "Sfondo dietro l'immagine principale"
+
+msgid "Badge on the catalog card"
+msgstr "Etichetta sulla card del catalogo"
+
+msgid "Battery"
+msgstr "Batteria"
+
+msgid "Battery & charging"
+msgstr "Batteria e ricarica"
+
+msgid "Battery capacity"
+msgstr "Capacità batteria"
+
+msgid "Battery capacity is measured in mAh (milliampere-hours): a higher number means more energy stored. Real battery life also depends on the screen, processor and how the product is used."
+msgstr "La capacità della batteria si misura in mAh (milliampere-ora): un numero più alto significa più energia immagazzinata. L'autonomia reale dipende anche da schermo, processore e uso del prodotto."
+
+msgid "Battery life"
+msgstr "Autonomia"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Box / package"
+msgstr "Scatola / confezione"
+
+msgid "Brand"
+msgstr "Marca"
+
+msgid "Brand order"
+msgstr "Ordine delle marche"
+
+msgid "Brands"
+msgstr "Marche"
+
+msgid "Brands and categories"
+msgstr "Marche e categorie"
+
+msgid "Buy a license"
+msgstr "Acquista una licenza"
+
+msgid "Camera"
+msgstr "Fotocamera"
+
+msgid "Card"
+msgstr "Card"
+
+msgid "Catalog"
+msgstr "Catalogo"
+
+msgid "Catalog order"
+msgstr "Ordine catalogo"
+
+msgid "Catalog, filters and side-by-side product comparison."
+msgstr "Catalogo, filtri e confronto prodotti fianco a fianco."
+
+msgid "Categories"
+msgstr "Categorie"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Center"
+msgstr "Centro"
+
+msgid "Charging"
+msgstr "Ricarica"
+
+msgid "Charging at a higher power (measured in watts, W) to fill the battery faster. The charger must support the same standard to reach the maximum speed."
+msgstr "Ricarica a potenza più alta (misurata in watt, W) per riempire la batteria più in fretta. Il caricatore deve supportare lo stesso standard per raggiungere la velocità massima."
+
+msgid "Charging by placing the device on a compatible pad, without plugging in a cable (usually the Qi standard). Slower than wired charging but more convenient."
+msgstr "Ricarica appoggiando il dispositivo su una base compatibile, senza cavo (di solito standard Qi). Più lenta della ricarica via cavo ma più comoda."
+
+msgid "Chip / performance"
+msgstr "Chip / prestazioni"
+
+msgid "Choose a color"
+msgstr "Scegli un colore"
+
+msgid "Choose image"
+msgstr "Scegli immagine"
+
+msgid "Clean — neutral background with a thin gradient frame"
+msgstr "Pulito — sfondo neutro con sottile cornice sfumata"
+
+msgid "Clear"
+msgstr "Svuota"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Color name, e.g. Midnight Blue"
+msgstr "Nome del colore, es. Blu notte"
+
+msgid "Color theme"
+msgstr "Tema colori"
+
+msgid "Color:"
+msgstr "Colore:"
+
+msgid "Colored glow (classic look)"
+msgstr "Alone colorato (aspetto classico)"
+
+msgid "Colors"
+msgstr "Colori"
+
+msgid "Colors / variants and image gallery"
+msgstr "Colori / varianti e galleria immagini"
+
+msgid "Colours and images"
+msgstr "Colori e immagini"
+
+msgid "Compare"
+msgstr "Confronta"
+
+msgid "Compare Hub"
+msgstr "Compare Hub"
+
+msgid "Compare now"
+msgstr "Confronta ora"
+
+msgid "Comparison"
+msgstr "Confronto"
+
+msgid "Connectivity"
+msgstr "Connettività"
+
+msgid "Coral"
+msgstr "Corallo"
+
+msgid "Could not save, please try again."
+msgstr "Salvataggio non riuscito, riprova."
+
+msgid "Create a page and insert the shortcode"
+msgstr "Crea una pagina e inserisci lo shortcode"
+
+msgid "Custom (accent colors below)"
+msgstr "Personalizzato (colori accento qui sotto)"
+
+msgid "Custom (drag & drop in \"Catalog order\")"
+msgstr "Personalizzato (trascinamento in \"Ordine catalogo\")"
+
+msgid "Custom width (px)"
+msgstr "Larghezza personalizzata (px)"
+
+msgid "Custom — I set the maximum width"
+msgstr "Personalizzata — imposto io la larghezza massima"
+
+msgid "DEMO"
+msgstr "DEMO"
+
+msgid "DEMO — admin area of Product Compare Hub"
+msgstr "DEMO — area admin di Product Compare Hub"
+
+msgid "Dark"
+msgstr "Scuri"
+
+msgid "Dark contrast bar"
+msgstr "Barra scura a contrasto"
+
+msgid "Data resets every 5 minutes (next reset in about %d min)."
+msgstr "I dati si azzerano ogni 5 minuti (prossimo azzeramento tra circa %d min)."
+
+msgid "Date added (last added first)"
+msgstr "Data di inserimento (ultimi aggiunti prima)"
+
+msgid "December"
+msgstr "Dicembre"
+
+msgid "Default flag"
+msgstr "Bandiera predefinita"
+
+msgid "Default language"
+msgstr "Lingua predefinita"
+
+msgid "Define the attributes"
+msgstr "Definisci gli attributi"
+
+msgid "Define the attributes of your products in %s (groups such as Display, Performance…; each attribute can be filterable and/or shown on the catalog card)."
+msgstr "Definisci gli attributi dei tuoi prodotti in %s (gruppi come Display, Prestazioni…; ogni attributo può essere filtrabile e/o mostrato nella card del catalogo)."
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Design & durability"
+msgstr "Design e resistenza"
+
+msgid "Design / durability"
+msgstr "Design / resistenza"
+
+msgid "Dimensions"
+msgstr "Dimensioni"
+
+msgid "Display"
+msgstr "Display"
+
+msgid "Drag brands and products to choose their order. Every move is saved immediately."
+msgstr "Trascina marche e prodotti per scegliere il loro ordine. Ogni spostamento viene salvato subito."
+
+msgid "Eco / materials"
+msgstr "Eco / materiali"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "Edit brand"
+msgstr "Modifica marca"
+
+msgid "Edit category"
+msgstr "Modifica categoria"
+
+msgid "Edit product"
+msgstr "Modifica prodotto"
+
+msgid "Edit the test page (shortcodes)"
+msgstr "Modifica la pagina di prova (shortcode)"
+
+msgid "Emerald"
+msgstr "Smeraldo"
+
+msgid "Enable the installable web app"
+msgstr "Attiva la web app installabile"
+
+msgid "Enlarge image"
+msgstr "Ingrandisci immagine"
+
+msgid "Enlarged image"
+msgstr "Immagine ingrandita"
+
+msgid "Every product also gets its own page automatically."
+msgstr "Ogni prodotto ha inoltre automaticamente la propria pagina."
+
+msgid "Everything on this page is the real plugin: search, filter and compare the sample products, then open the admin area — no password needed — to add or delete products, change attributes, glossary, colours and languages."
+msgstr "Tutto ciò che vedi in questa pagina è il plugin reale: cerca, filtra e confronta i prodotti di esempio, poi apri l’area admin — senza password — per aggiungere o eliminare prodotti, cambiare attributi, glossario, colori e lingue."
+
+msgid "Explanation shown in the popup"
+msgstr "Spiegazione mostrata nel popup"
+
+msgid "Extra large (130%)"
+msgstr "Molto grande (130%)"
+
+msgid "Fade in"
+msgstr "Dissolvenza"
+
+msgid "Fast charging"
+msgstr "Ricarica rapida"
+
+msgid "Features"
+msgstr "Funzioni"
+
+msgid "February"
+msgstr "Febbraio"
+
+msgid "Filter"
+msgstr "Filtro"
+
+msgid "Filter index rebuilt."
+msgstr "Indice dei filtri ricostruito."
+
+msgid "Filters"
+msgstr "Filtri"
+
+msgid "Fit the theme — no limit, follows the space given by the theme"
+msgstr "Adatta al tema — nessun limite, segue lo spazio dato dal tema"
+
+msgid "Fixed comparison"
+msgstr "Confronto fisso"
+
+msgid "Flags + language name"
+msgstr "Bandiere + nome della lingua"
+
+msgid "Flags only"
+msgstr "Solo bandiere"
+
+msgid "Floating glass — blurred effect"
+msgstr "Vetro flottante — effetto sfocato"
+
+msgid "Follow the WordPress site language (English if not available)"
+msgstr "Segui la lingua del sito WordPress (inglese se non disponibile)"
+
+msgid "For a custom order (and the order of brands in the filter) go to %s and drag the items."
+msgstr "Per un ordine personalizzato (e per l'ordine delle marche nel filtro) vai su %s e trascina gli elementi."
+
+msgid "Forest"
+msgstr "Foresta"
+
+msgid "Free text. Leave empty to hide the price everywhere."
+msgstr "Testo libero. Lascia vuoto per non mostrare il prezzo da nessuna parte."
+
+msgid "Full catalog"
+msgstr "Catalogo completo"
+
+msgid "Full specifications"
+msgstr "Scheda tecnica completa"
+
+msgid "Full width — edge to edge"
+msgstr "Larghezza intera — da bordo a bordo"
+
+msgid "General information"
+msgstr "Informazioni generali"
+
+msgid "Generated icon"
+msgstr "Icona generata"
+
+msgid "Glass — blurred background"
+msgstr "Vetro — sfondo sfocato"
+
+msgid "Glossary"
+msgstr "Glossario"
+
+msgid "Glossary term"
+msgstr "Voce di glossario"
+
+msgid "Glossary updated."
+msgstr "Glossario aggiornato."
+
+msgid "Glow behind the image"
+msgstr "Alone dietro l'immagine"
+
+msgid "Go to %s. Attributes are organised in groups (for example Display, Performance, Battery). For each attribute choose the type — text, number with unit, list of values, yes/no or long text — and tick \"Filter\" to offer it as a catalog filter and \"Card\" to show it on the product card. Drag groups and attributes to reorder them. A default set is already there: rename, remove or extend it."
+msgstr "Vai in %s. Gli attributi sono organizzati in gruppi (per esempio Display, Prestazioni, Batteria). Per ogni attributo scegli il tipo — testo, numero con unità, elenco di valori, sì/no o testo lungo — e spunta \"Filtro\" per offrirlo come filtro del catalogo e \"Scheda\" per mostrarlo sulla scheda prodotto. Trascina gruppi e attributi per riordinarli. Un set predefinito è già presente: rinominalo, riducilo o ampliàlo."
+
+msgid "Google Fonts"
+msgstr "Google Fonts"
+
+msgid "Gradient border"
+msgstr "Bordo sfumato"
+
+msgid "Gradient capsule — filled gradient Filters button"
+msgstr "Capsula sfumata — pulsante Filtri a gradiente pieno"
+
+msgid "Graphite"
+msgstr "Grafite"
+
+msgid "Group name, e.g. Display"
+msgstr "Nome del gruppo, es. Display"
+
+msgid "Headphones"
+msgstr "Cuffie"
+
+msgid "Hidden"
+msgstr "Nascosto"
+
+msgid "Hide rows where all compared products have the same value (show differences only)"
+msgstr "Nascondi le righe in cui tutti i prodotti confrontati hanno lo stesso valore (mostra solo le differenze)"
+
+msgid "Hide without deleting"
+msgstr "Nascondere senza eliminare"
+
+msgid "Highlights"
+msgstr "Punti di forza"
+
+msgid "Highlights (one per line)"
+msgstr "Punti di forza (uno per riga)"
+
+msgid "How Product Compare Hub works"
+msgstr "Come funziona Product Compare Hub"
+
+msgid "How it works"
+msgstr "Come funziona"
+
+msgid "How many times per second the screen redraws the image (Hz). Higher values such as 120 Hz make scrolling and animations look smoother than the classic 60 Hz."
+msgstr "Quante volte al secondo lo schermo ridisegna l'immagine (Hz). Valori più alti come 120 Hz rendono scorrimenti e animazioni più fluidi rispetto ai classici 60 Hz."
+
+msgid "Icon"
+msgstr "Icona"
+
+msgid "If set, this image (not tied to any color) is always used in the catalog grid and in the comparison table instead of the first image of the first color below. The product page with the color switcher is not affected."
+msgstr "Se impostata, questa immagine (non legata a nessun colore) viene sempre usata nella griglia del catalogo e nella tabella di confronto al posto della prima immagine del primo colore qui sotto. La pagina prodotto con il cambio colore non viene toccata."
+
+msgid "Image effect"
+msgstr "Effetto immagine"
+
+msgid "Image shape — catalog card"
+msgstr "Forma immagine — card catalogo"
+
+msgid "Images & product page"
+msgstr "Immagini e pagina prodotto"
+
+msgid "In %s pick one of the 12 colour themes (or your own accent colours), the layout (toolbar or sidebar filters), the width, the image shapes, the number of products per page, the comparison options and the languages offered to visitors."
+msgstr "In %s scegli uno dei 12 temi colore (o i tuoi colori accento), il layout (filtri nella barra o nella colonna laterale), la larghezza, le forme delle immagini, il numero di prodotti per pagina, le opzioni del confronto e le lingue offerte ai visitatori."
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Install app"
+msgstr "Installa l’app"
+
+msgid "Invalid type."
+msgstr "Tipo non valido."
+
+msgid "January"
+msgstr "Gennaio"
+
+msgid "July"
+msgstr "Luglio"
+
+msgid "June"
+msgstr "Giugno"
+
+msgid "Label"
+msgstr "Etichetta"
+
+msgid "Label shown"
+msgstr "Etichetta mostrata"
+
+msgid "Landscape (4:3)"
+msgstr "Orizzontale (4:3)"
+
+msgid "Language"
+msgstr "Lingua"
+
+msgid "Language name only"
+msgstr "Solo nome della lingua"
+
+msgid "Language of the plugin in the WordPress admin"
+msgstr "Lingua del plugin nell’admin di WordPress"
+
+msgid "Language shown to a visitor who has not chosen one yet. The choice is remembered in a cookie for one year."
+msgstr "Lingua mostrata a chi non ne ha ancora scelta una. La scelta viene ricordata in un cookie per un anno."
+
+msgid "Language switcher"
+msgstr "Selettore lingua"
+
+msgid "Languages"
+msgstr "Lingue"
+
+msgid "Laptops"
+msgstr "Laptop"
+
+msgid "Large (115%)"
+msgstr "Grande (115%)"
+
+msgid "Layout width"
+msgstr "Larghezza del layout"
+
+msgid "Left"
+msgstr "Sinistra"
+
+msgid "Licence"
+msgstr "Licenza"
+
+msgid "Light"
+msgstr "Chiari"
+
+msgid "Links"
+msgstr "Link"
+
+msgid "List of values (comma separated)"
+msgstr "Elenco di valori (separati da virgola)"
+
+msgid "Live search and filters by brand, category and every attribute you flagged, with result count and \"load more\"."
+msgstr "Ricerca istantanea e filtri per marca, categoria e ogni attributo che hai segnato, con conteggio risultati e \"carica altri\"."
+
+msgid "Load more products"
+msgstr "Carica altri prodotti"
+
+msgid "Load sample products (20 fictional products)"
+msgstr "Carica prodotti di esempio (20 prodotti fittizi)"
+
+msgid "Load the Space Grotesk + Manrope fonts from Google Fonts"
+msgstr "Carica i caratteri Space Grotesk + Manrope da Google Fonts"
+
+msgid "Loading…"
+msgstr "Caricamento…"
+
+msgid "Log out"
+msgstr "Esci"
+
+msgid "Long text"
+msgstr "Testo lungo"
+
+msgid "Look & feel"
+msgstr "Aspetto"
+
+msgid "Main catalog image (optional)"
+msgstr "Immagine principale del catalogo (facoltativa)"
+
+msgid "Main image"
+msgstr "Immagine principale"
+
+msgid "Main image max height (px)"
+msgstr "Altezza massima immagine principale (px)"
+
+msgid "Main image shape — product page"
+msgstr "Forma immagine principale — pagina prodotto"
+
+msgid "Manage images"
+msgstr "Gestisci immagini"
+
+msgid "Managing products"
+msgstr "Gestire i prodotti"
+
+msgid "March"
+msgstr "Marzo"
+
+msgid "Materials"
+msgstr "Materiali"
+
+msgid "Maximum products compared together"
+msgstr "Numero massimo di prodotti confrontabili insieme"
+
+msgid "May"
+msgstr "Maggio"
+
+msgid "Memory (RAM)"
+msgstr "Memoria (RAM)"
+
+msgid "Microphones capture surrounding noise and the headphones produce an opposite sound wave that cancels it out, so you hear less of the environment even at low volume."
+msgstr "I microfoni catturano il rumore circostante e le cuffie producono un'onda sonora opposta che lo annulla, così senti meno l'ambiente anche a volume basso."
+
+msgid "Minimal — flat background, no gradient borders"
+msgstr "Minimale — sfondo piatto, senza bordi sfumati"
+
+msgid "Mobile network"
+msgstr "Rete mobile"
+
+msgid "Monochrome"
+msgstr "Monocromatico"
+
+msgid "More information"
+msgstr "Maggiori informazioni"
+
+msgid "Name (A–Z)"
+msgstr "Nome (A–Z)"
+
+msgid "New brand name"
+msgstr "Nome nuova marca"
+
+msgid "New category name"
+msgstr "Nome nuova categoria"
+
+msgid "New product"
+msgstr "Nuovo prodotto"
+
+msgid "Next image"
+msgstr "Immagine successiva"
+
+msgid "Night"
+msgstr "Notte"
+
+msgid "No"
+msgstr "No"
+
+msgid "No product matches the selected filters."
+msgstr "Nessun prodotto corrisponde ai filtri selezionati."
+
+msgid "No product matches this name."
+msgstr "Nessun prodotto corrisponde a questo nome."
+
+msgid "No product selected."
+msgstr "Nessun prodotto selezionato."
+
+msgid "No products available yet."
+msgstr "Nessun prodotto disponibile al momento."
+
+msgid "No products found"
+msgstr "Nessun prodotto trovato"
+
+msgid "No products in the trash"
+msgstr "Nessun prodotto nel cestino"
+
+msgid "None"
+msgstr "Nessuno"
+
+msgid "Normal (100%) — default"
+msgstr "Normale (100%) — predefinita"
+
+msgid "Not allowed."
+msgstr "Non autorizzato."
+
+msgid "November"
+msgstr "Novembre"
+
+msgid "Number (+ unit)"
+msgstr "Numero (+ unità)"
+
+msgid "OLED screen"
+msgstr "Schermo OLED"
+
+msgid "Ocean"
+msgstr "Oceano"
+
+msgid "October"
+msgstr "Ottobre"
+
+msgid "On iPhone/iPad the app is added from Safari: Share → \"Add to Home Screen\". On Android and desktop Chrome/Edge the \"Install app\" button appears automatically."
+msgstr "Su iPhone/iPad l’app si aggiunge da Safari: Condividi → \"Aggiungi alla schermata Home\". Su Android e su Chrome/Edge desktop il pulsante \"Installa l’app\" compare automaticamente."
+
+msgid "On iPhone/iPad: tap Share, then \"Add to Home Screen\"."
+msgstr "Su iPhone/iPad: tocca Condividi, poi \"Aggiungi alla schermata Home\"."
+
+msgid "One highlight per line. Shown as a list at the end of the spec sheet."
+msgstr "Un punto di forza per riga. Mostrati come elenco in fondo alla scheda tecnica."
+
+msgid "Only for the \"Toolbar\" layout above."
+msgstr "Vale solo per la disposizione \"Barra\" qui sopra."
+
+msgid "Only one category"
+msgstr "Una sola categoria"
+
+msgid "Open %1$s (or %2$s). Each product has a name, a subtitle, a short and a long description, a brand, a category, a release date, a price, a list of highlights, the colours with their image galleries, a main image and one value for every attribute you defined. Save with \"Publish\"."
+msgstr "Apri %1$s (oppure %2$s). Ogni prodotto ha un nome, un sottotitolo, una descrizione breve e una lunga, una marca, una categoria, una data di uscita, un prezzo, un elenco di punti di forza, i colori con le rispettive gallerie, un’immagine principale e un valore per ogni attributo che hai definito. Salva con \"Pubblica\"."
+
+msgid "Opening animation — product page"
+msgstr "Animazione di apertura — pagina prodotto"
+
+msgid "Operating system"
+msgstr "Sistema operativo"
+
+msgid "Optional variants:"
+msgstr "Varianti opzionali:"
+
+msgid "Options"
+msgstr "Opzioni"
+
+msgid "Order"
+msgstr "Ordine"
+
+msgid "Organize the specifications of your products in groups. Every attribute becomes a field in the product edit screen, a row in the spec sheet and in the comparison table; tick \"Filter\" to offer it as a catalog filter and \"Card\" to show it on the catalog card. Drag groups and attributes to reorder them."
+msgstr "Organizza le specifiche dei tuoi prodotti in gruppi. Ogni attributo diventa un campo nella schermata di modifica del prodotto, una riga nella scheda tecnica e nella tabella di confronto; spunta \"Filtro\" per proporlo come filtro del catalogo e \"Card\" per mostrarlo nella card del catalogo. Trascina gruppi e attributi per riordinarli."
+
+msgid "Other"
+msgstr "Altro"
+
+msgid "Overview"
+msgstr "Panoramica"
+
+msgid "Page opened by the app"
+msgstr "Pagina aperta dall’app"
+
+msgid "Performance"
+msgstr "Prestazioni"
+
+msgid "Portrait (3:4)"
+msgstr "Verticale (3:4)"
+
+msgid "Ports"
+msgstr "Porte"
+
+msgid "Power"
+msgstr "Alimentazione"
+
+msgid "Previous image"
+msgstr "Immagine precedente"
+
+msgid "Price"
+msgstr "Prezzo"
+
+msgid "Price (optional)"
+msgstr "Prezzo (facoltativo)"
+
+msgid "Processor"
+msgstr "Processore"
+
+msgid "Product"
+msgstr "Prodotto"
+
+msgid "Product Compare Hub settings"
+msgstr "Impostazioni Product Compare Hub"
+
+msgid "Product Compare Hub turns any list of products — laptops, headphones, bikes, coffee machines, services — into a catalog with live search, filters, detailed spec sheets and a side-by-side comparison. You decide which characteristics describe your products; the plugin builds the forms, the filters and the comparison table around them."
+msgstr "Product Compare Hub trasforma qualsiasi elenco di prodotti — laptop, cuffie, biciclette, macchine da caffè, servizi — in un catalogo con ricerca istantanea, filtri, schede tecniche dettagliate e confronto fianco a fianco. Decidi tu quali caratteristiche descrivono i tuoi prodotti; il plugin costruisce intorno a esse i moduli, i filtri e la tabella di confronto."
+
+msgid "Product Compare Hub — Settings"
+msgstr "Product Compare Hub — Impostazioni"
+
+msgid "Product Compare Hub — demo: start here"
+msgstr "Product Compare Hub — demo: inizia da qui"
+
+msgid "Product archive"
+msgstr "Archivio prodotti"
+
+msgid "Product categories"
+msgstr "Categorie prodotto"
+
+msgid "Product category"
+msgstr "Categoria prodotto"
+
+msgid "Product comparison"
+msgstr "Confronto prodotti"
+
+msgid "Product order"
+msgstr "Ordine dei prodotti"
+
+msgid "Products"
+msgstr "Prodotti"
+
+msgid "Products > Attributes"
+msgstr "Prodotti > Attributi"
+
+msgid "Products per page"
+msgstr "Prodotti per pagina"
+
+msgid "Published"
+msgstr "Pubblicato"
+
+msgid "Put the catalog on a page"
+msgstr "Metti il catalogo in una pagina"
+
+msgid "Put the shortcode on a page:"
+msgstr "Inserisci lo shortcode in una pagina:"
+
+msgid "Quick start"
+msgstr "Guida rapida"
+
+msgid "Quick start in 4 steps"
+msgstr "Avvio rapido in 4 passi"
+
+msgid "Rebuild filter index"
+msgstr "Ricostruisci indice dei filtri"
+
+msgid "Refresh rate"
+msgstr "Frequenza di aggiornamento"
+
+msgid "Related products"
+msgstr "Prodotti correlati"
+
+msgid "Release date"
+msgstr "Data di uscita"
+
+msgid "Release date (newest first)"
+msgstr "Data di uscita (più recenti prima)"
+
+msgid "Released:"
+msgstr "Uscita:"
+
+msgid "Remove all sample products?"
+msgstr "Rimuovere tutti i prodotti di esempio?"
+
+msgid "Remove attribute"
+msgstr "Rimuovi attributo"
+
+msgid "Remove color"
+msgstr "Rimuovi colore"
+
+msgid "Remove from comparison"
+msgstr "Rimuovi dal confronto"
+
+msgid "Remove group"
+msgstr "Rimuovi gruppo"
+
+msgid "Remove main image"
+msgstr "Rimuovi immagine principale"
+
+msgid "Remove sample products (%d)"
+msgstr "Rimuovi prodotti di esempio (%d)"
+
+msgid "Remove term"
+msgstr "Rimuovi voce"
+
+msgid "Remove this group and all its attributes? Values already entered in products for these attributes will no longer be shown."
+msgstr "Rimuovere questo gruppo e tutti i suoi attributi? I valori già inseriti nei prodotti per questi attributi non verranno più mostrati."
+
+msgid "Reset brand order"
+msgstr "Reimposta ordine marche"
+
+msgid "Reset filters"
+msgstr "Azzera filtri"
+
+msgid "Reset product order"
+msgstr "Reimposta ordine prodotti"
+
+msgid "Reset this order to the default? This cannot be undone."
+msgstr "Riportare questo ordine a quello predefinito? L'operazione non si può annullare."
+
+msgid "Resolution"
+msgstr "Risoluzione"
+
+msgid "Retry"
+msgstr "Riprova"
+
+msgid "Right"
+msgstr "Destra"
+
+msgid "Same as the WordPress admin language"
+msgstr "Uguale alla lingua dell’admin di WordPress"
+
+msgid "Same language chosen with the flags on the site"
+msgstr "La stessa lingua scelta con le bandiere sul sito"
+
+msgid "Sample products"
+msgstr "Prodotti di esempio"
+
+msgid "Sample products will be added in a moment: reload the products list."
+msgstr "I prodotti di esempio verranno aggiunti tra un istante: ricarica l'elenco dei prodotti."
+
+msgid "Sand"
+msgstr "Sabbia"
+
+msgid "Save attributes"
+msgstr "Salva attributi"
+
+msgid "Save glossary"
+msgstr "Salva glossario"
+
+msgid "Save settings"
+msgstr "Salva impostazioni"
+
+msgid "Saved ✓"
+msgstr "Salvato ✓"
+
+msgid "Saving…"
+msgstr "Salvataggio…"
+
+msgid "Screen"
+msgstr "Schermo"
+
+msgid "Screen size"
+msgstr "Dimensione schermo"
+
+msgid "Screen type"
+msgstr "Tipo di schermo"
+
+msgid "Search a product by name…"
+msgstr "Cerca un prodotto per nome…"
+
+msgid "Search a product…"
+msgstr "Cerca un prodotto…"
+
+msgid "Search and filters layout"
+msgstr "Disposizione ricerca e filtri"
+
+msgid "Search box placeholder"
+msgstr "Testo segnaposto della ricerca"
+
+msgid "Search brands"
+msgstr "Cerca marche"
+
+msgid "Search categories"
+msgstr "Cerca categorie"
+
+msgid "Search products"
+msgstr "Cerca prodotti"
+
+msgid "Select an image"
+msgstr "Seleziona un'immagine"
+
+msgid "Select at least two products from the catalog to compare them."
+msgstr "Seleziona almeno due prodotti dal catalogo per confrontarli."
+
+msgid "Select or upload the images for this color"
+msgstr "Seleziona o carica le immagini per questo colore"
+
+msgid "September"
+msgstr "Settembre"
+
+msgid "Set main image"
+msgstr "Imposta immagine principale"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
+
+msgid "Several values separated by commas, e.g. 128, 256, 512"
+msgstr "Più valori separati da virgola, es. 128, 256, 512"
+
+msgid "Short name"
+msgstr "Nome breve"
+
+msgid "Short subtitle (shown under the product name)"
+msgstr "Sottotitolo breve (mostrato sotto il nome del prodotto)"
+
+msgid "Short-range wireless connection used for headphones, speakers, watches and other accessories. Newer versions offer better range, stability and energy efficiency."
+msgstr "Connessione senza fili a corto raggio usata per cuffie, altoparlanti, orologi e altri accessori. Le versioni più recenti offrono portata, stabilità ed efficienza energetica migliori."
+
+msgid "Show \"Related products\" (same category, otherwise same brand) at the end of the product page"
+msgstr "Mostra \"Prodotti correlati\" (stessa categoria, altrimenti stessa marca) in fondo alla pagina prodotto"
+
+msgid "Show product thumbnails at the top of the comparison table"
+msgstr "Mostra le miniature dei prodotti in cima alla tabella di confronto"
+
+msgid "Show the \"Install app\" button on the catalog (only on devices that can install it)"
+msgstr "Mostra il pulsante \"Installa l’app\" nel catalogo (solo sui dispositivi che possono installarla)"
+
+msgid "Show the flags automatically above the catalog, the product page and the comparison"
+msgstr "Mostra automaticamente le bandiere sopra il catalogo, la pagina prodotto e il confronto"
+
+msgid "Sidebar (filters on the left, catalog on the right)"
+msgstr "Barra laterale (filtri a sinistra, catalogo a destra)"
+
+msgid "Slide up"
+msgstr "Scorrimento dal basso"
+
+msgid "Small (90%)"
+msgstr "Piccola (90%)"
+
+msgid "Smartwatches"
+msgstr "Smartwatch"
+
+msgid "Soft card — search and Filters in one block"
+msgstr "Card tenue — ricerca e Filtri in un unico blocco"
+
+msgid "Soft shadow"
+msgstr "Ombra morbida"
+
+msgid "Speakers"
+msgstr "Altoparlanti"
+
+msgid "Square (1:1)"
+msgstr "Quadrata (1:1)"
+
+msgid "Square PNG, at least 512×512 px. Without a custom icon the plugin generates one from the theme colours."
+msgstr "PNG quadrato, almeno 512×512 px. Senza icona personalizzata il plugin ne genera una dai colori del tema."
+
+msgid "Standard — plugin default (max. 1240 px, centered)"
+msgstr "Standard — predefinita del plugin (max 1240 px, centrata)"
+
+msgid "Start, middle and end of the gradient. Only used with the \"Custom\" theme."
+msgstr "Inizio, centro e fine del gradiente. Usati solo con il tema \"Personalizzato\"."
+
+msgid "Storage"
+msgstr "Memoria interna"
+
+msgid "Tablets"
+msgstr "Tablet"
+
+msgid "Tag / price"
+msgstr "Etichetta / prezzo"
+
+msgid "Tap the \"i\" next to a specification to find out what it means."
+msgstr "Tocca la \"i\" accanto a una specifica per scoprire cosa significa."
+
+msgid "Test page — try the shortcodes here"
+msgstr "Pagina di prova — prova qui gli shortcode"
+
+msgid "Text"
+msgstr "Testo"
+
+msgid "Text and icon size"
+msgstr "Grandezza di testo e icone"
+
+msgid "The \"brain\" of the device. It determines overall speed, graphics performance and energy efficiency. A newer or higher-tier processor usually means faster apps and better battery management."
+msgstr "Il \"cervello\" del dispositivo. Determina la velocità generale, le prestazioni grafiche e l'efficienza energetica. Un processore più recente o di fascia superiore significa in genere app più veloci e migliore gestione della batteria."
+
+msgid "The automatic archive is also available at %s."
+msgstr "L'archivio automatico è disponibile anche su %s."
+
+msgid "The date the manufacturer made the product available for purchase. The catalog shows the most recent products first."
+msgstr "La data in cui il produttore ha reso disponibile il prodotto per l'acquisto. Il catalogo mostra per primi i prodotti più recenti."
+
+msgid "The diagonal of the screen measured in inches (1\" = 2.54 cm). A bigger screen shows more content but makes the device larger and heavier."
+msgstr "La diagonale dello schermo misurata in pollici (1\" = 2,54 cm). Uno schermo più grande mostra più contenuti ma rende il dispositivo più grande e pesante."
+
+msgid "The fast, temporary memory used to run the system and open apps. More RAM lets more apps stay open at the same time without reloading and keeps multitasking fluid."
+msgstr "La memoria veloce e temporanea usata per eseguire il sistema e le app aperte. Più RAM permette di tenere aperte più app contemporaneamente senza ricaricarle e mantiene fluido il multitasking."
+
+msgid "The fields below come from %s: add, rename or remove attributes there and every product gets the new fields. Empty fields are simply not shown on the site."
+msgstr "I campi qui sotto vengono da %s: aggiungi, rinomina o rimuovi attributi lì e ogni prodotto riceve i nuovi campi. I campi vuoti semplicemente non vengono mostrati sul sito."
+
+msgid "The fifth generation of mobile networks: faster downloads and lower latency than 4G/LTE, where the operator provides coverage."
+msgstr "La quinta generazione di reti mobili: download più veloci e latenza più bassa rispetto a 4G/LTE, dove l'operatore offre copertura."
+
+msgid "The format used to send audio over Bluetooth (SBC, AAC, aptX, LDAC…). Higher-quality codecs preserve more detail, but both the source and the headphones must support them."
+msgstr "Il formato usato per inviare l'audio via Bluetooth (SBC, AAC, aptX, LDAC…). I codec di qualità superiore conservano più dettagli, ma sia la sorgente sia le cuffie devono supportarli."
+
+msgid "The free edition compares 2 products; Pro compares up to 6."
+msgstr "La versione gratuita confronta 2 prodotti; la Pro fino a 6."
+
+msgid "The interface in English, Italian, French, German or Serbian, chosen with the flags — the choice is remembered."
+msgstr "L’interfaccia in inglese, italiano, francese, tedesco o serbo, scelta con le bandiere — la scelta viene ricordata."
+
+msgid "The internal space for apps, photos, videos and files. Unlike RAM, what is saved here stays even when the device is switched off."
+msgstr "Lo spazio interno per app, foto, video e file. A differenza della RAM, ciò che è salvato qui resta anche a dispositivo spento."
+
+msgid "The main editor above holds the full description; the \"Excerpt\" field (below the editor) is the short text shown next to the image on the product page."
+msgstr "L'editor principale qui sopra contiene la descrizione completa; il campo \"Riassunto\" (sotto l'editor) è il testo breve mostrato accanto all'immagine nella pagina prodotto."
+
+msgid "The number of pixels that make up the image, width × height. More pixels on the same screen size mean sharper text and images."
+msgstr "Il numero di pixel che compongono l'immagine, larghezza × altezza. Più pixel a parità di dimensione dello schermo significano testi e immagini più nitidi."
+
+msgid "The page holding [svpcx_catalog]; used by the \"Back to catalog\" button on product pages."
+msgstr "La pagina che contiene [svpcx_catalog]; usata dal pulsante \"Torna al catalogo\" nelle pagine prodotto."
+
+msgid "The period during which the manufacturer or seller repairs or replaces the product free of charge for defects that are not caused by misuse."
+msgstr "Il periodo durante il quale il produttore o il venditore ripara o sostituisce gratuitamente il prodotto per difetti non causati da un uso improprio."
+
+msgid "The plugin speaks English, Italian, French, German and Serbian. Visitors change the language with the flag switcher shown on the catalog, product and comparison pages (or wherever you put the shortcode [svpcx_lang_switcher]). Choose here which languages to offer, their order, the default one and the icons."
+msgstr "Il plugin parla inglese, italiano, francese, tedesco e serbo. I visitatori cambiano lingua con le bandiere mostrate nel catalogo, nella pagina prodotto e nel confronto (o dove metti lo shortcode [svpcx_lang_switcher]). Scegli qui quali lingue offrire, il loro ordine, quella predefinita e le icone."
+
+msgid "The reversible universal connector used for charging and data transfer. The same plug can support different speeds and video output depending on the product."
+msgstr "Il connettore universale reversibile usato per ricarica e trasferimento dati. Lo stesso connettore può supportare velocità diverse e uscita video a seconda del prodotto."
+
+msgid "The sample products use fictional brands and invented specifications; they only show how the plugin works. \"Rebuild filter index\" is useful after importing products from outside the plugin."
+msgstr "I prodotti di esempio usano marche fittizie e specifiche inventate: servono solo a mostrare come funziona il plugin. \"Ricostruisci indice dei filtri\" è utile dopo aver importato prodotti dall'esterno del plugin."
+
+msgid "The short name (max. 12 characters) is shown under the icon on the home screen."
+msgstr "Il nome breve (max. 12 caratteri) viene mostrato sotto l’icona nella schermata Home."
+
+msgid "These texts appear in the \"i\" info popups next to attributes (spec sheet, comparison, filters). Link a term to an attribute from Products > Attributes."
+msgstr "Questi testi compaiono nei popup informativi \"i\" accanto agli attributi (scheda tecnica, confronto, filtri). Collega una voce a un attributo da Prodotti > Attributi."
+
+msgid "This is a shared test installation: try every step below freely. All data goes back to the sample catalog every 5 minutes."
+msgstr "Questa è un’installazione di prova condivisa: prova liberamente ogni passo qui sotto. Tutti i dati tornano al catalogo di esempio ogni 5 minuti."
+
+msgid "This is your test page: edit it, move the shortcodes, add text, then view it on the site. Everything goes back to this state every 5 minutes."
+msgstr "Questa è la tua pagina di prova: modificala, sposta gli shortcode, aggiungi testo, poi guardala sul sito. Tutto torna a questo stato ogni 5 minuti."
+
+msgid "This page is not available without a connection. Reconnect and try again."
+msgstr "Questa pagina non è disponibile senza connessione. Riconnettiti e riprova."
+
+msgid "To place the switcher elsewhere use the shortcode [svpcx_lang_switcher] (optional: style=\"flags\", \"flags_labels\" or \"labels\")."
+msgstr "Per mettere il selettore altrove usa lo shortcode [svpcx_lang_switcher] (opzionale: style=\"flags\", \"flags_labels\" o \"labels\")."
+
+msgid "Toolbar style"
+msgstr "Stile della barra"
+
+msgid "Toolbar with collapsible filter panel (under the search box)"
+msgstr "Barra con pannello filtri richiudibile (sotto la ricerca)"
+
+msgid "Tools"
+msgstr "Strumenti"
+
+msgid "Try everything: add products, change attributes, colors and settings. All data is reset to the sample catalog every 5 minutes (next reset in about %d min)."
+msgstr "Prova tutto: aggiungi prodotti, cambia attributi, colori e impostazioni. Tutti i dati vengono riportati al catalogo di esempio ogni 5 minuti (prossimo azzeramento tra circa %d min)."
+
+msgid "Try everything: add products, change attributes, colors and settings. All data is reset to the sample catalog every 5 minutes."
+msgstr "Prova tutto: aggiungi prodotti, cambia attributi, colori e impostazioni. Tutti i dati vengono riportati al catalogo di esempio ogni 5 minuti."
+
+msgid "Try the admin area"
+msgstr "Prova l’area admin"
+
+msgid "Tune the look"
+msgstr "Personalizza l’aspetto"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "URL slug of product pages"
+msgstr "Slug URL delle pagine prodotto"
+
+msgid "USB-C"
+msgstr "USB-C"
+
+msgid "Unit"
+msgstr "Unità"
+
+msgid "Untick to hide this product without deleting it: it stays saved here and can be shown again at any time."
+msgstr "Deseleziona per nascondere questo prodotto senza eliminarlo: resta salvato qui e può essere mostrato di nuovo in qualsiasi momento."
+
+msgid "Untick to use the theme fonts only (no external request)."
+msgstr "Deseleziona per usare solo i caratteri del tema (nessuna richiesta esterna)."
+
+msgid "Update brand"
+msgstr "Aggiorna marca"
+
+msgid "Update category"
+msgstr "Aggiorna categoria"
+
+msgid "Use these images"
+msgstr "Usa queste immagini"
+
+msgid "Use this image"
+msgstr "Usa questa immagine"
+
+msgid "View details"
+msgstr "Vedi scheda"
+
+msgid "View product"
+msgstr "Visualizza prodotto"
+
+msgid "View the test page"
+msgstr "Guarda la pagina di prova"
+
+msgid "Violet"
+msgstr "Violetto"
+
+msgid "Visible on site"
+msgstr "Visibile sul sito"
+
+msgid "Visible on the site (catalog, search and product page)"
+msgstr "Visibile sul sito (catalogo, ricerca e pagina prodotto)"
+
+msgid "Visible title, e.g. RAM"
+msgstr "Titolo visibile, es. RAM"
+
+msgid "Visitors can install the catalog on their phone or tablet like an app: icon on the home screen, full-screen window without browser bars, and the pages already visited keep working offline. Nothing to publish on an app store — it works from your site (HTTPS required)."
+msgstr "I visitatori possono installare il catalogo su telefono o tablet come un’app: icona nella schermata Home, finestra a tutto schermo senza barre del browser, e le pagine già visitate continuano a funzionare offline. Niente da pubblicare su uno store — funziona dal tuo sito (serve HTTPS)."
+
+msgid "Volcano"
+msgstr "Vulcano"
+
+msgid "Warranty"
+msgstr "Garanzia"
+
+msgid "Water and dust resistance (IP rating)"
+msgstr "Resistenza ad acqua e polvere (grado IP)"
+
+msgid "Water resistance"
+msgstr "Resistenza all'acqua"
+
+msgid "Web app"
+msgstr "Web app"
+
+msgid "Web app for phones and tablets"
+msgstr "Web app per telefoni e tablet"
+
+msgid "Weight"
+msgstr "Peso"
+
+msgid "What gets translated"
+msgstr "Cosa viene tradotto"
+
+msgid "What is: %s"
+msgstr "Cos'è: %s"
+
+msgid "What visitors get"
+msgstr "Cosa vedono i visitatori"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wide (16:9)"
+msgstr "Panoramica (16:9)"
+
+msgid "Wireless charging"
+msgstr "Ricarica wireless"
+
+msgid "Wireless network connection. Newer generations (Wi-Fi 6, 6E, 7) are faster and cope better with many devices connected at once, provided the router supports them too."
+msgstr "Connessione di rete senza fili. Le generazioni più recenti (Wi-Fi 6, 6E, 7) sono più veloci e gestiscono meglio molti dispositivi connessi insieme, purché anche il router le supporti."
+
+msgid "Yes"
+msgstr "Sì"
+
+msgid "Yes / No"
+msgstr "Sì / No"
+
+msgid "You are offline"
+msgstr "Sei offline"
+
+msgid "You can compare up to %d products at a time."
+msgstr "Puoi confrontare al massimo %d prodotti alla volta."
+
+msgid "Zoom in"
+msgstr "Zoom"
+
+msgid "by date, name or price from Settings, or drag products and brands by hand in %s."
+msgstr "per data, nome o prezzo dalle Impostazioni, oppure trascina a mano prodotti e marche in %s."
+
+msgid "created directly from the product screen or from the Brands / Categories menus; they feed the filters and the \"Related products\" block."
+msgstr "si creano direttamente dalla schermata del prodotto o dai menu Marche / Categorie; alimentano i filtri e il blocco \"Prodotti correlati\"."
+
+msgid "e.g. 749 CHF"
+msgstr "es. 749 CHF"
+
+msgid "e.g. Screen size"
+msgstr "es. Dimensione schermo"
+
+msgid "e.g. The lightest laptop of the range"
+msgstr "es. Il portatile più leggero della gamma"
+
+msgid "e.g.\\nFoldable design\\n2-year warranty included\\nMade from recycled aluminium"
+msgstr "es.\\nDesign pieghevole\\nGaranzia di 2 anni inclusa\\nRealizzato in alluminio riciclato"
+
+msgid "each colour has a name, a hex code and its own gallery; visitors switch colour on the product page and the images follow. The first image of the first colour is the catalog picture unless you set a main image."
+msgstr "ogni colore ha un nome, un codice esadecimale e la propria galleria; i visitatori cambiano colore nella pagina prodotto e le immagini seguono. La prima immagine del primo colore è la foto del catalogo, salvo che tu imposti un’immagine principale."
+
+msgid "hover a product in the list and click \"Trash\" (or select several and use \"Bulk actions > Move to Trash\"). A trashed product disappears from the site; it can be restored or deleted permanently from the Trash view."
+msgstr "passa sopra un prodotto nell’elenco e clicca \"Cestino\" (oppure selezionane diversi e usa \"Azioni di gruppo > Sposta nel cestino\"). Un prodotto nel cestino sparisce dal sito; può essere ripristinato o eliminato definitivamente dalla vista Cestino."
+
+msgid "in %s write a short explanation of technical terms; link a glossary entry to an attribute and visitors get a small \"i\" popup next to it."
+msgstr "in %s scrivi una breve spiegazione dei termini tecnici; collega una voce di glossario a un attributo e i visitatori trovano accanto una piccola \"i\" con il popup."
+
+msgid "open the product from \"All products\", change anything and click \"Update\". Changes are live immediately."
+msgstr "apri il prodotto da \"Tutti i prodotti\", modifica quello che vuoi e clicca \"Aggiorna\". Le modifiche sono subito online."
+
+msgid "optional:"
+msgstr "facoltativi:"
+
+msgid "result"
+msgstr "risultato"
+
+msgid "results"
+msgstr "risultati"
+
+msgid "selected"
+msgstr "selezionati"
+
+msgid "switch the product to \"Draft\": it stays in the admin but not on the site."
+msgstr "metti il prodotto in \"Bozza\": resta nell’admin ma non sul sito."
+
+msgid "the 20 fictional products installed at the start can be removed with one click in Settings > Tools."
+msgstr "i 20 prodotti fittizi installati all’inizio si possono rimuovere con un clic in Impostazioni > Strumenti."
+
+msgid "unique_key (optional)"
+msgstr "chiave_univoca (facoltativa)"
+
+msgid "— Any product —"
+msgstr "— Qualsiasi prodotto —"
+
+msgid "— Automatic archive —"
+msgstr "— Archivio automatico —"
+
+msgid "— Same as \"Back to catalog\" page —"
+msgstr "— Come la pagina \"Torna al catalogo\" —"
+
+msgid "— none —"
+msgstr "— nessuna —"
+
+msgid "— not specified —"
+msgstr "— non specificato —"

@@ -1,0 +1,1374 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Product Compare Hub\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sr\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: pcx-i18n\n"
+
+msgid "\"Back to catalog\" page"
+msgstr "Stranica „Nazad na katalog“"
+
+msgid "%d sample products removed."
+msgstr "Uklonjeno je %d primera proizvoda."
+
+msgid "(fixed comparison)"
+msgstr "(fiksno poređenje)"
+
+msgid "(language flags)"
+msgstr "(zastavice jezika)"
+
+msgid "(one product)"
+msgstr "(jedan proizvod)"
+
+msgid "+ %d more"
+msgstr "+ još %d"
+
+msgid "+ Add attribute"
+msgstr "+ Dodaj atribut"
+
+msgid "+ Add color"
+msgstr "+ Dodaj boju"
+
+msgid "+ Add group"
+msgstr "+ Dodaj grupu"
+
+msgid "+ Add term"
+msgstr "+ Dodaj pojam"
+
+msgid "0 = show all products on one page."
+msgstr "0 = prikaži sve proizvode na jednoj stranici."
+
+msgid "5G"
+msgstr "5G"
+
+msgid "A comparison bar: pick up to 6 products and compare them side by side (optionally showing only the differences)."
+msgstr "Traka za poređenje: izaberite do 6 proizvoda i uporedite ih jedan pored drugog (po želji samo razlike)."
+
+msgid "A product page with gallery, colour switch, lightbox, full spec sheet grouped by attribute group, highlights and related products."
+msgstr "Stranica proizvoda sa galerijom, promenom boje, lightbox prikazom, kompletnim tehničkim listom po grupama, istaknutim stavkama i srodnim proizvodima."
+
+msgid "A ready-made theme sets every color at once (background, text, accent gradient). \"Custom\" uses the three accent colors below on a light background."
+msgstr "Gotova tema podešava sve boje odjednom (pozadina, tekst, gradijent akcenta). „Prilagođeno“ koristi tri akcentne boje ispod na svetloj pozadini."
+
+msgid "A screen technology where every pixel emits its own light. It delivers true blacks, vivid colors and high contrast, and saves energy when showing dark content. LCD/IPS screens use a backlight instead."
+msgstr "Tehnologija ekrana kod koje svaki piksel emituje sopstvenu svetlost. Daje pravu crnu, žive boje i visok kontrast, a štedi energiju pri tamnom sadržaju. LCD/IPS ekrani umesto toga koriste pozadinsko osvetljenje."
+
+msgid "Abyss"
+msgstr "Ponor"
+
+msgid "Accent colors (custom theme)"
+msgstr "Akcentne boje (prilagođena tema)"
+
+msgid "Active"
+msgstr "Aktivan"
+
+msgid "Active noise cancelling"
+msgstr "Aktivno poništavanje buke"
+
+msgid "Active noise cancelling (ANC)"
+msgstr "Aktivno poništavanje buke (ANC)"
+
+msgid "Add every color (or variant) with its hex code and gallery images. The first image of each color is the main image shown when that color is selected. Products without colors simply use the main image / featured image."
+msgstr "Dodajte svaku boju (ili varijantu) sa hex kodom i slikama galerije. Prva slika svake boje je glavna slika koja se prikazuje kada je ta boja izabrana. Proizvodi bez boja jednostavno koriste glavnu / istaknutu sliku."
+
+msgid "Add new"
+msgstr "Dodaj novi"
+
+msgid "Add new brand"
+msgstr "Dodaj novi brend"
+
+msgid "Add new category"
+msgstr "Dodaj novu kategoriju"
+
+msgid "Add new product"
+msgstr "Dodaj novi proizvod"
+
+msgid "Add products (with brand, category, description, colors and images)."
+msgstr "Dodajte proizvode (sa brendom, kategorijom, opisom, bojama i slikama)."
+
+msgid "Add this catalog to your home screen: it opens like an app, full screen."
+msgstr "Dodajte ovaj katalog na početni ekran: otvara se kao aplikacija, preko celog ekrana."
+
+msgid "Add to comparison"
+msgstr "Dodaj u poređenje"
+
+msgid "Add your products"
+msgstr "Dodajte svoje proizvode"
+
+msgid "Alignment"
+msgstr "Poravnanje"
+
+msgid "All brands"
+msgstr "Svi brendovi"
+
+msgid "All categories"
+msgstr "Sve kategorije"
+
+msgid "All plugin texts (buttons, filters, comparison, glossary popups, admin screens) and the names of the default attribute groups, attributes and glossary entries. Names you type yourself and the content of your products are shown as you wrote them."
+msgstr "Svi tekstovi dodatka (dugmad, filteri, poređenje, iskačući prozori rečnika, admin ekrani) i nazivi podrazumevanih grupa, atributa i pojmova rečnika. Nazivi koje sami unesete i sadržaj vaših proizvoda prikazuju se onako kako ste ih napisali."
+
+msgid "All products"
+msgstr "Svi proizvodi"
+
+msgid "All products in one list. To use this order on the site choose \"Custom\" under \"Catalog order\" in Settings."
+msgstr "Svi proizvodi u jednoj listi. Da biste koristili ovaj redosled na sajtu, izaberite „Prilagođeno“ pod „Redosled kataloga“ u Podešavanjima."
+
+msgid "Also drives the catalog order: newest products first. Products without a date are shown last."
+msgstr "Određuje i redosled kataloga: najnoviji proizvodi prvi. Proizvodi bez datuma prikazuju se poslednji."
+
+msgid "An IP code such as IP67 or IP68 describes protection against dust (first digit) and water (second digit). Higher digits mean better protection, for example against immersion in fresh water."
+msgstr "IP oznaka kao IP67 ili IP68 opisuje zaštitu od prašine (prva cifra) i vode (druga cifra). Veće cifre znače bolju zaštitu, na primer od potapanja u slatku vodu."
+
+msgid "App icon"
+msgstr "Ikona aplikacije"
+
+msgid "App installed ✓"
+msgstr "Aplikacija je instalirana ✓"
+
+msgid "App name"
+msgstr "Naziv aplikacije"
+
+msgid "Applies to the \"Brand\" filter and to the grouping of the \"Product\" dropdown. New brands appear at the end until you move them."
+msgstr "Važi za filter „Brend“ i za grupisanje padajuće liste „Proizvod“. Novi brendovi se pojavljuju na kraju dok ih ne premestite."
+
+msgid "April"
+msgstr "april"
+
+msgid "Attributes"
+msgstr "Atributi"
+
+msgid "Attributes (spec sheet)"
+msgstr "Atributi (tehnički list)"
+
+msgid "Attributes saved. Product edit screens, spec sheets, filters and the comparison table now follow the new structure."
+msgstr "Atributi su sačuvani. Ekrani za uređivanje, tehnički listovi, filteri i tabela poređenja sada prate novu strukturu."
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Audio codec"
+msgstr "Audio kodek"
+
+msgid "Audio codecs"
+msgstr "Audio kodeci"
+
+msgid "August"
+msgstr "avgust"
+
+msgid "Available colors"
+msgstr "Dostupne boje"
+
+msgid "Back to catalog"
+msgstr "Nazad na katalog"
+
+msgid "Back to the demo page"
+msgstr "Nazad na demo stranicu"
+
+msgid "Background behind the main image"
+msgstr "Pozadina iza glavne slike"
+
+msgid "Badge on the catalog card"
+msgstr "Oznaka na kartici kataloga"
+
+msgid "Battery"
+msgstr "Baterija"
+
+msgid "Battery & charging"
+msgstr "Baterija i punjenje"
+
+msgid "Battery capacity"
+msgstr "Kapacitet baterije"
+
+msgid "Battery capacity is measured in mAh (milliampere-hours): a higher number means more energy stored. Real battery life also depends on the screen, processor and how the product is used."
+msgstr "Kapacitet baterije se meri u mAh (miliamper-časovima): veći broj znači više uskladištene energije. Stvarna autonomija zavisi i od ekrana, procesora i načina korišćenja."
+
+msgid "Battery life"
+msgstr "Trajanje baterije"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Box / package"
+msgstr "Kutija / pakovanje"
+
+msgid "Brand"
+msgstr "Brend"
+
+msgid "Brand order"
+msgstr "Redosled brendova"
+
+msgid "Brands"
+msgstr "Brendovi"
+
+msgid "Brands and categories"
+msgstr "Brendovi i kategorije"
+
+msgid "Buy a license"
+msgstr "Kupi licencu"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Card"
+msgstr "Kartica"
+
+msgid "Catalog"
+msgstr "Katalog"
+
+msgid "Catalog order"
+msgstr "Redosled kataloga"
+
+msgid "Catalog, filters and side-by-side product comparison."
+msgstr "Katalog, filteri i poređenje proizvoda jedan pored drugog."
+
+msgid "Categories"
+msgstr "Kategorije"
+
+msgid "Category"
+msgstr "Kategorija"
+
+msgid "Center"
+msgstr "Sredina"
+
+msgid "Charging"
+msgstr "Punjenje"
+
+msgid "Charging at a higher power (measured in watts, W) to fill the battery faster. The charger must support the same standard to reach the maximum speed."
+msgstr "Punjenje većom snagom (u vatima, W) da bi se baterija brže napunila. Punjač mora da podržava isti standard da bi se postigla maksimalna brzina."
+
+msgid "Charging by placing the device on a compatible pad, without plugging in a cable (usually the Qi standard). Slower than wired charging but more convenient."
+msgstr "Punjenje postavljanjem uređaja na kompatibilnu podlogu, bez kabla (obično Qi standard). Sporije od žičnog punjenja, ali praktičnije."
+
+msgid "Chip / performance"
+msgstr "Čip / performanse"
+
+msgid "Choose a color"
+msgstr "Izaberite boju"
+
+msgid "Choose image"
+msgstr "Izaberi sliku"
+
+msgid "Clean — neutral background with a thin gradient frame"
+msgstr "Čisto — neutralna pozadina sa tankim gradijentnim okvirom"
+
+msgid "Clear"
+msgstr "Isprazni"
+
+msgid "Close"
+msgstr "Zatvori"
+
+msgid "Color name, e.g. Midnight Blue"
+msgstr "Naziv boje, npr. Ponoćno plava"
+
+msgid "Color theme"
+msgstr "Tema boja"
+
+msgid "Color:"
+msgstr "Boja:"
+
+msgid "Colored glow (classic look)"
+msgstr "Obojeni sjaj (klasičan izgled)"
+
+msgid "Colors"
+msgstr "Boje"
+
+msgid "Colors / variants and image gallery"
+msgstr "Boje / varijante i galerija slika"
+
+msgid "Colours and images"
+msgstr "Boje i slike"
+
+msgid "Compare"
+msgstr "Uporedi"
+
+msgid "Compare Hub"
+msgstr "Compare Hub"
+
+msgid "Compare now"
+msgstr "Uporedi sada"
+
+msgid "Comparison"
+msgstr "Poređenje"
+
+msgid "Connectivity"
+msgstr "Povezivanje"
+
+msgid "Coral"
+msgstr "Koral"
+
+msgid "Could not save, please try again."
+msgstr "Čuvanje nije uspelo, pokušajte ponovo."
+
+msgid "Create a page and insert the shortcode"
+msgstr "Napravite stranicu i ubacite kratki kod"
+
+msgid "Custom (accent colors below)"
+msgstr "Prilagođeno (akcentne boje ispod)"
+
+msgid "Custom (drag & drop in \"Catalog order\")"
+msgstr "Prilagođeno (prevuci i pusti u „Redosled kataloga“)"
+
+msgid "Custom width (px)"
+msgstr "Prilagođena širina (px)"
+
+msgid "Custom — I set the maximum width"
+msgstr "Prilagođeno — sam određujem maksimalnu širinu"
+
+msgid "DEMO"
+msgstr "DEMO"
+
+msgid "DEMO — admin area of Product Compare Hub"
+msgstr "DEMO — admin deo dodatka Product Compare Hub"
+
+msgid "Dark"
+msgstr "Tamno"
+
+msgid "Dark contrast bar"
+msgstr "Tamna kontrastna traka"
+
+msgid "Data resets every 5 minutes (next reset in about %d min)."
+msgstr "Podaci se vraćaju na početno stanje svakih 5 minuta (sledeće resetovanje za oko %d min)."
+
+msgid "Date added (last added first)"
+msgstr "Datum dodavanja (poslednje dodati prvi)"
+
+msgid "December"
+msgstr "decembar"
+
+msgid "Default flag"
+msgstr "Podrazumevana zastavica"
+
+msgid "Default language"
+msgstr "Podrazumevani jezik"
+
+msgid "Define the attributes"
+msgstr "Definišite atribute"
+
+msgid "Define the attributes of your products in %s (groups such as Display, Performance…; each attribute can be filterable and/or shown on the catalog card)."
+msgstr "Definišite atribute svojih proizvoda u %s (grupe kao Ekran, Performanse…; svaki atribut može biti filter i/ili prikazan na kartici kataloga)."
+
+msgid "Delete"
+msgstr "Obriši"
+
+msgid "Design & durability"
+msgstr "Dizajn i izdržljivost"
+
+msgid "Design / durability"
+msgstr "Dizajn / izdržljivost"
+
+msgid "Dimensions"
+msgstr "Dimenzije"
+
+msgid "Display"
+msgstr "Ekran"
+
+msgid "Drag brands and products to choose their order. Every move is saved immediately."
+msgstr "Prevucite brendove i proizvode da odredite njihov redosled. Svako pomeranje se odmah čuva."
+
+msgid "Eco / materials"
+msgstr "Eko / materijali"
+
+msgid "Edit"
+msgstr "Uredi"
+
+msgid "Edit brand"
+msgstr "Uredi brend"
+
+msgid "Edit category"
+msgstr "Uredi kategoriju"
+
+msgid "Edit product"
+msgstr "Uredi proizvod"
+
+msgid "Edit the test page (shortcodes)"
+msgstr "Uredi probnu stranicu (kratki kodovi)"
+
+msgid "Emerald"
+msgstr "Smaragd"
+
+msgid "Enable the installable web app"
+msgstr "Omogući veb aplikaciju za instaliranje"
+
+msgid "Enlarge image"
+msgstr "Uvećaj sliku"
+
+msgid "Enlarged image"
+msgstr "Uvećana slika"
+
+msgid "Every product also gets its own page automatically."
+msgstr "Svaki proizvod automatski dobija i svoju stranicu."
+
+msgid "Everything on this page is the real plugin: search, filter and compare the sample products, then open the admin area — no password needed — to add or delete products, change attributes, glossary, colours and languages."
+msgstr "Sve na ovoj stranici je pravi dodatak: pretražite, filtrirajte i uporedite primere proizvoda, a zatim otvorite admin deo — bez lozinke — da dodate ili obrišete proizvode, promenite atribute, rečnik, boje i jezike."
+
+msgid "Explanation shown in the popup"
+msgstr "Objašnjenje prikazano u iskačućem prozoru"
+
+msgid "Extra large (130%)"
+msgstr "Vrlo veliko (130%)"
+
+msgid "Fade in"
+msgstr "Postepeno pojavljivanje"
+
+msgid "Fast charging"
+msgstr "Brzo punjenje"
+
+msgid "Features"
+msgstr "Funkcije"
+
+msgid "February"
+msgstr "februar"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Filter index rebuilt."
+msgstr "Indeks filtera je ponovo izgrađen."
+
+msgid "Filters"
+msgstr "Filteri"
+
+msgid "Fit the theme — no limit, follows the space given by the theme"
+msgstr "Prilagođeno temi — bez ograničenja, prati prostor koji daje tema"
+
+msgid "Fixed comparison"
+msgstr "Fiksno poređenje"
+
+msgid "Flags + language name"
+msgstr "Zastavice + naziv jezika"
+
+msgid "Flags only"
+msgstr "Samo zastavice"
+
+msgid "Floating glass — blurred effect"
+msgstr "Lebdeće staklo — zamućeni efekat"
+
+msgid "Follow the WordPress site language (English if not available)"
+msgstr "Prati jezik WordPress sajta (engleski ako nije dostupan)"
+
+msgid "For a custom order (and the order of brands in the filter) go to %s and drag the items."
+msgstr "Za prilagođeni redosled (i redosled brendova u filteru) idite na %s i prevucite stavke."
+
+msgid "Forest"
+msgstr "Šuma"
+
+msgid "Free text. Leave empty to hide the price everywhere."
+msgstr "Slobodan tekst. Ostavite prazno da sakrijete cenu svuda."
+
+msgid "Full catalog"
+msgstr "Ceo katalog"
+
+msgid "Full specifications"
+msgstr "Kompletne specifikacije"
+
+msgid "Full width — edge to edge"
+msgstr "Puna širina — od ivice do ivice"
+
+msgid "General information"
+msgstr "Opšte informacije"
+
+msgid "Generated icon"
+msgstr "Generisana ikona"
+
+msgid "Glass — blurred background"
+msgstr "Staklo — zamućena pozadina"
+
+msgid "Glossary"
+msgstr "Rečnik"
+
+msgid "Glossary term"
+msgstr "Pojam iz rečnika"
+
+msgid "Glossary updated."
+msgstr "Rečnik je ažuriran."
+
+msgid "Glow behind the image"
+msgstr "Sjaj iza slike"
+
+msgid "Go to %s. Attributes are organised in groups (for example Display, Performance, Battery). For each attribute choose the type — text, number with unit, list of values, yes/no or long text — and tick \"Filter\" to offer it as a catalog filter and \"Card\" to show it on the product card. Drag groups and attributes to reorder them. A default set is already there: rename, remove or extend it."
+msgstr "Idite na %s. Atributi su organizovani u grupe (na primer Ekran, Performanse, Baterija). Za svaki atribut izaberite tip — tekst, broj sa jedinicom, lista vrednosti, da/ne ili dug tekst — i štiklirajte „Filter“ da ga ponudite kao filter kataloga i „Kartica“ da ga prikažete na kartici proizvoda. Prevucite grupe i atribute da promenite redosled. Podrazumevani skup već postoji: preimenujte ga, smanjite ili proširite."
+
+msgid "Google Fonts"
+msgstr "Google Fonts"
+
+msgid "Gradient border"
+msgstr "Gradijentni okvir"
+
+msgid "Gradient capsule — filled gradient Filters button"
+msgstr "Gradijentna kapsula — dugme Filteri ispunjeno gradijentom"
+
+msgid "Graphite"
+msgstr "Grafit"
+
+msgid "Group name, e.g. Display"
+msgstr "Naziv grupe, npr. Ekran"
+
+msgid "Headphones"
+msgstr "Slušalice"
+
+msgid "Hidden"
+msgstr "Sakriveno"
+
+msgid "Hide rows where all compared products have the same value (show differences only)"
+msgstr "Sakrij redove u kojima svi upoređeni proizvodi imaju istu vrednost (prikaži samo razlike)"
+
+msgid "Hide without deleting"
+msgstr "Sakrivanje bez brisanja"
+
+msgid "Highlights"
+msgstr "Istaknuto"
+
+msgid "Highlights (one per line)"
+msgstr "Istaknuto (jedna stavka po redu)"
+
+msgid "How Product Compare Hub works"
+msgstr "Kako radi Product Compare Hub"
+
+msgid "How it works"
+msgstr "Kako radi"
+
+msgid "How many times per second the screen redraws the image (Hz). Higher values such as 120 Hz make scrolling and animations look smoother than the classic 60 Hz."
+msgstr "Koliko puta u sekundi ekran ponovo iscrtava sliku (Hz). Veće vrednosti kao 120 Hz čine pomeranje i animacije glatkijim od klasičnih 60 Hz."
+
+msgid "Icon"
+msgstr "Ikona"
+
+msgid "If set, this image (not tied to any color) is always used in the catalog grid and in the comparison table instead of the first image of the first color below. The product page with the color switcher is not affected."
+msgstr "Ako je postavljena, ova slika (nevezana za boju) uvek se koristi u mreži kataloga i u tabeli poređenja umesto prve slike prve boje ispod. Stranica proizvoda sa izborom boje nije obuhvaćena."
+
+msgid "Image effect"
+msgstr "Efekat slike"
+
+msgid "Image shape — catalog card"
+msgstr "Oblik slike — kartica kataloga"
+
+msgid "Images & product page"
+msgstr "Slike i stranica proizvoda"
+
+msgid "In %s pick one of the 12 colour themes (or your own accent colours), the layout (toolbar or sidebar filters), the width, the image shapes, the number of products per page, the comparison options and the languages offered to visitors."
+msgstr "U %s izaberite jednu od 12 tema boja (ili sopstvene akcentne boje), raspored (filteri u traci ili bočnoj koloni), širinu, oblike slika, broj proizvoda po stranici, opcije poređenja i jezike ponuđene posetiocima."
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Install app"
+msgstr "Instaliraj aplikaciju"
+
+msgid "Invalid type."
+msgstr "Nevažeći tip."
+
+msgid "January"
+msgstr "januar"
+
+msgid "July"
+msgstr "jul"
+
+msgid "June"
+msgstr "jun"
+
+msgid "Label"
+msgstr "Naziv"
+
+msgid "Label shown"
+msgstr "Prikazani naziv"
+
+msgid "Landscape (4:3)"
+msgstr "Položeno (4:3)"
+
+msgid "Language"
+msgstr "Jezik"
+
+msgid "Language name only"
+msgstr "Samo naziv jezika"
+
+msgid "Language of the plugin in the WordPress admin"
+msgstr "Jezik dodatka u WordPress adminu"
+
+msgid "Language shown to a visitor who has not chosen one yet. The choice is remembered in a cookie for one year."
+msgstr "Jezik koji vidi posetilac koji još nije izabrao jezik. Izbor se pamti u kolačiću godinu dana."
+
+msgid "Language switcher"
+msgstr "Prebacivač jezika"
+
+msgid "Languages"
+msgstr "Jezici"
+
+msgid "Laptops"
+msgstr "Laptopovi"
+
+msgid "Large (115%)"
+msgstr "Veliko (115%)"
+
+msgid "Layout width"
+msgstr "Širina rasporeda"
+
+msgid "Left"
+msgstr "Levo"
+
+msgid "Licence"
+msgstr "Licenca"
+
+msgid "Light"
+msgstr "Svetlo"
+
+msgid "Links"
+msgstr "Linkovi"
+
+msgid "List of values (comma separated)"
+msgstr "Lista vrednosti (odvojene zarezom)"
+
+msgid "Live search and filters by brand, category and every attribute you flagged, with result count and \"load more\"."
+msgstr "Trenutna pretraga i filteri po brendu, kategoriji i svakom označenom atributu, sa brojem rezultata i „učitaj još“."
+
+msgid "Load more products"
+msgstr "Učitaj još proizvoda"
+
+msgid "Load sample products (20 fictional products)"
+msgstr "Učitaj primere proizvoda (20 izmišljenih proizvoda)"
+
+msgid "Load the Space Grotesk + Manrope fonts from Google Fonts"
+msgstr "Učitaj fontove Space Grotesk + Manrope sa Google Fonts"
+
+msgid "Loading…"
+msgstr "Učitavanje…"
+
+msgid "Log out"
+msgstr "Odjavi se"
+
+msgid "Long text"
+msgstr "Dug tekst"
+
+msgid "Look & feel"
+msgstr "Izgled"
+
+msgid "Main catalog image (optional)"
+msgstr "Glavna slika kataloga (opciono)"
+
+msgid "Main image"
+msgstr "Glavna slika"
+
+msgid "Main image max height (px)"
+msgstr "Maksimalna visina glavne slike (px)"
+
+msgid "Main image shape — product page"
+msgstr "Oblik glavne slike — stranica proizvoda"
+
+msgid "Manage images"
+msgstr "Upravljaj slikama"
+
+msgid "Managing products"
+msgstr "Upravljanje proizvodima"
+
+msgid "March"
+msgstr "mart"
+
+msgid "Materials"
+msgstr "Materijali"
+
+msgid "Maximum products compared together"
+msgstr "Maksimalan broj proizvoda koji se porede zajedno"
+
+msgid "May"
+msgstr "maj"
+
+msgid "Memory (RAM)"
+msgstr "Memorija (RAM)"
+
+msgid "Microphones capture surrounding noise and the headphones produce an opposite sound wave that cancels it out, so you hear less of the environment even at low volume."
+msgstr "Mikrofoni hvataju okolnu buku, a slušalice proizvode suprotan zvučni talas koji je poništava, pa čujete manje okoline čak i pri niskoj jačini."
+
+msgid "Minimal — flat background, no gradient borders"
+msgstr "Minimalno — ravna pozadina, bez gradijentnih okvira"
+
+msgid "Mobile network"
+msgstr "Mobilna mreža"
+
+msgid "Monochrome"
+msgstr "Monohromatsko"
+
+msgid "More information"
+msgstr "Više informacija"
+
+msgid "Name (A–Z)"
+msgstr "Naziv (A–Z)"
+
+msgid "New brand name"
+msgstr "Naziv novog brenda"
+
+msgid "New category name"
+msgstr "Naziv nove kategorije"
+
+msgid "New product"
+msgstr "Novi proizvod"
+
+msgid "Next image"
+msgstr "Sledeća slika"
+
+msgid "Night"
+msgstr "Noć"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "No product matches the selected filters."
+msgstr "Nijedan proizvod ne odgovara izabranim filterima."
+
+msgid "No product matches this name."
+msgstr "Nijedan proizvod ne odgovara ovom nazivu."
+
+msgid "No product selected."
+msgstr "Nijedan proizvod nije izabran."
+
+msgid "No products available yet."
+msgstr "Još nema dostupnih proizvoda."
+
+msgid "No products found"
+msgstr "Nema pronađenih proizvoda"
+
+msgid "No products in the trash"
+msgstr "Nema proizvoda u otpadu"
+
+msgid "None"
+msgstr "Ništa"
+
+msgid "Normal (100%) — default"
+msgstr "Normalno (100%) — podrazumevano"
+
+msgid "Not allowed."
+msgstr "Nije dozvoljeno."
+
+msgid "November"
+msgstr "novembar"
+
+msgid "Number (+ unit)"
+msgstr "Broj (+ jedinica)"
+
+msgid "OLED screen"
+msgstr "OLED ekran"
+
+msgid "Ocean"
+msgstr "Okean"
+
+msgid "October"
+msgstr "oktobar"
+
+msgid "On iPhone/iPad the app is added from Safari: Share → \"Add to Home Screen\". On Android and desktop Chrome/Edge the \"Install app\" button appears automatically."
+msgstr "Na iPhone/iPad uređajima aplikacija se dodaje iz Safarija: Deli → „Dodaj na početni ekran“. Na Androidu i u Chrome/Edge na računaru dugme „Instaliraj aplikaciju“ pojavljuje se automatski."
+
+msgid "On iPhone/iPad: tap Share, then \"Add to Home Screen\"."
+msgstr "Na iPhone/iPad: dodirnite Deli, zatim „Dodaj na početni ekran“."
+
+msgid "One highlight per line. Shown as a list at the end of the spec sheet."
+msgstr "Jedna stavka po redu. Prikazuje se kao lista na kraju tehničkog lista."
+
+msgid "Only for the \"Toolbar\" layout above."
+msgstr "Samo za raspored „Traka sa alatkama“ iznad."
+
+msgid "Only one category"
+msgstr "Samo jedna kategorija"
+
+msgid "Open %1$s (or %2$s). Each product has a name, a subtitle, a short and a long description, a brand, a category, a release date, a price, a list of highlights, the colours with their image galleries, a main image and one value for every attribute you defined. Save with \"Publish\"."
+msgstr "Otvorite %1$s (ili %2$s). Svaki proizvod ima naziv, podnaslov, kratak i dug opis, brend, kategoriju, datum izlaska, cenu, listu istaknutih stavki, boje sa galerijama slika, glavnu sliku i po jednu vrednost za svaki definisani atribut. Sačuvajte klikom na „Objavi“."
+
+msgid "Opening animation — product page"
+msgstr "Animacija otvaranja — stranica proizvoda"
+
+msgid "Operating system"
+msgstr "Operativni sistem"
+
+msgid "Optional variants:"
+msgstr "Opcione varijante:"
+
+msgid "Options"
+msgstr "Opcije"
+
+msgid "Order"
+msgstr "Redosled"
+
+msgid "Organize the specifications of your products in groups. Every attribute becomes a field in the product edit screen, a row in the spec sheet and in the comparison table; tick \"Filter\" to offer it as a catalog filter and \"Card\" to show it on the catalog card. Drag groups and attributes to reorder them."
+msgstr "Organizujte specifikacije svojih proizvoda u grupe. Svaki atribut postaje polje na ekranu za uređivanje, red u tehničkom listu i u tabeli poređenja; štiklirajte „Filter“ da ga ponudite kao filter kataloga i „Kartica“ da ga prikažete na kartici. Prevucite grupe i atribute da promenite redosled."
+
+msgid "Other"
+msgstr "Ostalo"
+
+msgid "Overview"
+msgstr "Pregled"
+
+msgid "Page opened by the app"
+msgstr "Stranica koju aplikacija otvara"
+
+msgid "Performance"
+msgstr "Performanse"
+
+msgid "Portrait (3:4)"
+msgstr "Uspravno (3:4)"
+
+msgid "Ports"
+msgstr "Portovi"
+
+msgid "Power"
+msgstr "Napajanje"
+
+msgid "Previous image"
+msgstr "Prethodna slika"
+
+msgid "Price"
+msgstr "Cena"
+
+msgid "Price (optional)"
+msgstr "Cena (opciono)"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Product"
+msgstr "Proizvod"
+
+msgid "Product Compare Hub settings"
+msgstr "Podešavanja dodatka Product Compare Hub"
+
+msgid "Product Compare Hub turns any list of products — laptops, headphones, bikes, coffee machines, services — into a catalog with live search, filters, detailed spec sheets and a side-by-side comparison. You decide which characteristics describe your products; the plugin builds the forms, the filters and the comparison table around them."
+msgstr "Product Compare Hub pretvara bilo koju listu proizvoda — laptopove, slušalice, bicikle, aparate za kafu, usluge — u katalog sa trenutnom pretragom, filterima, detaljnim tehničkim listovima i poređenjem jedan pored drugog. Vi odlučujete koje karakteristike opisuju vaše proizvode; dodatak oko njih gradi obrasce, filtere i tabelu poređenja."
+
+msgid "Product Compare Hub — Settings"
+msgstr "Product Compare Hub — Podešavanja"
+
+msgid "Product Compare Hub — demo: start here"
+msgstr "Product Compare Hub — demo: počni ovde"
+
+msgid "Product archive"
+msgstr "Arhiva proizvoda"
+
+msgid "Product categories"
+msgstr "Kategorije proizvoda"
+
+msgid "Product category"
+msgstr "Kategorija proizvoda"
+
+msgid "Product comparison"
+msgstr "Poređenje proizvoda"
+
+msgid "Product order"
+msgstr "Redosled proizvoda"
+
+msgid "Products"
+msgstr "Proizvodi"
+
+msgid "Products > Attributes"
+msgstr "Proizvodi > Atributi"
+
+msgid "Products per page"
+msgstr "Proizvoda po stranici"
+
+msgid "Published"
+msgstr "Objavljeno"
+
+msgid "Put the catalog on a page"
+msgstr "Postavite katalog na stranicu"
+
+msgid "Put the shortcode on a page:"
+msgstr "Postavite kratki kod na stranicu:"
+
+msgid "Quick start"
+msgstr "Brzi početak"
+
+msgid "Quick start in 4 steps"
+msgstr "Brzi početak u 4 koraka"
+
+msgid "Rebuild filter index"
+msgstr "Ponovo izgradi indeks filtera"
+
+msgid "Refresh rate"
+msgstr "Učestalost osvežavanja"
+
+msgid "Related products"
+msgstr "Srodni proizvodi"
+
+msgid "Release date"
+msgstr "Datum izlaska"
+
+msgid "Release date (newest first)"
+msgstr "Datum izlaska (najnoviji prvi)"
+
+msgid "Released:"
+msgstr "Izašao:"
+
+msgid "Remove all sample products?"
+msgstr "Ukloniti sve primere proizvoda?"
+
+msgid "Remove attribute"
+msgstr "Ukloni atribut"
+
+msgid "Remove color"
+msgstr "Ukloni boju"
+
+msgid "Remove from comparison"
+msgstr "Ukloni iz poređenja"
+
+msgid "Remove group"
+msgstr "Ukloni grupu"
+
+msgid "Remove main image"
+msgstr "Ukloni glavnu sliku"
+
+msgid "Remove sample products (%d)"
+msgstr "Ukloni primere proizvoda (%d)"
+
+msgid "Remove term"
+msgstr "Ukloni pojam"
+
+msgid "Remove this group and all its attributes? Values already entered in products for these attributes will no longer be shown."
+msgstr "Ukloniti ovu grupu i sve njene atribute? Vrednosti već unete u proizvode za ove atribute više se neće prikazivati."
+
+msgid "Reset brand order"
+msgstr "Resetuj redosled brendova"
+
+msgid "Reset filters"
+msgstr "Poništi filtere"
+
+msgid "Reset product order"
+msgstr "Resetuj redosled proizvoda"
+
+msgid "Reset this order to the default? This cannot be undone."
+msgstr "Vratiti ovaj redosled na podrazumevani? Ovo se ne može poništiti."
+
+msgid "Resolution"
+msgstr "Rezolucija"
+
+msgid "Retry"
+msgstr "Pokušaj ponovo"
+
+msgid "Right"
+msgstr "Desno"
+
+msgid "Same as the WordPress admin language"
+msgstr "Isto kao jezik WordPress admina"
+
+msgid "Same language chosen with the flags on the site"
+msgstr "Isti jezik izabran zastavicama na sajtu"
+
+msgid "Sample products"
+msgstr "Primeri proizvoda"
+
+msgid "Sample products will be added in a moment: reload the products list."
+msgstr "Primeri proizvoda biće dodati za trenutak: ponovo učitajte listu proizvoda."
+
+msgid "Sand"
+msgstr "Pesak"
+
+msgid "Save attributes"
+msgstr "Sačuvaj atribute"
+
+msgid "Save glossary"
+msgstr "Sačuvaj rečnik"
+
+msgid "Save settings"
+msgstr "Sačuvaj podešavanja"
+
+msgid "Saved ✓"
+msgstr "Sačuvano ✓"
+
+msgid "Saving…"
+msgstr "Čuvanje…"
+
+msgid "Screen"
+msgstr "Ekran"
+
+msgid "Screen size"
+msgstr "Veličina ekrana"
+
+msgid "Screen type"
+msgstr "Tip ekrana"
+
+msgid "Search a product by name…"
+msgstr "Pretražite proizvod po nazivu…"
+
+msgid "Search a product…"
+msgstr "Pretražite proizvod…"
+
+msgid "Search and filters layout"
+msgstr "Raspored pretrage i filtera"
+
+msgid "Search box placeholder"
+msgstr "Tekst u polju za pretragu"
+
+msgid "Search brands"
+msgstr "Pretraži brendove"
+
+msgid "Search categories"
+msgstr "Pretraži kategorije"
+
+msgid "Search products"
+msgstr "Pretraži proizvode"
+
+msgid "Select an image"
+msgstr "Izaberite sliku"
+
+msgid "Select at least two products from the catalog to compare them."
+msgstr "Izaberite najmanje dva proizvoda iz kataloga da biste ih uporedili."
+
+msgid "Select or upload the images for this color"
+msgstr "Izaberite ili otpremite slike za ovu boju"
+
+msgid "September"
+msgstr "septembar"
+
+msgid "Set main image"
+msgstr "Postavi glavnu sliku"
+
+msgid "Settings"
+msgstr "Podešavanja"
+
+msgid "Settings saved."
+msgstr "Podešavanja su sačuvana."
+
+msgid "Several values separated by commas, e.g. 128, 256, 512"
+msgstr "Više vrednosti odvojenih zarezom, npr. 128, 256, 512"
+
+msgid "Short name"
+msgstr "Kratak naziv"
+
+msgid "Short subtitle (shown under the product name)"
+msgstr "Kratak podnaslov (prikazan ispod naziva proizvoda)"
+
+msgid "Short-range wireless connection used for headphones, speakers, watches and other accessories. Newer versions offer better range, stability and energy efficiency."
+msgstr "Bežična veza kratkog dometa za slušalice, zvučnike, satove i druge dodatke. Novije verzije nude bolji domet, stabilnost i energetsku efikasnost."
+
+msgid "Show \"Related products\" (same category, otherwise same brand) at the end of the product page"
+msgstr "Prikaži „Srodne proizvode“ (ista kategorija, inače isti brend) na kraju stranice proizvoda"
+
+msgid "Show product thumbnails at the top of the comparison table"
+msgstr "Prikaži sličice proizvoda na vrhu tabele poređenja"
+
+msgid "Show the \"Install app\" button on the catalog (only on devices that can install it)"
+msgstr "Prikaži dugme „Instaliraj aplikaciju“ u katalogu (samo na uređajima koji mogu da je instaliraju)"
+
+msgid "Show the flags automatically above the catalog, the product page and the comparison"
+msgstr "Automatski prikaži zastavice iznad kataloga, stranice proizvoda i poređenja"
+
+msgid "Sidebar (filters on the left, catalog on the right)"
+msgstr "Bočna kolona (filteri levo, katalog desno)"
+
+msgid "Slide up"
+msgstr "Klizanje nagore"
+
+msgid "Small (90%)"
+msgstr "Malo (90%)"
+
+msgid "Smartwatches"
+msgstr "Pametni satovi"
+
+msgid "Soft card — search and Filters in one block"
+msgstr "Meka kartica — pretraga i Filteri u jednom bloku"
+
+msgid "Soft shadow"
+msgstr "Meka senka"
+
+msgid "Speakers"
+msgstr "Zvučnici"
+
+msgid "Square (1:1)"
+msgstr "Kvadrat (1:1)"
+
+msgid "Square PNG, at least 512×512 px. Without a custom icon the plugin generates one from the theme colours."
+msgstr "Kvadratni PNG, najmanje 512×512 px. Bez sopstvene ikone dodatak generiše ikonu iz boja teme."
+
+msgid "Standard — plugin default (max. 1240 px, centered)"
+msgstr "Standardno — podrazumevano za dodatak (maks. 1240 px, centrirano)"
+
+msgid "Start, middle and end of the gradient. Only used with the \"Custom\" theme."
+msgstr "Početak, sredina i kraj gradijenta. Koristi se samo sa temom „Prilagođeno“."
+
+msgid "Storage"
+msgstr "Skladište"
+
+msgid "Tablets"
+msgstr "Tableti"
+
+msgid "Tag / price"
+msgstr "Etiketa / cena"
+
+msgid "Tap the \"i\" next to a specification to find out what it means."
+msgstr "Dodirnite „i“ pored specifikacije da saznate šta znači."
+
+msgid "Test page — try the shortcodes here"
+msgstr "Probna stranica — isprobaj kratke kodove ovde"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Text and icon size"
+msgstr "Veličina teksta i ikona"
+
+msgid "The \"brain\" of the device. It determines overall speed, graphics performance and energy efficiency. A newer or higher-tier processor usually means faster apps and better battery management."
+msgstr "„Mozak“ uređaja. Određuje ukupnu brzinu, grafičke performanse i energetsku efikasnost. Noviji ili jači procesor obično znači brže aplikacije i bolje upravljanje baterijom."
+
+msgid "The automatic archive is also available at %s."
+msgstr "Automatska arhiva je dostupna i na %s."
+
+msgid "The date the manufacturer made the product available for purchase. The catalog shows the most recent products first."
+msgstr "Datum kada je proizvođač pustio proizvod u prodaju. Katalog prikazuje najnovije proizvode prve."
+
+msgid "The diagonal of the screen measured in inches (1\" = 2.54 cm). A bigger screen shows more content but makes the device larger and heavier."
+msgstr "Dijagonala ekrana u inčima (1\" = 2,54 cm). Veći ekran prikazuje više sadržaja, ali čini uređaj većim i težim."
+
+msgid "The fast, temporary memory used to run the system and open apps. More RAM lets more apps stay open at the same time without reloading and keeps multitasking fluid."
+msgstr "Brza, privremena memorija za rad sistema i otvorenih aplikacija. Više RAM-a omogućava da više aplikacija ostane otvoreno istovremeno bez ponovnog učitavanja i čini multitasking tečnim."
+
+msgid "The fields below come from %s: add, rename or remove attributes there and every product gets the new fields. Empty fields are simply not shown on the site."
+msgstr "Polja ispod dolaze iz %s: tamo dodajte, preimenujte ili uklonite atribute i svaki proizvod dobija nova polja. Prazna polja se jednostavno ne prikazuju na sajtu."
+
+msgid "The fifth generation of mobile networks: faster downloads and lower latency than 4G/LTE, where the operator provides coverage."
+msgstr "Peta generacija mobilnih mreža: brže preuzimanje i manje kašnjenje nego 4G/LTE, tamo gde operater ima pokrivenost."
+
+msgid "The format used to send audio over Bluetooth (SBC, AAC, aptX, LDAC…). Higher-quality codecs preserve more detail, but both the source and the headphones must support them."
+msgstr "Format za prenos zvuka preko Bluetooth-a (SBC, AAC, aptX, LDAC…). Kvalitetniji kodeci čuvaju više detalja, ali i izvor i slušalice moraju da ih podržavaju."
+
+msgid "The free edition compares 2 products; Pro compares up to 6."
+msgstr "Besplatno izdanje poredi 2 proizvoda; Pro do 6."
+
+msgid "The interface in English, Italian, French, German or Serbian, chosen with the flags — the choice is remembered."
+msgstr "Interfejs na engleskom, italijanskom, francuskom, nemačkom ili srpskom, biran zastavicama — izbor se pamti."
+
+msgid "The internal space for apps, photos, videos and files. Unlike RAM, what is saved here stays even when the device is switched off."
+msgstr "Unutrašnji prostor za aplikacije, fotografije, video zapise i datoteke. Za razliku od RAM-a, ono što je ovde sačuvano ostaje i kada je uređaj isključen."
+
+msgid "The main editor above holds the full description; the \"Excerpt\" field (below the editor) is the short text shown next to the image on the product page."
+msgstr "Glavni uređivač iznad sadrži pun opis; polje „Izvod“ (ispod uređivača) je kratak tekst prikazan pored slike na stranici proizvoda."
+
+msgid "The number of pixels that make up the image, width × height. More pixels on the same screen size mean sharper text and images."
+msgstr "Broj piksela koji čine sliku, širina × visina. Više piksela na istoj veličini ekrana znači oštriji tekst i slike."
+
+msgid "The page holding [svpcx_catalog]; used by the \"Back to catalog\" button on product pages."
+msgstr "Stranica koja sadrži [svpcx_catalog]; koristi je dugme „Nazad na katalog“ na stranicama proizvoda."
+
+msgid "The period during which the manufacturer or seller repairs or replaces the product free of charge for defects that are not caused by misuse."
+msgstr "Period tokom kojeg proizvođač ili prodavac besplatno popravlja ili zamenjuje proizvod zbog kvarova koji nisu izazvani nepravilnom upotrebom."
+
+msgid "The plugin speaks English, Italian, French, German and Serbian. Visitors change the language with the flag switcher shown on the catalog, product and comparison pages (or wherever you put the shortcode [svpcx_lang_switcher]). Choose here which languages to offer, their order, the default one and the icons."
+msgstr "Dodatak govori engleski, italijanski, francuski, nemački i srpski. Posetioci menjaju jezik zastavicama prikazanim na stranicama kataloga, proizvoda i poređenja (ili gde god postavite kratki kod [svpcx_lang_switcher]). Ovde izaberite koje jezike nudite, njihov redosled, podrazumevani jezik i ikone."
+
+msgid "The reversible universal connector used for charging and data transfer. The same plug can support different speeds and video output depending on the product."
+msgstr "Obostrani univerzalni priključak za punjenje i prenos podataka. Isti utikač može da podržava različite brzine i video izlaz u zavisnosti od proizvoda."
+
+msgid "The sample products use fictional brands and invented specifications; they only show how the plugin works. \"Rebuild filter index\" is useful after importing products from outside the plugin."
+msgstr "Primeri proizvoda koriste izmišljene brendove i specifikacije; samo pokazuju kako dodatak radi. „Ponovo izgradi indeks filtera“ je korisno nakon uvoza proizvoda izvan dodatka."
+
+msgid "The short name (max. 12 characters) is shown under the icon on the home screen."
+msgstr "Kratak naziv (najviše 12 znakova) prikazuje se ispod ikone na početnom ekranu."
+
+msgid "These texts appear in the \"i\" info popups next to attributes (spec sheet, comparison, filters). Link a term to an attribute from Products > Attributes."
+msgstr "Ovi tekstovi se pojavljuju u „i“ iskačućim prozorima pored atributa (tehnički list, poređenje, filteri). Povežite pojam sa atributom u Proizvodi > Atributi."
+
+msgid "This is a shared test installation: try every step below freely. All data goes back to the sample catalog every 5 minutes."
+msgstr "Ovo je zajednička probna instalacija: slobodno isprobajte svaki korak ispod. Svi podaci se vraćaju na primer kataloga svakih 5 minuta."
+
+msgid "This is your test page: edit it, move the shortcodes, add text, then view it on the site. Everything goes back to this state every 5 minutes."
+msgstr "Ovo je tvoja probna stranica: uredi je, premesti kratke kodove, dodaj tekst, pa je pogledaj na sajtu. Sve se vraća u ovo stanje svakih 5 minuta."
+
+msgid "This page is not available without a connection. Reconnect and try again."
+msgstr "Ova stranica nije dostupna bez veze. Povežite se ponovo i pokušajte opet."
+
+msgid "To place the switcher elsewhere use the shortcode [svpcx_lang_switcher] (optional: style=\"flags\", \"flags_labels\" or \"labels\")."
+msgstr "Da biste prebacivač postavili negde drugde, koristite kratki kod [svpcx_lang_switcher] (opciono: style=\"flags\", \"flags_labels\" ili \"labels\")."
+
+msgid "Toolbar style"
+msgstr "Stil trake sa alatkama"
+
+msgid "Toolbar with collapsible filter panel (under the search box)"
+msgstr "Traka sa alatkama sa sklopivim panelom filtera (ispod polja za pretragu)"
+
+msgid "Tools"
+msgstr "Alatke"
+
+msgid "Try everything: add products, change attributes, colors and settings. All data is reset to the sample catalog every 5 minutes (next reset in about %d min)."
+msgstr "Isprobajte sve: dodajte proizvode, promenite atribute, boje i podešavanja. Svi podaci se vraćaju na primer kataloga svakih 5 minuta (sledeće resetovanje za oko %d min)."
+
+msgid "Try everything: add products, change attributes, colors and settings. All data is reset to the sample catalog every 5 minutes."
+msgstr "Isprobajte sve: dodajte proizvode, promenite atribute, boje i podešavanja. Svi podaci se vraćaju na primer kataloga svakih 5 minuta."
+
+msgid "Try the admin area"
+msgstr "Isprobajte admin deo"
+
+msgid "Tune the look"
+msgstr "Podesite izgled"
+
+msgid "Type"
+msgstr "Tip"
+
+msgid "URL slug of product pages"
+msgstr "URL slug stranica proizvoda"
+
+msgid "USB-C"
+msgstr "USB-C"
+
+msgid "Unit"
+msgstr "Jedinica"
+
+msgid "Untick to hide this product without deleting it: it stays saved here and can be shown again at any time."
+msgstr "Odštiklirajte da sakrijete ovaj proizvod bez brisanja: ostaje sačuvan ovde i može ponovo da se prikaže u bilo kom trenutku."
+
+msgid "Untick to use the theme fonts only (no external request)."
+msgstr "Odštiklirajte da koristite samo fontove teme (bez spoljnog zahteva)."
+
+msgid "Update brand"
+msgstr "Ažuriraj brend"
+
+msgid "Update category"
+msgstr "Ažuriraj kategoriju"
+
+msgid "Use these images"
+msgstr "Koristi ove slike"
+
+msgid "Use this image"
+msgstr "Koristi ovu sliku"
+
+msgid "View details"
+msgstr "Pogledaj detalje"
+
+msgid "View product"
+msgstr "Pogledaj proizvod"
+
+msgid "View the test page"
+msgstr "Pogledaj probnu stranicu"
+
+msgid "Violet"
+msgstr "Ljubičasta"
+
+msgid "Visible on site"
+msgstr "Vidljivo na sajtu"
+
+msgid "Visible on the site (catalog, search and product page)"
+msgstr "Vidljivo na sajtu (katalog, pretraga i stranica proizvoda)"
+
+msgid "Visible title, e.g. RAM"
+msgstr "Vidljivi naslov, npr. RAM"
+
+msgid "Visitors can install the catalog on their phone or tablet like an app: icon on the home screen, full-screen window without browser bars, and the pages already visited keep working offline. Nothing to publish on an app store — it works from your site (HTTPS required)."
+msgstr "Posetioci mogu da instaliraju katalog na telefon ili tablet kao aplikaciju: ikona na početnom ekranu, prozor preko celog ekrana bez traka pregledača, a već posećene stranice rade i bez veze. Ništa se ne objavljuje u prodavnici aplikacija — radi sa vašeg sajta (potreban je HTTPS)."
+
+msgid "Volcano"
+msgstr "Vulkan"
+
+msgid "Warranty"
+msgstr "Garancija"
+
+msgid "Water and dust resistance (IP rating)"
+msgstr "Otpornost na vodu i prašinu (IP oznaka)"
+
+msgid "Water resistance"
+msgstr "Otpornost na vodu"
+
+msgid "Web app"
+msgstr "Veb aplikacija"
+
+msgid "Web app for phones and tablets"
+msgstr "Veb aplikacija za telefone i tablete"
+
+msgid "Weight"
+msgstr "Težina"
+
+msgid "What gets translated"
+msgstr "Šta se prevodi"
+
+msgid "What is: %s"
+msgstr "Šta je: %s"
+
+msgid "What visitors get"
+msgstr "Šta posetioci dobijaju"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wide (16:9)"
+msgstr "Široko (16:9)"
+
+msgid "Wireless charging"
+msgstr "Bežično punjenje"
+
+msgid "Wireless network connection. Newer generations (Wi-Fi 6, 6E, 7) are faster and cope better with many devices connected at once, provided the router supports them too."
+msgstr "Bežična mrežna veza. Novije generacije (Wi-Fi 6, 6E, 7) su brže i bolje podnose mnogo istovremeno povezanih uređaja, pod uslovom da ih i ruter podržava."
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "Yes / No"
+msgstr "Da / Ne"
+
+msgid "You are offline"
+msgstr "Niste povezani"
+
+msgid "You can compare up to %d products at a time."
+msgstr "Možete da uporedite najviše %d proizvoda odjednom."
+
+msgid "Zoom in"
+msgstr "Uvećaj"
+
+msgid "by date, name or price from Settings, or drag products and brands by hand in %s."
+msgstr "po datumu, nazivu ili ceni iz Podešavanja, ili ručno prevucite proizvode i brendove u %s."
+
+msgid "created directly from the product screen or from the Brands / Categories menus; they feed the filters and the \"Related products\" block."
+msgstr "prave se direktno sa ekrana proizvoda ili iz menija Brendovi / Kategorije; pune filtere i blok „Srodni proizvodi“."
+
+msgid "e.g. 749 CHF"
+msgstr "npr. 749 CHF"
+
+msgid "e.g. Screen size"
+msgstr "npr. Veličina ekrana"
+
+msgid "e.g. The lightest laptop of the range"
+msgstr "npr. Najlakši laptop u ponudi"
+
+msgid "e.g.\\nFoldable design\\n2-year warranty included\\nMade from recycled aluminium"
+msgstr "npr.\\nSklopivi dizajn\\nUključena garancija od 2 godine\\nNapravljeno od recikliranog aluminijuma"
+
+msgid "each colour has a name, a hex code and its own gallery; visitors switch colour on the product page and the images follow. The first image of the first colour is the catalog picture unless you set a main image."
+msgstr "svaka boja ima naziv, hex kod i sopstvenu galeriju; posetioci menjaju boju na stranici proizvoda i slike se menjaju. Prva slika prve boje je slika u katalogu, osim ako ne postavite glavnu sliku."
+
+msgid "hover a product in the list and click \"Trash\" (or select several and use \"Bulk actions > Move to Trash\"). A trashed product disappears from the site; it can be restored or deleted permanently from the Trash view."
+msgstr "pređite mišem preko proizvoda u listi i kliknite „Otpad“ (ili izaberite više njih i koristite „Grupne radnje > Premesti u otpad“). Proizvod u otpadu nestaje sa sajta; može da se vrati ili trajno obriše iz prikaza Otpad."
+
+msgid "in %s write a short explanation of technical terms; link a glossary entry to an attribute and visitors get a small \"i\" popup next to it."
+msgstr "u %s napišite kratko objašnjenje tehničkih pojmova; povežite pojam iz rečnika sa atributom i posetioci pored njega dobijaju malo „i“ sa iskačućim prozorom."
+
+msgid "open the product from \"All products\", change anything and click \"Update\". Changes are live immediately."
+msgstr "otvorite proizvod iz „Svi proizvodi“, promenite šta želite i kliknite „Ažuriraj“. Izmene su odmah vidljive."
+
+msgid "optional:"
+msgstr "opciono:"
+
+msgid "result"
+msgstr "rezultat"
+
+msgid "results"
+msgstr "rezultata"
+
+msgid "selected"
+msgstr "izabrano"
+
+msgid "switch the product to \"Draft\": it stays in the admin but not on the site."
+msgstr "prebacite proizvod u „Nacrt“: ostaje u adminu, ali ne i na sajtu."
+
+msgid "the 20 fictional products installed at the start can be removed with one click in Settings > Tools."
+msgstr "20 izmišljenih proizvoda instaliranih na početku mogu se ukloniti jednim klikom u Podešavanja > Alatke."
+
+msgid "unique_key (optional)"
+msgstr "jedinstveni_kljuc (opciono)"
+
+msgid "— Any product —"
+msgstr "— Bilo koji proizvod —"
+
+msgid "— Automatic archive —"
+msgstr "— Automatska arhiva —"
+
+msgid "— Same as \"Back to catalog\" page —"
+msgstr "— Isto kao stranica „Nazad na katalog“ —"
+
+msgid "— none —"
+msgstr "— ništa —"
+
+msgid "— not specified —"
+msgstr "— nije navedeno —"

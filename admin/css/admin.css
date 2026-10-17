@@ -1,0 +1,192 @@
+/*!
+ * Product Compare Hub — stile amministrazione (meta box prodotto, impostazioni, glossario)
+ */
+
+.pcx-admin-wrap .wp-picker-container { vertical-align: middle; margin-right: 12px; }
+
+.pcx-admin-label { display: block; font-weight: 600; margin-bottom: 6px; }
+
+/* Fieldset scheda tecnica */
+.pcx-admin-tabs { display: grid; gap: 18px; }
+.pcx-admin-fieldset {
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 4px 16px 12px;
+	background: #fff;
+}
+.pcx-admin-fieldset legend {
+	font-weight: 700;
+	padding: 0 8px;
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	color: #4F46E5;
+}
+.pcx-form-table th { width: 260px; font-weight: 500; }
+.pcx-form-table td, .pcx-form-table th { padding: 8px 10px; }
+
+/* Righe colori */
+.pcx-color-row {
+	display: grid;
+	grid-template-columns: 1fr auto auto auto;
+	align-items: center;
+	gap: 10px;
+	padding: 12px;
+	border: 1px solid #e2e2e6;
+	border-radius: 8px;
+	background: #fafafd;
+	margin-bottom: 10px;
+}
+.pcx-color-row-main { display: contents; }
+.pcx-color-name { min-width: 200px; }
+.pcx-color-hex-picker { width: 90px !important; }
+.pcx-remove-color, .pcx-remove-glossary {
+	color: #b32d2e;
+	font-size: 20px;
+	line-height: 1;
+	text-decoration: none;
+	padding: 0 6px;
+}
+.pcx-remove-color:hover, .pcx-remove-glossary:hover { color: #dc2626; }
+
+.pcx-color-thumbs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.pcx-color-thumb {
+	position: relative;
+	width: 64px;
+	height: 64px;
+	border-radius: 8px;
+	overflow: hidden;
+	border: 1px solid #dcdcde;
+	background: #fff;
+	display: inline-flex;
+}
+.pcx-color-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.pcx-thumb-remove {
+	position: absolute;
+	top: 2px; right: 2px;
+	background: rgba(20,20,31,.75);
+	color: #fff;
+	width: 18px; height: 18px;
+	border-radius: 50%;
+	display: flex; align-items: center; justify-content: center;
+	font-style: normal;
+	font-size: 13px;
+	cursor: pointer;
+	line-height: 1;
+}
+.pcx-thumb-remove:hover { background: #dc2626; }
+
+#pcx-add-color, #pcx-add-glossary { margin-top: 6px; }
+
+/* Glossario */
+.pcx-glossary-row {
+	display: grid;
+	grid-template-columns: 160px 220px 1fr auto;
+	gap: 10px;
+	align-items: start;
+	padding: 10px 12px;
+	border: 1px solid #e2e2e6;
+	border-radius: 8px;
+	background: #fafafd;
+	margin-bottom: 8px;
+}
+.pcx-glossary-row textarea { width: 100%; resize: vertical; }
+.pcx-glossary-key, .pcx-glossary-label { width: 100%; }
+
+@media (max-width: 782px) {
+	.pcx-color-row { grid-template-columns: 1fr; }
+	.pcx-glossary-row { grid-template-columns: 1fr; }
+}
+
+/* Pagina "Ordine catalogo": elenchi trascinabili (marche, modelli) */
+.pcx-order-list {
+	list-style: none;
+	margin: 10px 0 6px;
+	padding: 0;
+	max-width: 640px;
+	max-height: 520px;
+	overflow-y: auto;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+.pcx-order-list-phones { max-height: 640px; }
+.pcx-order-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 12px;
+	border-bottom: 1px solid #eee;
+	background: #fff;
+}
+.pcx-order-item:last-child { border-bottom: none; }
+.pcx-order-handle {
+	cursor: grab;
+	color: #a7aaad;
+	letter-spacing: -2px;
+	font-size: 14px;
+	user-select: none;
+	flex: none;
+}
+.pcx-order-item.ui-sortable-helper { box-shadow: 0 6px 16px rgba(0,0,0,.12); border-radius: 6px; }
+.pcx-order-placeholder { background: #f0f6fc; border: 1.5px dashed #4F46E5; border-radius: 6px; visibility: visible !important; }
+.pcx-order-brand-tag {
+	flex: none;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+	color: #4F46E5;
+	background: #eef0fd;
+	border-radius: 4px;
+	padding: 2px 7px;
+}
+.pcx-order-label { flex: 1; }
+.pcx-order-status { margin-left: 10px; font-size: 13px; font-weight: 600; color: #16A34A; }
+.pcx-order-status-error { color: #DC2626; }
+#pcx-order-phones-search { margin-bottom: 4px; }
+
+/* Quick start box (Settings) */
+.pcx-admin-intro { background: #fff; border: 1px solid #dcdcde; border-left: 4px solid #4F46E5; border-radius: 8px; padding: 6px 18px 12px; max-width: 900px; margin: 12px 0 18px; }
+.pcx-admin-intro h2 { margin: 10px 0 6px; font-size: 15px; }
+.pcx-admin-intro ol { margin: 0 0 0 18px; }
+.pcx-admin-intro li { margin-bottom: 6px; }
+
+/* Attribute schema editor */
+.pcx-schema-group { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 12px 14px 6px; margin-bottom: 14px; max-width: 1100px; }
+.pcx-schema-group-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.pcx-schema-group-title { flex: 1; font-weight: 600; font-size: 14px; }
+.pcx-remove-group, .pcx-remove-attr { color: #b32d2e; font-size: 20px; line-height: 1; text-decoration: none; padding: 0 6px; }
+.pcx-remove-group:hover, .pcx-remove-attr:hover { color: #dc2626; }
+.pcx-schema-attrs-head, .pcx-schema-attr { display: grid; grid-template-columns: 24px 1.4fr 1.6fr 90px 1fr 48px 48px 28px; gap: 8px; align-items: center; }
+.pcx-schema-attrs-head { padding: 4px 0 4px 32px; grid-template-columns: 1.4fr 1.6fr 90px 1fr 48px 48px 28px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #646970; font-weight: 600; }
+.pcx-schema-attr { padding: 6px 0; border-top: 1px solid #f0f0f1; }
+.pcx-schema-attr input[type=text], .pcx-schema-attr select { width: 100%; min-width: 0; }
+.pcx-schema-check { text-align: center; }
+.pcx-schema-check input { margin: 0; }
+.pcx-schema-attr.ui-sortable-helper, .pcx-schema-group.ui-sortable-helper { box-shadow: 0 6px 16px rgba(0,0,0,.12); background: #fff; }
+@media (max-width: 1100px) {
+	.pcx-schema-attrs-head { display: none; }
+	.pcx-schema-attr { grid-template-columns: 24px 1fr 1fr; }
+	.pcx-schema-attr .pcx-schema-check { text-align: left; }
+}
+
+/* Languages */
+.pcx-lang-table td { vertical-align: middle; }
+.pcx-lang-icon-cell { white-space: nowrap; }
+.pcx-lang-icon-preview { display: inline-block; vertical-align: middle; margin-right: 8px; }
+.pcx-lang-icon-preview .pcx-lang-icon, .pcx-lang-icon-preview svg, .pcx-lang-icon-preview img { display: inline-block; width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); vertical-align: middle; object-fit: cover; }
+
+/* Guide */
+.pcx-guide .pcx-guide-intro { font-size: 15px; max-width: 900px; }
+.pcx-guide-steps { display: grid; gap: 14px; max-width: 980px; margin: 10px 0 24px; }
+.pcx-guide-step { display: flex; gap: 14px; background: #fff; border: 1px solid #dcdcde; border-radius: 10px; padding: 14px 16px; }
+.pcx-guide-step h3 { margin: 2px 0 6px; }
+.pcx-guide-step p { margin: 0; }
+.pcx-guide-n { flex: 0 0 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; background: linear-gradient(135deg, #7C3AED, #22D3EE); }
+.pcx-guide-list { max-width: 980px; list-style: disc; padding-left: 22px; }
+.pcx-guide-list li { margin-bottom: 8px; line-height: 1.5; }
+.pcx-app-icon-preview .pcx-lang-icon, .pcx-app-icon-preview img { width: 48px !important; height: 48px !important; border-radius: 10px; }
+/* Pro notes */
+.pcx-pro-badge { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 2px 6px; border-radius: 4px; color: #fff; background: linear-gradient(90deg, #7C3AED, #22D3EE); vertical-align: middle; margin-right: 4px; }
+.pcx-pro-note { margin-top: 6px !important; }
