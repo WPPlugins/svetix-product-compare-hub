@@ -35,7 +35,9 @@ if ( ! function_exists( 'svpcx_uninstall_cleanup' ) ) {
 				}
 			}
 		}
-		foreach ( array( 'svpcx_settings', 'svpcx_glossary_terms', 'svpcx_schema', 'svpcx_manual_product_order', 'svpcx_manual_brand_order', 'svpcx_seed_requested', 'svpcx_activated_once', 'svpcx_demo_last_reset' ) as $option ) {
+		// Includes the options written by earlier versions (glossary, manual
+		// order) so an installation upgraded to the Lite edition leaves nothing behind.
+		foreach ( array( 'svpcx_settings', 'svpcx_schema', 'svpcx_version', 'svpcx_seed_requested', 'svpcx_activated_once', 'svpcx_demo_last_reset', 'svpcx_glossary_terms', 'svpcx_manual_product_order', 'svpcx_manual_brand_order' ) as $option ) {
 			delete_option( $option );
 		}
 	}

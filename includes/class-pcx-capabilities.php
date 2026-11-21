@@ -1,7 +1,7 @@
 <?php
 /**
  * Capabilities. Products have their own capability set (edit_svpcx_products…)
- * and the plugin screens (attributes, glossary, order, settings) require
+ * and the plugin screens (attributes, settings, guide) require
  * 'svpcx_manage'. Administrators get everything automatically; the demo build
  * gives the same capabilities to a restricted demo user.
  *

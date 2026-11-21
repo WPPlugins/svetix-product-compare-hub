@@ -32,6 +32,23 @@ class SVPCX_Schema {
 	private function __construct() {}
 
 	/**
+	 * Translates a runtime label (attribute label, group title, sample
+	 * category name) when a translation exists for it, otherwise returns it
+	 * unchanged. Default labels are stored in English, so community language
+	 * packs translate them; labels typed by the site owner are shown as typed.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	public static function label( $text ) {
+		$text = (string) $text;
+		if ( '' === $text ) {
+			return $text;
+		}
+		return translate( $text, 'svetix-product-compare-hub' ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
+	}
+
+	/**
 	 * Icons available for attribute groups (key => label). Markup in SVPCX_Render::icon().
 	 *
 	 * @return array
@@ -143,10 +160,20 @@ class SVPCX_Schema {
 		$this->cache = $groups;
 	}
 
+	/**
+	 * Seeds the default schema on a fresh installation. The labels are stored
+	 * in English (source language) so they can be translated on the fly for
+	 * every site language by label().
+	 */
 	public function maybe_seed_defaults() {
 		$existing = get_option( self::OPTION_KEY, array() );
-		if ( empty( $existing ) ) {
-			update_option( self::OPTION_KEY, $this->defaults() );
+		if ( ! empty( $existing ) ) {
+			return;
+		}
+		$switched = function_exists( 'switch_to_locale' ) && 'en_US' !== determine_locale() && switch_to_locale( 'en_US' );
+		update_option( self::OPTION_KEY, $this->defaults() );
+		if ( $switched ) {
+			restore_previous_locale();
 		}
 	}
 
@@ -214,13 +241,12 @@ class SVPCX_Schema {
 					$type = isset( $attr['type'] ) && in_array( $attr['type'], self::TYPES, true ) ? $attr['type'] : 'text';
 
 					$attrs[] = array(
-						'key'      => $key,
-						'label'    => $label,
-						'type'     => $type,
-						'unit'     => isset( $attr['unit'] ) ? sanitize_text_field( $attr['unit'] ) : '',
-						'filter'   => empty( $attr['filter'] ) ? 0 : 1,
-						'card'     => empty( $attr['card'] ) ? 0 : 1,
-						'glossary' => isset( $attr['glossary'] ) ? sanitize_key( $attr['glossary'] ) : '',
+						'key'    => $key,
+						'label'  => $label,
+						'type'   => $type,
+						'unit'   => isset( $attr['unit'] ) ? sanitize_text_field( $attr['unit'] ) : '',
+						'filter' => empty( $attr['filter'] ) ? 0 : 1,
+						'card'   => empty( $attr['card'] ) ? 0 : 1,
 					);
 				}
 			}
@@ -244,8 +270,8 @@ class SVPCX_Schema {
 	 * @return array
 	 */
 	public function defaults() {
-		$a = function ( $key, $label, $type = 'text', $unit = '', $filter = 0, $card = 0, $glossary = '' ) {
-			return compact( 'key', 'label', 'type', 'unit', 'filter', 'card', 'glossary' );
+		$a = function ( $key, $label, $type = 'text', $unit = '', $filter = 0, $card = 0 ) {
+			return compact( 'key', 'label', 'type', 'unit', 'filter', 'card' );
 		};
 
 		return array(
@@ -254,10 +280,10 @@ class SVPCX_Schema {
 				'title'      => __( 'Display', 'svetix-product-compare-hub' ),
 				'icon'       => 'display',
 				'attributes' => array(
-					$a( 'display_size', __( 'Screen size', 'svetix-product-compare-hub' ), 'number', '"', 0, 1, 'screen_size' ),
-					$a( 'display_type', __( 'Screen type', 'svetix-product-compare-hub' ), 'text', '', 1, 0, 'oled' ),
-					$a( 'display_resolution', __( 'Resolution', 'svetix-product-compare-hub' ), 'text', '', 0, 0, 'resolution' ),
-					$a( 'display_refresh', __( 'Refresh rate', 'svetix-product-compare-hub' ), 'number', 'Hz', 0, 0, 'refresh_rate' ),
+					$a( 'display_size', __( 'Screen size', 'svetix-product-compare-hub' ), 'number', '"', 0, 1 ),
+					$a( 'display_type', __( 'Screen type', 'svetix-product-compare-hub' ), 'text', '', 1, 0 ),
+					$a( 'display_resolution', __( 'Resolution', 'svetix-product-compare-hub' ), 'text', '', 0, 0 ),
+					$a( 'display_refresh', __( 'Refresh rate', 'svetix-product-compare-hub' ), 'number', 'Hz', 0, 0 ),
 				),
 			),
 			array(
@@ -265,10 +291,10 @@ class SVPCX_Schema {
 				'title'      => __( 'Performance', 'svetix-product-compare-hub' ),
 				'icon'       => 'chip',
 				'attributes' => array(
-					$a( 'processor', __( 'Processor', 'svetix-product-compare-hub' ), 'text', '', 0, 0, 'processor' ),
-					$a( 'ram', __( 'Memory (RAM)', 'svetix-product-compare-hub' ), 'multi', 'GB', 1, 1, 'ram' ),
-					$a( 'storage', __( 'Storage', 'svetix-product-compare-hub' ), 'multi', 'GB', 1, 1, 'storage' ),
-					$a( 'os', __( 'Operating system', 'svetix-product-compare-hub' ), 'text', '', 1, 0, '' ),
+					$a( 'processor', __( 'Processor', 'svetix-product-compare-hub' ), 'text', '', 0, 0 ),
+					$a( 'ram', __( 'Memory (RAM)', 'svetix-product-compare-hub' ), 'multi', 'GB', 1, 1 ),
+					$a( 'storage', __( 'Storage', 'svetix-product-compare-hub' ), 'multi', 'GB', 1, 1 ),
+					$a( 'os', __( 'Operating system', 'svetix-product-compare-hub' ), 'text', '', 1, 0 ),
 				),
 			),
 			array(
@@ -276,10 +302,10 @@ class SVPCX_Schema {
 				'title'      => __( 'Battery & charging', 'svetix-product-compare-hub' ),
 				'icon'       => 'battery',
 				'attributes' => array(
-					$a( 'battery_capacity', __( 'Battery capacity', 'svetix-product-compare-hub' ), 'number', 'mAh', 0, 0, 'battery' ),
-					$a( 'battery_life', __( 'Battery life', 'svetix-product-compare-hub' ), 'text', '', 0, 1, 'battery' ),
-					$a( 'charging', __( 'Charging', 'svetix-product-compare-hub' ), 'text', '', 0, 0, 'fast_charging' ),
-					$a( 'wireless_charging', __( 'Wireless charging', 'svetix-product-compare-hub' ), 'yesno', '', 1, 0, 'wireless_charging' ),
+					$a( 'battery_capacity', __( 'Battery capacity', 'svetix-product-compare-hub' ), 'number', 'mAh', 0, 0 ),
+					$a( 'battery_life', __( 'Battery life', 'svetix-product-compare-hub' ), 'text', '', 0, 1 ),
+					$a( 'charging', __( 'Charging', 'svetix-product-compare-hub' ), 'text', '', 0, 0 ),
+					$a( 'wireless_charging', __( 'Wireless charging', 'svetix-product-compare-hub' ), 'yesno', '', 1, 0 ),
 				),
 			),
 			array(
@@ -287,10 +313,10 @@ class SVPCX_Schema {
 				'title'      => __( 'Connectivity', 'svetix-product-compare-hub' ),
 				'icon'       => 'signal',
 				'attributes' => array(
-					$a( 'wifi', __( 'Wi-Fi', 'svetix-product-compare-hub' ), 'text', '', 0, 0, 'wifi' ),
-					$a( 'bluetooth', __( 'Bluetooth', 'svetix-product-compare-hub' ), 'text', '', 0, 0, 'bluetooth' ),
-					$a( 'ports', __( 'Ports', 'svetix-product-compare-hub' ), 'text', '', 0, 0, 'usb_c' ),
-					$a( 'cellular', __( 'Mobile network', 'svetix-product-compare-hub' ), 'text', '', 1, 0, '5g' ),
+					$a( 'wifi', __( 'Wi-Fi', 'svetix-product-compare-hub' ), 'text', '', 0, 0 ),
+					$a( 'bluetooth', __( 'Bluetooth', 'svetix-product-compare-hub' ), 'text', '', 0, 0 ),
+					$a( 'ports', __( 'Ports', 'svetix-product-compare-hub' ), 'text', '', 0, 0 ),
+					$a( 'cellular', __( 'Mobile network', 'svetix-product-compare-hub' ), 'text', '', 1, 0 ),
 				),
 			),
 			array(
@@ -298,9 +324,9 @@ class SVPCX_Schema {
 				'title'      => __( 'Audio', 'svetix-product-compare-hub' ),
 				'icon'       => 'audio',
 				'attributes' => array(
-					$a( 'speakers', __( 'Speakers', 'svetix-product-compare-hub' ), 'text', '', 0, 0, '' ),
-					$a( 'noise_cancelling', __( 'Active noise cancelling', 'svetix-product-compare-hub' ), 'yesno', '', 1, 0, 'anc' ),
-					$a( 'codecs', __( 'Audio codecs', 'svetix-product-compare-hub' ), 'text', '', 0, 0, 'codec' ),
+					$a( 'speakers', __( 'Speakers', 'svetix-product-compare-hub' ), 'text', '', 0, 0 ),
+					$a( 'noise_cancelling', __( 'Active noise cancelling', 'svetix-product-compare-hub' ), 'yesno', '', 1, 0 ),
+					$a( 'codecs', __( 'Audio codecs', 'svetix-product-compare-hub' ), 'text', '', 0, 0 ),
 				),
 			),
 			array(
@@ -308,11 +334,11 @@ class SVPCX_Schema {
 				'title'      => __( 'Design & durability', 'svetix-product-compare-hub' ),
 				'icon'       => 'shield',
 				'attributes' => array(
-					$a( 'dimensions', __( 'Dimensions', 'svetix-product-compare-hub' ), 'text', '', 0, 0, '' ),
-					$a( 'weight', __( 'Weight', 'svetix-product-compare-hub' ), 'number', 'g', 0, 1, '' ),
-					$a( 'materials', __( 'Materials', 'svetix-product-compare-hub' ), 'text', '', 0, 0, '' ),
-					$a( 'water_resistance', __( 'Water resistance', 'svetix-product-compare-hub' ), 'text', '', 1, 0, 'ip_rating' ),
-					$a( 'warranty', __( 'Warranty', 'svetix-product-compare-hub' ), 'text', '', 0, 0, 'warranty' ),
+					$a( 'dimensions', __( 'Dimensions', 'svetix-product-compare-hub' ), 'text', '', 0, 0 ),
+					$a( 'weight', __( 'Weight', 'svetix-product-compare-hub' ), 'number', 'g', 0, 1 ),
+					$a( 'materials', __( 'Materials', 'svetix-product-compare-hub' ), 'text', '', 0, 0 ),
+					$a( 'water_resistance', __( 'Water resistance', 'svetix-product-compare-hub' ), 'text', '', 1, 0 ),
+					$a( 'warranty', __( 'Warranty', 'svetix-product-compare-hub' ), 'text', '', 0, 0 ),
 				),
 			),
 		);

@@ -1,6 +1,8 @@
 <?php
 /**
- * Saving is always allowed in this edition.
+ * Lite edition: there is no license to check. Saving is always allowed and
+ * no notice is shown; the class only exposes the Freemius links used by the
+ * plain-text "available in Pro" hints.
  *
  * @package Product_Compare_Hub
  */
@@ -34,7 +36,7 @@ class SVPCX_License {
 	}
 
 	/**
-	 * Saving is always allowed in this edition.
+	 * Saving is always allowed in the Lite edition.
 	 *
 	 * @return bool
 	 */
@@ -43,7 +45,7 @@ class SVPCX_License {
 	}
 
 	/**
-	 * The directory edition never asks for a license before saving.
+	 * The Lite edition never asks for a license before saving.
 	 */
 	public static function needs_activation() {
 		return false;

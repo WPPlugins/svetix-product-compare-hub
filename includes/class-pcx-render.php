@@ -1,8 +1,8 @@
 <?php
 /**
- * Shared rendering: catalog card, product page, comparison table, spec rows
- * with glossary popups, color gallery. Used by templates, shortcodes and AJAX
- * so the markup is identical everywhere.
+ * Shared rendering: catalog card, product page, comparison table and spec
+ * rows. Used by templates, shortcodes and AJAX so the markup is identical
+ * everywhere.
  *
  * @package Product_Compare_Hub
  */
@@ -36,51 +36,31 @@ class SVPCX_Render {
 		if ( ! $timestamp ) {
 			return '';
 		}
-		if ( is_admin() && ! wp_doing_ajax() ) {
-			return date_i18n( $format, $timestamp );
-		}
-		// Front end: month names follow the language chosen with the flags
-		// (only 'F' and 'M' are localized; the other characters are standard PHP date format).
-		$months = array(
-			__( 'January', 'svetix-product-compare-hub' ), __( 'February', 'svetix-product-compare-hub' ), __( 'March', 'svetix-product-compare-hub' ), __( 'April', 'svetix-product-compare-hub' ), __( 'May', 'svetix-product-compare-hub' ), __( 'June', 'svetix-product-compare-hub' ),
-			__( 'July', 'svetix-product-compare-hub' ), __( 'August', 'svetix-product-compare-hub' ), __( 'September', 'svetix-product-compare-hub' ), __( 'October', 'svetix-product-compare-hub' ), __( 'November', 'svetix-product-compare-hub' ), __( 'December', 'svetix-product-compare-hub' ),
-		);
-		$month  = $months[ (int) gmdate( 'n', $timestamp ) - 1 ];
-		$short  = function_exists( 'mb_substr' ) ? mb_substr( $month, 0, 3 ) : substr( $month, 0, 3 );
-		$out    = gmdate( str_replace( array( 'F', 'M' ), array( '\\F', '\\M' ), $format ), $timestamp );
-		return strtr( $out, array( 'F' => $month, 'M' => $short ) );
+		return date_i18n( $format, $timestamp );
 	}
 
 	public static function get_price( $post_id ) {
 		return trim( (string) get_post_meta( $post_id, '_svpcx_price', true ) );
 	}
 
-	public static function get_special_features( $post_id ) {
-		$special = get_post_meta( $post_id, '_svpcx_special', true );
-		return is_array( $special ) ? array_filter( $special ) : array();
-	}
-
-	public static function get_colors( $post_id ) {
-		$colors = get_post_meta( $post_id, '_svpcx_colors', true );
-		return is_array( $colors ) ? array_values( $colors ) : array();
-	}
-
-	public static function get_cover_image( $post_id ) {
+	/**
+	 * URL of the main image picked in the product editor (may be a data: URI
+	 * for the sample illustrations). Empty when the product relies on the
+	 * WordPress featured image instead.
+	 */
+	public static function get_main_image( $post_id ) {
 		$url = get_post_meta( $post_id, '_svpcx_cover_image', true );
 		return is_string( $url ) ? $url : '';
 	}
 
 	/**
-	 * Thumbnail used in the catalog card, compare bar and comparison table.
+	 * Image used everywhere (catalog card, product page, compare bar and
+	 * comparison table): the main image field, else the featured image.
 	 */
 	public static function get_thumb_url( $post_id, $size = 'medium_large' ) {
-		$cover = self::get_cover_image( $post_id );
-		if ( $cover ) {
-			return $cover;
-		}
-		$colors = self::get_colors( $post_id );
-		if ( ! empty( $colors[0]['images'][0] ) ) {
-			return $colors[0]['images'][0];
+		$main = self::get_main_image( $post_id );
+		if ( $main ) {
+			return $main;
 		}
 		if ( has_post_thumbnail( $post_id ) ) {
 			return get_the_post_thumbnail_url( $post_id, $size );
@@ -95,7 +75,7 @@ class SVPCX_Render {
 
 	public static function get_category_name( $post_id ) {
 		$terms = get_the_terms( $post_id, SVPCX_TAXONOMY_CATEGORY );
-		return ( $terms && ! is_wp_error( $terms ) ) ? SVPCX_I18n::t( $terms[0]->name ) : '';
+		return ( $terms && ! is_wp_error( $terms ) ) ? SVPCX_Schema::label( $terms[0]->name ) : '';
 	}
 
 	/**
@@ -136,7 +116,6 @@ class SVPCX_Render {
 			'search'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>',
 			'close'    => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>',
 			'chevron'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
-			'expand'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>',
 			'filter'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
 			'sparkles' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M4 12h4M16 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/><circle cx="12" cy="12" r="2.3"/></svg>',
 			'calendar' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="8.2" cy="14.3" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.3" r="1" fill="currentColor" stroke="none"/><circle cx="8.2" cy="17.6" r="1" fill="currentColor" stroke="none"/></svg>',
@@ -158,26 +137,13 @@ class SVPCX_Render {
 	/* Spec rows                                                            */
 	/* ------------------------------------------------------------------ */
 
-	public static function info_button( $term_key, $label = '' ) {
-		if ( empty( $term_key ) || ! SVPCX_Glossary::instance()->get_term( $term_key ) ) {
-			return '';
-		}
-		$aria = $label ? sprintf( /* translators: %s: attribute name */ __( 'What is: %s', 'svetix-product-compare-hub' ), $label ) : __( 'More information', 'svetix-product-compare-hub' );
-		return sprintf(
-			'<button type="button" class="pcx-info-btn notranslate" translate="no" data-pcx-term="%1$s" aria-label="%2$s">i</button>',
-			esc_attr( $term_key ),
-			esc_attr( $aria )
-		);
-	}
-
-	public static function spec_row( $label, $value, $term_key = '', $is_long = false ) {
+	public static function spec_row( $label, $value, $is_long = false ) {
 		if ( '' === trim( (string) $value ) ) {
 			return '';
 		}
 		return sprintf(
-			'<div class="pcx-spec-row%4$s"><span class="pcx-spec-label">%1$s%2$s</span><span class="pcx-spec-value">%3$s</span></div>',
+			'<div class="pcx-spec-row%3$s"><span class="pcx-spec-label">%1$s</span><span class="pcx-spec-value">%2$s</span></div>',
 			esc_html( $label ),
-			self::info_button( $term_key, $label ),
 			$is_long ? nl2br( esc_html( $value ) ) : esc_html( $value ),
 			$is_long ? ' pcx-spec-row-long' : ''
 		);
@@ -185,7 +151,7 @@ class SVPCX_Render {
 
 	/**
 	 * Full spec sheet of a product: one section per schema group with at
-	 * least one filled attribute, then the highlights list.
+	 * least one filled attribute.
 	 */
 	public static function render_spec_sections( $post_id ) {
 		$attrs = self::get_attrs( $post_id );
@@ -197,7 +163,7 @@ class SVPCX_Render {
 		$rows         = '';
 		$rows        .= self::spec_row( __( 'Category', 'svetix-product-compare-hub' ), $category );
 		$rows        .= self::spec_row( __( 'Brand', 'svetix-product-compare-hub' ), $brand );
-		$rows        .= self::spec_row( __( 'Release date', 'svetix-product-compare-hub' ), $release_date, 'release_date' );
+		$rows        .= self::spec_row( __( 'Release date', 'svetix-product-compare-hub' ), $release_date );
 		if ( $rows ) {
 			$out .= '<div class="pcx-spec-section"><h3 class="pcx-spec-section-title"><span class="pcx-icon-badge">' . self::icon( 'info' ) . '</span>' . esc_html__( 'Overview', 'svetix-product-compare-hub' ) . '</h3><div class="pcx-spec-grid">' . $rows . '</div></div>';
 		}
@@ -208,103 +174,38 @@ class SVPCX_Render {
 				if ( ! isset( $attrs[ $attr['key'] ] ) || '' === trim( (string) $attrs[ $attr['key'] ] ) ) {
 					continue;
 				}
-				$rows .= self::spec_row( SVPCX_I18n::t( $attr['label'] ), SVPCX_Schema::format_value( $attr, $attrs[ $attr['key'] ] ), $attr['glossary'], 'longtext' === $attr['type'] );
+				$rows .= self::spec_row( SVPCX_Schema::label( $attr['label'] ), SVPCX_Schema::format_value( $attr, $attrs[ $attr['key'] ] ), 'longtext' === $attr['type'] );
 			}
 			if ( '' === $rows ) {
 				continue;
 			}
 			$out .= '<div class="pcx-spec-section">';
-			$out .= '<h3 class="pcx-spec-section-title"><span class="pcx-icon-badge">' . self::icon( $group['icon'] ) . '</span>' . esc_html( SVPCX_I18n::t( $group['title'] ) ) . '</h3>';
+			$out .= '<h3 class="pcx-spec-section-title"><span class="pcx-icon-badge">' . self::icon( $group['icon'] ) . '</span>' . esc_html( SVPCX_Schema::label( $group['title'] ) ) . '</h3>';
 			$out .= '<div class="pcx-spec-grid">' . $rows . '</div>';
 			$out .= '</div>';
-		}
-
-		$special = self::get_special_features( $post_id );
-		if ( ! empty( $special ) ) {
-			$out .= '<div class="pcx-spec-section">';
-			$out .= '<h3 class="pcx-spec-section-title"><span class="pcx-icon-badge">' . self::icon( 'sparkles' ) . '</span>' . esc_html__( 'Highlights', 'svetix-product-compare-hub' ) . '</h3>';
-			$out .= '<ul class="pcx-special-list">';
-			foreach ( $special as $item ) {
-				if ( '' !== trim( $item ) ) {
-					$out .= '<li>' . esc_html( $item ) . '</li>';
-				}
-			}
-			$out .= '</ul></div>';
 		}
 
 		return $out;
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* Gallery                                                              */
+	/* Main image (product page)                                            */
 	/* ------------------------------------------------------------------ */
 
-	private static function gallery_zoom_hint() {
-		return '<button type="button" class="pcx-gallery-zoom-hint notranslate" translate="no" aria-label="' . esc_attr__( 'Enlarge image', 'svetix-product-compare-hub' ) . '">' . self::icon( 'expand' ) . '</button>';
-	}
-
-	public static function render_gallery_and_colors( $post_id ) {
-		$colors       = self::get_colors( $post_id );
+	public static function render_main_image( $post_id ) {
 		$settings     = SVPCX_Admin::get_settings();
 		$effect_class = 'pcx-img-effect-' . $settings['image_effect'];
-		$bg_class     = 'pcx-gallery-bg-' . $settings['gallery_background'];
+		$bg_class     = 'pcx-hero-bg-' . $settings['hero_background'];
+		$main_image   = self::get_main_image( $post_id );
 
-		if ( empty( $colors ) ) {
-			$cover_image = self::get_cover_image( $post_id );
-			if ( $cover_image ) {
-				$thumb = '<img src="' . self::esc_image_url( $cover_image ) . '" alt="" class="pcx-gallery-image">';
-			} else {
-				$thumb = get_the_post_thumbnail( $post_id, 'large', array( 'class' => 'pcx-gallery-image' ) );
-			}
-			$inner = $thumb ? $thumb . self::gallery_zoom_hint() : '<div class="pcx-gallery-empty">' . self::icon( 'box' ) . '</div>';
-			return '<div class="pcx-gallery"><div class="pcx-gallery-main ' . esc_attr( $effect_class ) . ' ' . esc_attr( $bg_class ) . '">' . $inner . '</div></div>';
+		if ( $main_image ) {
+			$inner = '<img src="' . self::esc_image_url( $main_image ) . '" alt="' . esc_attr( get_the_title( $post_id ) ) . '" class="pcx-hero-image">';
+		} elseif ( has_post_thumbnail( $post_id ) ) {
+			$inner = get_the_post_thumbnail( $post_id, 'large', array( 'class' => 'pcx-hero-image' ) );
+		} else {
+			$inner = '<div class="pcx-hero-empty">' . self::icon( 'box' ) . '</div>';
 		}
-
-		$gallery_data = array();
-		foreach ( $colors as $color ) {
-			$slug                  = isset( $color['slug'] ) ? $color['slug'] : sanitize_title( $color['name'] );
-			$gallery_data[ $slug ] = ! empty( $color['images'] ) ? array_values( $color['images'] ) : array();
-		}
-		$first_slug   = isset( $colors[0]['slug'] ) ? $colors[0]['slug'] : sanitize_title( $colors[0]['name'] );
-		$first_images = isset( $gallery_data[ $first_slug ] ) ? $gallery_data[ $first_slug ] : array();
-
-		ob_start();
-		?>
-		<div class="pcx-gallery" data-pcx-gallery data-gallery-json="<?php echo esc_attr( wp_json_encode( $gallery_data ) ); ?>">
-			<div class="pcx-gallery-main <?php echo esc_attr( $effect_class ); ?> <?php echo esc_attr( $bg_class ); ?>">
-				<?php foreach ( $first_images as $idx => $url ) : ?>
-					<img src="<?php echo esc_url( $url, array( 'http', 'https', 'data' ) ); ?>" alt="" class="pcx-gallery-image<?php echo 0 === $idx ? ' is-active' : ''; ?>" data-idx="<?php echo (int) $idx; ?>">
-				<?php endforeach; ?>
-				<?php if ( empty( $first_images ) ) : ?>
-					<div class="pcx-gallery-empty"><?php echo wp_kses( self::icon( 'box' ), svpcx_allowed_html() ); ?></div>
-				<?php else : ?>
-					<?php echo wp_kses( self::gallery_zoom_hint(), svpcx_allowed_html() ); ?>
-				<?php endif; ?>
-				<div class="pcx-gallery-glow" aria-hidden="true"></div>
-			</div>
-			<?php if ( count( $first_images ) > 1 ) : ?>
-			<div class="pcx-gallery-thumbs" data-pcx-thumbs>
-				<?php foreach ( $first_images as $idx => $url ) : ?>
-					<button type="button" class="pcx-gallery-thumb<?php echo 0 === $idx ? ' is-active' : ''; ?>" data-idx="<?php echo (int) $idx; ?>"><img src="<?php echo esc_url( $url, array( 'http', 'https', 'data' ) ); ?>" alt=""></button>
-				<?php endforeach; ?>
-			</div>
-			<?php endif; ?>
-
-			<div class="pcx-color-picker">
-				<span class="pcx-color-picker-label">
-					<?php esc_html_e( 'Color:', 'svetix-product-compare-hub' ); ?>
-					<strong data-pcx-color-name><?php echo esc_html( $colors[0]['name'] ); ?></strong>
-				</span>
-				<div class="pcx-swatches" role="radiogroup" aria-label="<?php esc_attr_e( 'Choose a color', 'svetix-product-compare-hub' ); ?>">
-					<?php foreach ( $colors as $i => $color ) :
-						$slug = isset( $color['slug'] ) ? $color['slug'] : sanitize_title( $color['name'] ); ?>
-						<button type="button" class="pcx-swatch<?php echo 0 === $i ? ' is-active' : ''; ?>" style="--pcx-swatch-color: <?php echo esc_attr( $color['hex'] ); ?>;" data-slug="<?php echo esc_attr( $slug ); ?>" data-name="<?php echo esc_attr( $color['name'] ); ?>" role="radio" aria-checked="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( $color['name'] ); ?>" title="<?php echo esc_attr( $color['name'] ); ?>"></button>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</div>
-		<?php
-		return ob_get_clean();
+		return '<div class="pcx-hero"><div class="pcx-hero-main ' . esc_attr( $effect_class ) . ' ' . esc_attr( $bg_class ) . '">' . $inner . '<div class="pcx-hero-glow" aria-hidden="true"></div></div></div>';
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -315,7 +216,6 @@ class SVPCX_Render {
 		$brand_name   = self::get_brand_name( $post_id );
 		$category     = self::get_category_name( $post_id );
 		$subtitle     = get_post_meta( $post_id, '_svpcx_subtitle', true );
-		$colors       = self::get_colors( $post_id );
 		$release_date = self::format_release_date( $post_id, 'M Y' );
 		$price        = self::get_price( $post_id );
 		$thumb_url    = self::get_thumb_url( $post_id );
@@ -328,7 +228,7 @@ class SVPCX_Render {
 			if ( isset( $attrs[ $key ] ) && '' !== trim( (string) $attrs[ $key ] ) ) {
 				$txt = SVPCX_Schema::format_value_short( $attr, $attrs[ $key ] );
 				if ( 'yesno' === $attr['type'] ) {
-					$txt = SVPCX_I18n::t( $attr['label'] ) . ': ' . $txt;
+					$txt = SVPCX_Schema::label( $attr['label'] ) . ': ' . $txt;
 				}
 				$meta_items[] = $txt;
 			}
@@ -357,14 +257,6 @@ class SVPCX_Render {
 					<?php if ( $price ) : ?><li class="pcx-card-meta-price"><?php echo esc_html( $price ); ?></li><?php endif; ?>
 					<?php foreach ( $meta_items as $txt ) : ?><li><?php echo esc_html( $txt ); ?></li><?php endforeach; ?>
 				</ul>
-
-				<?php if ( ! empty( $colors ) ) : ?>
-				<div class="pcx-card-colors" aria-hidden="true">
-					<?php foreach ( array_slice( $colors, 0, 6 ) as $color ) : ?>
-						<span class="pcx-dot" style="background:<?php echo esc_attr( $color['hex'] ); ?>" title="<?php echo esc_attr( $color['name'] ); ?>"></span>
-					<?php endforeach; ?>
-				</div>
-				<?php endif; ?>
 
 				<div class="pcx-card-actions">
 					<a class="pcx-btn pcx-btn-primary" href="<?php echo esc_url( get_permalink( $post_id ) ); ?>"><?php esc_html_e( 'View details', 'svetix-product-compare-hub' ); ?></a>
@@ -410,11 +302,10 @@ class SVPCX_Render {
 
 		ob_start();
 		?>
-		<div class="pcx-single <?php echo esc_attr( SVPCX_Admin::layout_width_class( $settings ) ); ?>" data-pcx-single data-id="<?php echo (int) $post_id; ?>">
-			<?php echo wp_kses( SVPCX_I18n::switcher_html(), svpcx_allowed_html() ); ?>
+		<div class="pcx-single" data-pcx-single data-id="<?php echo (int) $post_id; ?>">
 			<div class="pcx-single-hero">
-				<div class="pcx-single-gallery-col pcx-open-anim-<?php echo esc_attr( $settings['open_animation'] ); ?>">
-					<?php echo wp_kses( self::render_gallery_and_colors( $post_id ), svpcx_allowed_html() ); ?>
+				<div class="pcx-single-image-col pcx-open-anim-<?php echo esc_attr( $settings['open_animation'] ); ?>">
+					<?php echo wp_kses( self::render_main_image( $post_id ), svpcx_allowed_html() ); ?>
 				</div>
 				<div class="pcx-single-info-col">
 					<?php if ( $brand_name || $category ) : ?>
@@ -427,14 +318,14 @@ class SVPCX_Render {
 					<?php if ( $subtitle ) : ?><p class="pcx-single-subtitle"><?php echo esc_html( $subtitle ); ?></p><?php endif; ?>
 					<?php $release_date = self::format_release_date( $post_id ); ?>
 					<?php if ( $release_date ) : ?>
-						<p class="pcx-single-release"><?php echo wp_kses( self::icon( 'calendar' ), svpcx_allowed_html() ); ?><?php esc_html_e( 'Released:', 'svetix-product-compare-hub' ); ?> <strong><?php echo esc_html( $release_date ); ?></strong><?php echo wp_kses( self::info_button( 'release_date', esc_html__( 'Release date', 'svetix-product-compare-hub' ) ), svpcx_allowed_html() ); ?></p>
+						<p class="pcx-single-release"><?php echo wp_kses( self::icon( 'calendar' ), svpcx_allowed_html() ); ?><?php esc_html_e( 'Released:', 'svetix-product-compare-hub' ); ?> <strong><?php echo esc_html( $release_date ); ?></strong></p>
 					<?php endif; ?>
 					<?php $price = self::get_price( $post_id ); ?>
 					<?php if ( $price ) : ?><p class="pcx-single-price"><?php echo esc_html( $price ); ?></p><?php endif; ?>
 
 					<?php foreach ( $variant_pickers as $picker ) : ?>
 						<div class="pcx-variant-picker">
-							<span class="pcx-variant-label"><?php echo esc_html( SVPCX_I18n::t( $picker['attr']['label'] ) ); ?><?php echo wp_kses( self::info_button( $picker['attr']['glossary'], SVPCX_I18n::t( $picker['attr']['label'] ) ), svpcx_allowed_html() ); ?></span>
+							<span class="pcx-variant-label"><?php echo esc_html( SVPCX_Schema::label( $picker['attr']['label'] ) ); ?></span>
 							<div class="pcx-pills">
 								<?php foreach ( $picker['values'] as $i => $val ) : ?>
 									<button type="button" class="pcx-pill<?php echo 0 === $i ? ' is-active' : ''; ?>"><?php echo esc_html( SVPCX_Schema::format_value( array_merge( $picker['attr'], array( 'type' => 'number' ) ), $val ) ); ?></button>
@@ -460,11 +351,8 @@ class SVPCX_Render {
 
 			<div class="pcx-single-specs">
 				<h2 class="pcx-section-heading"><?php esc_html_e( 'Full specifications', 'svetix-product-compare-hub' ); ?></h2>
-				<p class="pcx-section-hint"><?php echo wp_kses( self::icon( 'info' ), svpcx_allowed_html() ); ?> <?php esc_html_e( 'Tap the "i" next to a specification to find out what it means.', 'svetix-product-compare-hub' ); ?></p>
 				<?php echo wp_kses( self::render_spec_sections( $post_id ), svpcx_allowed_html() ); ?>
 			</div>
-
-			<?php echo wp_kses( self::related_products( $post_id ), svpcx_allowed_html() ); ?>
 		</div>
 		<?php
 		return ob_get_clean();
@@ -481,47 +369,6 @@ class SVPCX_Render {
 		return get_post_type_archive_link( SVPCX_POST_TYPE );
 	}
 
-	public static function related_products( $post_id ) {
-		$settings = SVPCX_Admin::get_settings();
-		if ( empty( $settings['show_related'] ) ) {
-			return '';
-		}
-		$tax   = SVPCX_TAXONOMY_CATEGORY;
-		$terms = get_the_terms( $post_id, $tax );
-		if ( ! $terms || is_wp_error( $terms ) ) {
-			$tax   = SVPCX_TAXONOMY_BRAND;
-			$terms = get_the_terms( $post_id, $tax );
-		}
-		if ( ! $terms || is_wp_error( $terms ) ) {
-			return '';
-		}
-		$query = new WP_Query(
-			array(
-				'post_type'      => SVPCX_POST_TYPE,
-				'post_status'    => 'publish',
-				'posts_per_page' => 3,
-				'post__not_in'   => array( $post_id ),
-				'tax_query'      => array(
-					array(
-						'taxonomy' => $tax,
-						'field'    => 'term_id',
-						'terms'    => wp_list_pluck( $terms, 'term_id' ),
-					),
-				),
-			)
-		);
-		if ( ! $query->have_posts() ) {
-			return '';
-		}
-		$out = '<div class="pcx-related"><h2 class="pcx-section-heading">' . esc_html__( 'Related products', 'svetix-product-compare-hub' ) . '</h2><div class="pcx-grid">';
-		while ( $query->have_posts() ) {
-			$query->the_post();
-			$out .= self::product_card( get_the_ID() );
-		}
-		wp_reset_postdata();
-		return $out . '</div></div>';
-	}
-
 	/* ------------------------------------------------------------------ */
 	/* Comparison table                                                     */
 	/* ------------------------------------------------------------------ */
@@ -533,7 +380,6 @@ class SVPCX_Render {
 		}
 		$settings    = SVPCX_Admin::get_settings();
 		$show_images = ! empty( $settings['compare_show_images'] );
-		$hide_same   = ! empty( $settings['compare_hide_same'] ) && count( $post_ids ) > 1;
 		$all_attrs   = array();
 		$has_price   = false;
 		$has_date    = false;
@@ -582,7 +428,7 @@ class SVPCX_Render {
 					</tr>
 					<?php if ( $has_date ) : ?>
 					<tr>
-						<td class="pcx-compare-row-label"><?php esc_html_e( 'Release date', 'svetix-product-compare-hub' ); ?><?php echo wp_kses( self::info_button( 'release_date', esc_html__( 'Release date', 'svetix-product-compare-hub' ) ), svpcx_allowed_html() ); ?></td>
+						<td class="pcx-compare-row-label"><?php esc_html_e( 'Release date', 'svetix-product-compare-hub' ); ?></td>
 						<?php foreach ( $post_ids as $pid ) : $d = self::format_release_date( $pid ); ?><td><?php echo $d ? esc_html( $d ) : '—'; ?></td><?php endforeach; ?>
 					</tr>
 					<?php endif; ?>
@@ -609,10 +455,7 @@ class SVPCX_Render {
 							if ( ! $any ) {
 								continue;
 							}
-							if ( $hide_same && 1 === count( array_unique( $values ) ) ) {
-								continue;
-							}
-							$group_rows .= '<tr><td class="pcx-compare-row-label">' . esc_html( SVPCX_I18n::t( $attr['label'] ) ) . self::info_button( $attr['glossary'], SVPCX_I18n::t( $attr['label'] ) ) . '</td>';
+							$group_rows .= '<tr><td class="pcx-compare-row-label">' . esc_html( SVPCX_Schema::label( $attr['label'] ) ) . '</td>';
 							foreach ( $post_ids as $pid ) {
 								$group_rows .= '<td>' . ( '' !== $values[ $pid ] ? esc_html( $values[ $pid ] ) : '—' ) . '</td>';
 							}
@@ -622,34 +465,10 @@ class SVPCX_Render {
 							continue;
 						}
 						?>
-						<tr class="pcx-compare-group-row"><td colspan="<?php echo (int) $cols; ?>"><?php echo esc_html( SVPCX_I18n::t( $group['title'] ) ); ?></td></tr>
+						<tr class="pcx-compare-group-row"><td colspan="<?php echo (int) $cols; ?>"><?php echo esc_html( SVPCX_Schema::label( $group['title'] ) ); ?></td></tr>
 						<?php echo wp_kses( $group_rows, svpcx_allowed_html() ); ?>
 					<?php endforeach; ?>
 
-					<?php
-					$any_colors = false;
-					foreach ( $post_ids as $pid ) {
-						if ( self::get_colors( $pid ) ) {
-							$any_colors = true;
-						}
-					}
-					if ( $any_colors ) : ?>
-					<tr class="pcx-compare-group-row"><td colspan="<?php echo (int) $cols; ?>"><?php esc_html_e( 'Available colors', 'svetix-product-compare-hub' ); ?></td></tr>
-					<tr>
-						<td class="pcx-compare-row-label"><?php esc_html_e( 'Colors', 'svetix-product-compare-hub' ); ?></td>
-						<?php foreach ( $post_ids as $pid ) : $colors = self::get_colors( $pid ); ?>
-							<td>
-								<?php if ( $colors ) : ?>
-									<div class="pcx-card-colors">
-										<?php foreach ( $colors as $color ) : ?>
-											<span class="pcx-dot" style="background:<?php echo esc_attr( $color['hex'] ); ?>" title="<?php echo esc_attr( $color['name'] ); ?>"></span>
-										<?php endforeach; ?>
-									</div>
-								<?php else : ?>—<?php endif; ?>
-							</td>
-						<?php endforeach; ?>
-					</tr>
-					<?php endif; ?>
 				</tbody>
 			</table>
 		</div>

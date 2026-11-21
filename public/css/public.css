@@ -1,11 +1,8 @@
 /*!
- * Product Compare Hub — stile pubblico
- * Design moderno, futuristico e pulito: sfondo chiaro, superfici in vetro,
- * accento a gradiente violetto→blu→ciano, tipografia Space Grotesk + Manrope
- * di base (personalizzabile per tema — vedi PCX_Admin::color_themes(): i 3
- * temi "SvetiX" usano Fraunces + Figtree e angoli squadrati invece delle
- * pillole arrotondate, per seguire l'aspetto reale del sito svetix.ch).
- * Tutte le classi sono prefissate "pcx-" per non entrare in conflitto con il tema.
+ * Product Compare Hub (Lite) — public stylesheet.
+ * Light, dark and neutral colour themes (see SVPCX_Admin::color_themes()),
+ * gradient accent, system font stack, every class prefixed "pcx-" so it does
+ * not clash with the active theme.
  */
 
 /* Rete di sicurezza globale: se per qualunque motivo del markup del plugin
@@ -24,17 +21,15 @@
 	--pcx-text: #14141F;
 	--pcx-text-soft: #5B5D70;
 	--pcx-text-faint: #9598AB;
-	--pcx-gallery-shape: 1/1;
-	--pcx-gallery-max-height: 520px;
+	--pcx-hero-shape: 1/1;
+	--pcx-hero-max-height: 520px;
 	--pcx-card-shape: 4/3;
 	--pcx-scale: 1;
-	--pcx-content-max-width: 1240px;
 	--pcx-radius-pill: 999px;
 }
 
 .pcx-catalog,
 .pcx-single,
-.pcx-compare-static,
 .pcx-modal-overlay,
 .pcx-compare-bar,
 .pcx-archive-header,
@@ -54,16 +49,15 @@
 	--pcx-radius-sm: 10px;
 	--pcx-radius: 18px;
 	--pcx-radius-lg: 26px;
-	--pcx-gallery-shape: 1/1;
-	--pcx-gallery-max-height: 520px;
+	--pcx-hero-shape: 1/1;
+	--pcx-hero-max-height: 520px;
 	--pcx-card-shape: 4/3;
 	--pcx-scale: 1;
-	--pcx-content-max-width: 1240px;
 	--pcx-shadow-sm: 0 1px 2px rgba(20, 20, 40, .05), 0 1px 1px rgba(20,20,40,.04);
 	--pcx-shadow: 0 10px 30px -12px rgba(30, 20, 90, .18);
 	--pcx-shadow-lg: 0 24px 60px -16px rgba(30, 20, 90, .28);
-	--pcx-font-heading: 'Space Grotesk', 'Manrope', system-ui, -apple-system, Segoe UI, sans-serif;
-	--pcx-font-body: 'Manrope', system-ui, -apple-system, Segoe UI, sans-serif;
+	--pcx-font-heading: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--pcx-font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 	--pcx-radius-pill: 999px;
 	color: var(--pcx-text);
 	font-family: var(--pcx-font-body);
@@ -74,7 +68,6 @@
    Senza questo, un tema scuro lascia il testo chiaro sul bianco del sito. */
 .pcx-catalog,
 .pcx-single,
-.pcx-compare-static,
 .pcx-archive-header,
 .pcx-theme-wrap,
 .pcx-demo-panel {
@@ -87,14 +80,13 @@
 /* ---------------------------------------------------------------------- */
 .pcx-catalog, .pcx-catalog *,
 .pcx-single, .pcx-single *,
-.pcx-compare-static, .pcx-compare-static *,
 .pcx-modal-overlay, .pcx-modal-overlay *,
 .pcx-compare-bar, .pcx-compare-bar * {
 	box-sizing: border-box;
 }
-.pcx-catalog img, .pcx-single img, .pcx-compare-static img { max-width: 100%; display: block; }
+.pcx-catalog img, .pcx-single img { max-width: 100%; display: block; }
 .pcx-catalog ul, .pcx-single ul { list-style: none; margin: 0; padding: 0; }
-.pcx-catalog button, .pcx-single button, .pcx-compare-static button, .pcx-modal button {
+.pcx-catalog button, .pcx-single button, .pcx-modal button {
 	font-family: inherit;
 }
 
@@ -652,44 +644,6 @@ pulsante non sparirebbe davvero dopo il click (self.hidden = true in JS). */
 .pcx-results-count { color: var(--pcx-text-faint); font-size: calc(13.5px * var(--pcx-scale)); margin: 4px 2px 14px; min-height: 18px; }
 
 /* ---------------------------------------------------------------------- */
-/* Disposizione alternativa: barra laterale filtri (impostazioni catalogo) */
-/* ---------------------------------------------------------------------- */
-.pcx-layout-sidebar {
-	display: grid;
-	grid-template-columns: 230px 1fr;
-	gap: 22px;
-	align-items: start;
-}
-.pcx-sidebar-filters {
-	display: block;
-	position: sticky;
-	top: 16px;
-	border: 1.5px solid transparent;
-	background:
-		linear-gradient(160deg, color-mix(in srgb, var(--pcx-surface) 96%, var(--pcx-accent-from) 4%), color-mix(in srgb, var(--pcx-surface) 93%, var(--pcx-accent-to) 4%)) padding-box,
-		linear-gradient(160deg, color-mix(in srgb, var(--pcx-accent-from) 48%, var(--pcx-border)), color-mix(in srgb, var(--pcx-accent-to) 48%, var(--pcx-border))) border-box;
-	border-radius: var(--pcx-radius);
-	padding: 14px;
-	backdrop-filter: blur(22px) saturate(170%);
-	-webkit-backdrop-filter: blur(22px) saturate(170%);
-	box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--pcx-accent-mid) 55%, transparent), var(--pcx-shadow-sm);
-}
-.pcx-sidebar-search { margin-bottom: 14px; }
-.pcx-sidebar-filters .pcx-filter-group { margin-bottom: 14px; }
-.pcx-sidebar-filters .pcx-filter-group:last-of-type { margin-bottom: 0; }
-/* Nella colonna laterale (230px) le chip restano leggermente piu' compatte,
-per non forzare troppe righe con marche/valori numerosi. */
-.pcx-sidebar-filters .pcx-filter-options { gap: 5px; }
-.pcx-sidebar-filters .pcx-check span { padding: 6px 11px; font-size: calc(12px * var(--pcx-scale)); }
-.pcx-sidebar-reset { width: 100%; justify-content: center; margin-top: 18px; }
-.pcx-catalog-sidebar-layout .pcx-results-count { margin-top: 0; }
-
-@media (max-width: 900px) {
-	.pcx-layout-sidebar { grid-template-columns: 1fr; }
-	.pcx-sidebar-filters { position: static; }
-}
-
-/* ---------------------------------------------------------------------- */
 /* Griglia e card prodotto                                                */
 /* ---------------------------------------------------------------------- */
 .pcx-grid {
@@ -762,9 +716,6 @@ per non forzare troppe righe con marche/valori numerosi. */
 }
 .pcx-card-meta-release svg { width: calc(11px * var(--pcx-scale)); height: calc(11px * var(--pcx-scale)); flex: none; }
 
-.pcx-card-colors { display: flex; gap: 6px; margin-top: 2px; }
-.pcx-dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--pcx-text) 12%, transparent); }
-
 .pcx-card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; flex-wrap: wrap; }
 .pcx-card-actions .pcx-btn { flex: 1; padding-left: 14px; padding-right: 14px; font-size: calc(13.5px * var(--pcx-scale)); }
 
@@ -789,42 +740,6 @@ per non forzare troppe righe con marche/valori numerosi. */
 .pcx-icon-badge svg { width: calc(17px * var(--pcx-scale)); height: calc(17px * var(--pcx-scale)); }
 
 /* ---------------------------------------------------------------------- */
-/* Bottone informativo (popup glossario), ovunque nel plugin              */
-/* ---------------------------------------------------------------------- */
-.pcx-info-btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: calc(21px * var(--pcx-scale));
-	height: calc(21px * var(--pcx-scale));
-	border-radius: 50%;
-	border: 1.5px solid color-mix(in srgb, var(--pcx-accent-mid) 60%, transparent);
-	background: color-mix(in srgb, var(--pcx-accent-mid) 15%, transparent);
-	color: var(--pcx-accent-mid);
-	margin-left: 6px;
-	cursor: pointer;
-	vertical-align: -5px;
-	transition: all .15s ease;
-	flex: none;
-	box-shadow: 0 1px 3px rgba(20,20,40,.08);
-	/* "i" di testo vero invece di un'icona a tratto sottile: molto più
-	   leggibile a colpo d'occhio (vedi PCX_Render::info_button()). */
-	font-family: var(--pcx-font-heading);
-	font-weight: 700;
-	font-size: calc(13px * var(--pcx-scale));
-	line-height: 1;
-}
-.pcx-info-btn:hover, .pcx-info-btn:focus-visible {
-	background: var(--pcx-gradient);
-	border-color: transparent;
-	transform: scale(1.1);
-	box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--pcx-accent-mid) 45%, transparent);
-	color: #fff;
-	transform: scale(1.12);
-	outline: none;
-}
-
-/* ---------------------------------------------------------------------- */
 /* Pagina singolo prodotto                                                */
 /* ---------------------------------------------------------------------- */
 .pcx-single { max-width: 1180px; margin: 0 auto; padding: 40px 24px 90px; }
@@ -839,11 +754,11 @@ per non forzare troppe righe con marche/valori numerosi. */
 	.pcx-single-hero { grid-template-columns: 1.05fr 1fr; align-items: center; }
 }
 
-/* Galleria */
-.pcx-gallery-main {
+/* Main image */
+.pcx-hero-main {
 	position: relative;
-	aspect-ratio: var(--pcx-gallery-shape);
-	max-height: var(--pcx-gallery-max-height);
+	aspect-ratio: var(--pcx-hero-shape);
+	max-height: var(--pcx-hero-max-height);
 	border-radius: var(--pcx-radius-lg);
 	background: var(--pcx-surface);
 	border: 1px solid var(--pcx-border);
@@ -851,9 +766,8 @@ per non forzare troppe righe con marche/valori numerosi. */
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	cursor: zoom-in;
 }
-.pcx-gallery-glow {
+.pcx-hero-glow {
 	position: absolute;
 	inset: -20%;
 	background: var(--pcx-gradient);
@@ -863,95 +777,18 @@ per non forzare troppe righe con marche/valori numerosi. */
 	animation: pcxPulse 7s ease-in-out infinite;
 }
 @keyframes pcxPulse { 0%, 100% { opacity: .16; transform: scale(1); } 50% { opacity: .28; transform: scale(1.08); } }
-@media (prefers-reduced-motion: reduce) { .pcx-gallery-glow { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pcx-hero-glow { animation: none; } }
 
-.pcx-gallery-image {
-	position: absolute;
-	inset: 0;
+.pcx-hero-image {
+	position: relative;
 	width: 100%;
 	height: 100%;
 	object-fit: contain;
 	padding: 36px;
-	opacity: 0;
 	z-index: 1;
-	transition: opacity .4s ease, transform .4s ease;
-	transform: scale(.97);
 }
-.pcx-gallery-image.is-active { opacity: 1; z-index: 2; transform: scale(1); }
-.pcx-gallery-empty { color: var(--pcx-text-faint); z-index: 1; }
-.pcx-gallery-empty svg { width: calc(60px * var(--pcx-scale)); height: calc(60px * var(--pcx-scale)); }
-
-/* Badge "ingrandisci": nascosto finché non si passa sopra la galleria (sempre
-visibile su touch, dove :hover non esiste - vedi media query sotto), cosi'
-non affolla la card quando non serve. */
-.pcx-gallery-zoom-hint {
-	position: absolute;
-	right: 14px;
-	bottom: 14px;
-	z-index: 3;
-	width: calc(38px * var(--pcx-scale));
-	height: calc(38px * var(--pcx-scale));
-	border-radius: 50%;
-	border: 1px solid var(--pcx-border);
-	background: var(--pcx-surface);
-	color: var(--pcx-text-soft);
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	box-shadow: var(--pcx-shadow-lg);
-	opacity: 0;
-	transform: scale(.85);
-	transition: opacity .18s ease, transform .18s ease, background .15s ease, color .15s ease;
-}
-.pcx-gallery-zoom-hint[hidden] { display: none; }
-.pcx-gallery-zoom-hint svg { width: calc(16px * var(--pcx-scale)); height: calc(16px * var(--pcx-scale)); }
-.pcx-gallery-zoom-hint:hover { background: var(--pcx-gradient); color: #fff; }
-.pcx-gallery-main:hover .pcx-gallery-zoom-hint { opacity: 1; transform: scale(1); }
-@media (hover: none) { .pcx-gallery-zoom-hint { opacity: .85; transform: scale(1); } }
-
-.pcx-gallery-thumbs { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-.pcx-gallery-thumb {
-	width: 60px; height: 60px;
-	border-radius: 14px;
-	border: 1.5px solid var(--pcx-border);
-	background: var(--pcx-surface);
-	padding: 6px;
-	cursor: pointer;
-	transition: border-color .15s ease, transform .15s ease;
-}
-.pcx-gallery-thumb img { width: 100%; height: 100%; object-fit: contain; }
-.pcx-gallery-thumb:hover { transform: translateY(-2px); }
-.pcx-gallery-thumb.is-active { border-color: var(--pcx-accent-mid); box-shadow: 0 0 0 3px rgba(79,70,229,.14); }
-
-.pcx-color-picker { margin-top: 22px; }
-.pcx-color-picker-label { font-size: calc(13.5px * var(--pcx-scale)); color: var(--pcx-text-soft); display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
-.pcx-color-picker-label strong { color: var(--pcx-text); font-weight: 700; }
-
-.pcx-swatches { display: flex; gap: 12px; flex-wrap: wrap; }
-.pcx-swatch {
-	width: 38px;
-	height: 38px;
-	border-radius: 50%;
-	border: none;
-	padding: 3px;
-	background: var(--pcx-border);
-	cursor: pointer;
-	position: relative;
-	transition: background .2s ease, transform .18s ease;
-}
-.pcx-swatch::before {
-	content: '';
-	position: absolute;
-	inset: 3px;
-	border-radius: 50%;
-	background: var(--pcx-swatch-color, #ccc);
-	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pcx-text) 12%, transparent);
-	transition: transform .18s ease;
-}
-.pcx-swatch:hover { transform: translateY(-2px); }
-.pcx-swatch:hover::before { transform: scale(1.06); }
-.pcx-swatch.is-active { background: var(--pcx-gradient); }
+.pcx-hero-empty { color: var(--pcx-text-faint); z-index: 1; }
+.pcx-hero-empty svg { width: calc(60px * var(--pcx-scale)); height: calc(60px * var(--pcx-scale)); }
 
 /* Colonna info */
 .pcx-single-title {
@@ -976,7 +813,6 @@ non affolla la card quando non serve. */
 }
 .pcx-single-release svg { width: calc(15px * var(--pcx-scale)); height: calc(15px * var(--pcx-scale)); color: var(--pcx-accent-mid); flex: none; }
 .pcx-single-release strong { color: var(--pcx-text); font-weight: 700; }
-.pcx-single-release .pcx-info-btn { margin-left: 0; }
 
 .pcx-variant-picker { margin-bottom: 18px; }
 .pcx-variant-label { display: flex; align-items: center; font-size: calc(13px * var(--pcx-scale)); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--pcx-text-soft); margin-bottom: 8px; }
@@ -1019,18 +855,8 @@ non affolla la card quando non serve. */
 	font-size: calc(clamp(22px, 2.6vw, 30px) * var(--pcx-scale));
 	font-weight: 700;
 	text-align: center;
-	margin: 0 0 6px;
+	margin: 0 0 28px;
 }
-.pcx-section-hint {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 6px;
-	color: var(--pcx-text-faint);
-	font-size: calc(13.5px * var(--pcx-scale));
-	margin: 0 0 32px;
-}
-.pcx-section-hint svg { width: calc(15px * var(--pcx-scale)); height: calc(15px * var(--pcx-scale)); }
 
 .pcx-spec-section {
 	background: var(--pcx-surface);
@@ -1070,56 +896,10 @@ non affolla la card quando non serve. */
 .pcx-spec-label { color: var(--pcx-text-soft); display: inline-flex; align-items: center; flex: none; }
 .pcx-spec-value { color: var(--pcx-text); font-weight: 600; text-align: right; min-width: 0; }
 
-.pcx-special-list { display: grid; gap: 10px; }
-.pcx-special-list li {
-	position: relative;
-	padding-left: 26px;
-	font-size: calc(14.5px * var(--pcx-scale));
-	color: var(--pcx-text);
-	line-height: 1.5;
-}
-.pcx-special-list li::before {
-	content: '';
-	position: absolute;
-	left: 0; top: 6px;
-	width: 14px; height: 14px;
-	border-radius: 50%;
-	background: var(--pcx-gradient);
-}
-
-.pcx-related { margin-top: 60px; }
-.pcx-related .pcx-section-heading { text-align: left; margin-bottom: 22px; }
-
 /* ---------------------------------------------------------------------- */
 /* Tabella di confronto                                                    */
 /* ---------------------------------------------------------------------- */
-.pcx-compare-static { max-width: 1180px; margin: 0 auto; padding: 20px 24px; }
 .pcx-compare-wrap { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; border-radius: var(--pcx-radius); border: 1px solid var(--pcx-border); background: var(--pcx-surface); }
-
-/* ---------------------------------------------------------------------- */
-/* Larghezza del layout (impostazione "Larghezza del layout" in Impostazioni) */
-/* Si applica a tutti e tre i contenitori principali: .pcx-catalog (sopra),  */
-/* .pcx-single e .pcx-compare-static (qui sopra). "standard" non ha una      */
-/* regola propria: usa semplicemente il max-width fisso già impostato sopra. */
-/* ---------------------------------------------------------------------- */
-.pcx-catalog.pcx-width-theme,
-.pcx-single.pcx-width-theme,
-.pcx-compare-static.pcx-width-theme {
-	max-width: none;
-}
-.pcx-catalog.pcx-width-full,
-.pcx-single.pcx-width-full,
-.pcx-compare-static.pcx-width-full {
-	max-width: none;
-	width: auto;
-	margin-left: calc(50% - 50vw);
-	margin-right: calc(50% - 50vw);
-}
-.pcx-catalog.pcx-width-custom,
-.pcx-single.pcx-width-custom,
-.pcx-compare-static.pcx-width-custom {
-	max-width: var(--pcx-content-max-width, 1240px);
-}
 
 /* Le colonne si dividono sempre lo spazio disponibile (colonna etichette a
 larghezza fissa + N colonne telefono a larghezza uguale): con 2-3 modelli lo
@@ -1180,7 +960,7 @@ ecc.) resta comunque sempre visibile grazie a "position: sticky". */
 	width: calc(22px * var(--pcx-scale)); height: calc(22px * var(--pcx-scale)); display: inline-flex; align-items: center; justify-content: center;
 	cursor: pointer; color: var(--pcx-text-faint); margin-bottom: 6px;
 	/* "&times;" di testo vero invece di un'icona SVG a tratto sottile: molto
-	   più leggibile a colpo d'occhio, come per .pcx-info-btn e .pcx-modal-close. */
+	   più leggibile a colpo d'occhio, come per .pcx-modal-close. */
 	font-family: var(--pcx-font-heading);
 	font-weight: 700;
 	font-size: calc(12px * var(--pcx-scale));
@@ -1189,7 +969,7 @@ ecc.) resta comunque sempre visibile grazie a "position: sticky". */
 .pcx-compare-remove:hover { background: color-mix(in srgb, #DC2626 16%, var(--pcx-surface)); color: #DC2626; }
 
 /* ---------------------------------------------------------------------- */
-/* Modali (glossario + confronto)                                          */
+/* Modale di confronto                                                     */
 /* ---------------------------------------------------------------------- */
 .pcx-modal-overlay {
 	position: fixed;
@@ -1208,10 +988,6 @@ ecc.) resta comunque sempre visibile grazie a "position: sticky". */
 .pcx-modal-overlay[hidden] { display: flex; }
 .pcx-modal-overlay.is-open { opacity: 1; pointer-events: auto; }
 
-/* Il popup del glossario può essere aperto da dentro un altro popup (es. dal
-confronto): deve sempre comparire sopra, mai dietro. */
-#pcx-info-overlay { z-index: 100010; }
-
 .pcx-modal {
 	background: var(--pcx-surface);
 	border-radius: var(--pcx-radius-lg);
@@ -1228,18 +1004,6 @@ confronto): deve sempre comparire sopra, mai dietro. */
 .pcx-modal-overlay.is-open .pcx-modal { transform: translateY(0) scale(1); }
 .pcx-modal-lg { max-width: 960px; }
 
-.pcx-modal-eyebrow {
-	display: inline-block;
-	font-size: calc(11.5px * var(--pcx-scale));
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: .07em;
-	color: transparent;
-	background: var(--pcx-gradient);
-	-webkit-background-clip: text;
-	background-clip: text;
-	margin-bottom: 8px;
-}
 .pcx-modal h3 { font-family: var(--pcx-font-heading); font-size: calc(21px * var(--pcx-scale)); margin: 0 0 12px; padding-right: 30px; }
 .pcx-modal p { color: var(--pcx-text-soft); line-height: 1.65; font-size: calc(15px * var(--pcx-scale)); margin: 0; }
 
@@ -1257,135 +1021,13 @@ confronto): deve sempre comparire sopra, mai dietro. */
 	justify-content: center;
 	transition: background .15s ease, color .15s ease, transform .15s ease;
 	/* "&times;" di testo vero invece di un'icona SVG a tratto sottile: molto
-	   più leggibile a colpo d'occhio, come per .pcx-info-btn qui sopra. */
+	   più leggibile a colpo d'occhio, come per .pcx-compare-remove qui sopra. */
 	font-family: var(--pcx-font-heading);
 	font-weight: 700;
 	font-size: calc(20px * var(--pcx-scale));
 	line-height: 1;
 }
 .pcx-modal-close:hover { background: var(--pcx-gradient); color: #fff; transform: rotate(90deg); }
-
-/* ---------------------------------------------------------------------- */
-/* Lightbox: ingrandimento immagine nella scheda prodotto                  */
-/* ---------------------------------------------------------------------- */
-.pcx-lightbox-overlay .pcx-lightbox {
-	position: relative;
-	background: none;
-	box-shadow: none;
-	padding: 0;
-	max-width: min(94vw, 1000px);
-	/* "fit-content" invece di "100%": il riquadro deve restringersi alla
-	   larghezza reale dell'immagine (spesso stretta, essendo verticale)
-	   invece di riempire sempre tutta la larghezza disponibile - altrimenti
-	   chiusura e frecce (ancorate agli angoli di QUESTO riquadro, vedi piu'
-	   sotto) restano lontane dall'immagine vera, sopra uno spazio vuoto
-	   trasparente. "max-width" qui sopra resta com'era, come limite di
-	   sicurezza per immagini orizzontali molto larghe. Segnalato dal vivo
-	   dalla cliente il 20/9/2026 ("tasti... devono essere piu' vicini a
-	   immagine"). */
-	width: fit-content;
-	max-height: 90vh;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	transform: scale(.96);
-	transition: transform .28s cubic-bezier(.2,.8,.2,1);
-}
-.pcx-lightbox-overlay.is-open .pcx-lightbox { transform: scale(1); }
-
-.pcx-lightbox-stage {
-	position: relative;
-	/* Stessa ragione di .pcx-lightbox qui sopra: si restringe alla vera
-	   larghezza dell'immagine, l'unico contenuto che conta qui dentro dato
-	   che contatore e frecce sono fuori dal flusso (position:absolute).
-	   "max-width" ripete quello del riquadro esterno cosi' non puo' mai
-	   sporgerne fuori. */
-	width: fit-content;
-	max-width: min(94vw, 1000px);
-	height: min(78vh, 640px);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	touch-action: pan-y;
-}
-.pcx-lightbox-image {
-	max-width: 100%;
-	max-height: 100%;
-	object-fit: contain;
-	border-radius: var(--pcx-radius-lg);
-	background: var(--pcx-surface);
-	box-shadow: var(--pcx-shadow-lg);
-	padding: 28px;
-}
-
-.pcx-lightbox .pcx-modal-close { top: -6px; right: -6px; background: var(--pcx-surface); z-index: 3; }
-
-.pcx-lightbox-nav {
-	position: absolute;
-	top: 50%;
-	transform: translateY(-50%);
-	width: calc(46px * var(--pcx-scale));
-	height: calc(46px * var(--pcx-scale));
-	/* padding:0 - IMPORTANTE: il tema del sito (Svetix Companion) applica un
-	   padding predefinito a TUTTI i bottoni <button> della pagina (circa 24px
-	   a destra e a sinistra). Su questo bottone rotondo a larghezza fissa
-	   (46px) quel padding da solo occupava gia' tutto lo spazio disponibile,
-	   lasciando zero posto per l'icona dentro - ecco perche' si vedeva un
-	   cerchio vuoto, senza nessuna freccia, anche se l'icona SVG aveva gia'
-	   una sua larghezza esplicita corretta (vedi regola subito sotto). Causa
-	   vera scoperta dal vivo il 20/9/2026 (segnalazione cliente "icona destra
-	   sinistra"), misurando lo spazio realmente libero dentro al bottone. */
-	padding: 0;
-	border-radius: 50%;
-	border: none;
-	background: var(--pcx-surface);
-	color: var(--pcx-text);
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	box-shadow: var(--pcx-shadow-lg);
-	transition: background .15s ease, color .15s ease;
-	z-index: 2;
-}
-/* Larghezza/altezza esplicite sull'icona: tenute per sicurezza, cosi' la
-   dimensione resta prevedibile e proporzionata a "--pcx-scale" a prescindere
-   da altri stili del tema, invece di dipendere solo dallo spazio libero nel
-   bottone (quello vero, risolto qui sopra con "padding: 0"). */
-.pcx-lightbox-nav svg { width: calc(20px * var(--pcx-scale)) !important; height: calc(20px * var(--pcx-scale)); flex: none; }
-/* ":hover" da solo resta qui come alternativa di sicurezza (es. se JS non
-   parte): ".is-hovering" e' quella che comanda davvero in pratica, aggiunta e
-   tolta da public.js con un piccolo margine di tempo, per non far sfarfallare
-   il colore quando il cursore tocca appena il bordo del bottone - vedi la
-   spiegazione completa vicino a "addHoverStability" in public.js. */
-.pcx-lightbox-nav:hover, .pcx-lightbox-nav.is-hovering { background: var(--pcx-gradient); color: #fff; }
-.pcx-lightbox-prev { left: -8px; }
-.pcx-lightbox-next { right: -8px; }
-.pcx-lightbox-prev svg { transform: rotate(180deg); }
-.pcx-lightbox-nav[hidden] { display: none; }
-
-.pcx-lightbox-counter {
-	position: absolute;
-	left: 50%;
-	bottom: 14px;
-	transform: translateX(-50%);
-	background: rgba(20, 20, 31, .78);
-	color: #fff;
-	font-size: calc(12.5px * var(--pcx-scale));
-	padding: 6px 16px;
-	border-radius: var(--pcx-radius-pill);
-	white-space: nowrap;
-	z-index: 3;
-}
-.pcx-lightbox-counter[hidden] { display: none; }
-
-@media (max-width: 640px) {
-	.pcx-lightbox .pcx-modal-close { top: -44px; right: 0; }
-	.pcx-lightbox-prev { left: 4px; }
-	.pcx-lightbox-next { right: 4px; }
-	.pcx-lightbox-image { padding: 16px; }
-	.pcx-lightbox-counter { font-size: calc(11.5px * var(--pcx-scale)); padding: 5px 12px; }
-}
 
 /* ---------------------------------------------------------------------- */
 /* Barra flottante di confronto                                            */
@@ -1431,7 +1073,7 @@ confronto): deve sempre comparire sopra, mai dietro. */
 /* Utility responsive                                                     */
 /* ---------------------------------------------------------------------- */
 @media (max-width: 640px) {
-	.pcx-catalog, .pcx-single, .pcx-compare-static { padding-left: 16px; padding-right: 16px; }
+	.pcx-catalog, .pcx-single { padding-left: 16px; padding-right: 16px; }
 	.pcx-toolbar { gap: 8px; }
 	.pcx-search-box, .pcx-filter-toggle { flex: 1 1 100%; }
 	.pcx-filter-toggle { justify-content: center; }
@@ -1440,7 +1082,6 @@ confronto): deve sempre comparire sopra, mai dietro. */
 	.pcx-dropdown select { padding: 8px 30px 8px 14px; font-size: calc(12.5px * var(--pcx-scale)); }
 	.pcx-check span { padding: 5px 10px; font-size: calc(12.5px * var(--pcx-scale)); }
 	.pcx-filters #pcx-filters-reset { grid-column: 1 / -1; }
-	.pcx-sidebar-filters { padding: 12px 14px; }
 	.pcx-card-actions { flex-direction: column; }
 	.pcx-card-actions .pcx-btn { width: 100%; }
 	.pcx-compare-bar-inner { justify-content: center; }
@@ -1468,7 +1109,6 @@ confronto): deve sempre comparire sopra, mai dietro. */
 /* Focus visibile accessibile su tutto il plugin */
 .pcx-catalog :focus-visible,
 .pcx-single :focus-visible,
-.pcx-compare-static :focus-visible,
 .pcx-modal :focus-visible,
 .pcx-compare-bar :focus-visible {
 	outline: 2px solid var(--pcx-accent-mid);
@@ -1481,12 +1121,12 @@ confronto): deve sempre comparire sopra, mai dietro. */
 /* PCX_Admin::image_effects(): "none" non ha bisogno di regole a parte,   */
 /* è l'aspetto attuale (nessuna modifica).                                */
 /* ---------------------------------------------------------------------- */
-.pcx-gallery-main.pcx-img-effect-shadow,
+.pcx-hero-main.pcx-img-effect-shadow,
 .pcx-card-media.pcx-img-effect-shadow {
 	box-shadow: var(--pcx-shadow-lg);
 }
 
-.pcx-gallery-main.pcx-img-effect-border,
+.pcx-hero-main.pcx-img-effect-border,
 .pcx-card-media.pcx-img-effect-border {
 	border: 2.5px solid transparent;
 	background-image: linear-gradient(var(--pcx-surface), var(--pcx-surface)), var(--pcx-gradient);
@@ -1494,7 +1134,7 @@ confronto): deve sempre comparire sopra, mai dietro. */
 	background-clip: padding-box, border-box;
 }
 
-.pcx-gallery-main.pcx-img-effect-glow .pcx-gallery-glow {
+.pcx-hero-main.pcx-img-effect-glow .pcx-hero-glow {
 	opacity: .4;
 	filter: blur(90px);
 }
@@ -1512,7 +1152,7 @@ confronto): deve sempre comparire sopra, mai dietro. */
 	z-index: 1;
 }
 
-.pcx-gallery-main.pcx-img-effect-glass,
+.pcx-hero-main.pcx-img-effect-glass,
 .pcx-card-media.pcx-img-effect-glass {
 	background: color-mix(in srgb, var(--pcx-surface) 55%, transparent);
 	backdrop-filter: blur(16px) saturate(160%);
@@ -1521,34 +1161,34 @@ confronto): deve sempre comparire sopra, mai dietro. */
 }
 
 /* ---------------------------------------------------------------------- */
-/* Sfondo galleria — scheda prodotto (impostazione gallery_background)    */
-/* PCX_Admin::gallery_backgrounds(): "plain" (predefinito) nasconde       */
+/* Sfondo immagine principale — scheda prodotto (hero_background)         */
+/* SVPCX_Admin::hero_backgrounds(): "plain" (predefinito) nasconde        */
 /* l'alone sfumato colorato e mostra uno sfondo bianco/neutro con una     */
 /* sottile cornice sfumata; "glow" non ha bisogno di regole a parte, è    */
 /* l'aspetto classico attuale (nessuna modifica).                         */
 /* ---------------------------------------------------------------------- */
-.pcx-gallery-main.pcx-gallery-bg-plain .pcx-gallery-glow {
+.pcx-hero-main.pcx-hero-bg-plain .pcx-hero-glow {
 	display: none;
 }
-.pcx-gallery-main.pcx-gallery-bg-plain {
+.pcx-hero-main.pcx-hero-bg-plain {
 	box-shadow:
 		0 0 0 1px var(--pcx-border),
 		0 0 16px 1px color-mix(in srgb, var(--pcx-accent-mid) 14%, transparent),
 		0 16px 36px -20px color-mix(in srgb, var(--pcx-accent-mid) 22%, transparent);
 }
 /* Bug scoperto il 10/9/2026 da segnalazione dal vivo ("togliere effetto 3d"):
-   la regola qui sopra (.pcx-gallery-main.pcx-gallery-bg-plain) e la regola
-   .pcx-gallery-main.pcx-img-effect-shadow piu' in alto hanno la stessa
+   la regola qui sopra (.pcx-hero-main.pcx-hero-bg-plain) e la regola
+   .pcx-hero-main.pcx-img-effect-shadow piu' in alto hanno la stessa
    specificita' CSS (due classi) - vince sempre quella scritta piu' in
    basso nel file, cioe' questa, indipendentemente da cosa l'admin sceglie
    in "Effetto immagine". Risultato: scegliere "Effetto immagine: Nessuno"
-   non toglieva davvero l'ombra quando "Sfondo galleria" restava "Pulito"
+   non toglieva davvero l'ombra quando "Sfondo immagine" restava "Pulito"
    (l'impostazione predefinita) - l'ombra visibile sotto la foto prodotto
    (che da' l'impressione di profondita'/"3D") restava sempre uguale. Questa
    regola, con tre classi, e' piu' specifica di entrambe e si applica solo
    quando le due impostazioni sono scelte insieme: "Nessuno" ora azzera
    davvero anche questa ombra di base. */
-.pcx-gallery-main.pcx-gallery-bg-plain.pcx-img-effect-none {
+.pcx-hero-main.pcx-hero-bg-plain.pcx-img-effect-none {
 	box-shadow: none;
 }
 
@@ -1585,64 +1225,6 @@ confronto): deve sempre comparire sopra, mai dietro. */
 }
 
 /* ---------------------------------------------------------------------- */
-/* Barra di traduzione (bandiere) + pulizia widget Google Translate       */
-/* ---------------------------------------------------------------------- */
-/* Un unico "binario" arrotondato che racchiude tutti i pulsanti (come un
-selettore a segmenti): la lingua attiva è un pillola piena col colore
-accento, le altre sono solo testo, per essere ben visibile in cima alla
-pagina invece di un piccolo gruppo di cerchietti a sé stanti. */
-.pcx-translate-bar {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 2px;
-	width: fit-content;
-	margin: 0 0 14px auto;
-	padding: 4px;
-	border-radius: var(--pcx-radius-pill);
-	background: var(--pcx-surface);
-	border: 1.5px solid var(--pcx-border);
-	box-shadow: var(--pcx-shadow-sm);
-}
-.pcx-translate-flag {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-width: 34px;
-	height: 30px;
-	padding: 0 12px;
-	border-radius: var(--pcx-radius-pill);
-	border: none;
-	background: transparent;
-	color: var(--pcx-text-soft);
-	font-family: var(--pcx-font-heading);
-	font-size: calc(13px * var(--pcx-scale));
-	font-weight: 700;
-	line-height: 1;
-	cursor: pointer;
-	transition: background .15s ease, color .15s ease;
-}
-.pcx-translate-flag:hover { color: var(--pcx-text); }
-.pcx-translate-flag.is-active {
-	background: var(--pcx-gradient);
-	color: #fff;
-	box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--pcx-accent-mid) 55%, transparent);
-}
-
-/* Nasconde la UI di default di Google Translate (banner in cima alla pagina,
-icona fluttuante): restano visibili solo le bandiere di .pcx-translate-bar. */
-.goog-te-banner-frame,
-.goog-te-balloon-frame,
-.skiptranslate > iframe {
-	display: none !important;
-}
-body {
-	top: 0 !important;
-}
-.pcx-google-translate-hidden {
-	display: none !important;
-}
-
-/* ---------------------------------------------------------------------- */
 /* Product Compare Hub additions                                           */
 /* ---------------------------------------------------------------------- */
 .pcx-single-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -1662,12 +1244,12 @@ body {
 /* Theme-conflict guards: many themes style every <a> (color, underline)  */
 /* and every <button>; the plugin's links and buttons keep their own look. */
 /* ---------------------------------------------------------------------- */
-.pcx-catalog a, .pcx-single a, .pcx-compare-static a, .pcx-modal a, .pcx-compare-bar a { text-decoration: none !important; box-shadow: none !important; }
+.pcx-catalog a, .pcx-single a, .pcx-modal a, .pcx-compare-bar a { text-decoration: none !important; box-shadow: none !important; }
 .pcx-card-title a, .pcx-card-title a:hover, .pcx-card-title a:visited { color: var(--pcx-text) !important; }
 .pcx-compare-head, .pcx-compare-head span { color: var(--pcx-text) !important; }
 .pcx-btn-primary, .pcx-btn-primary:hover, .pcx-btn-primary:visited { color: #fff !important; }
 .pcx-btn-ghost, .pcx-btn-ghost:visited { color: var(--pcx-text) !important; }
-.pcx-catalog button, .pcx-single button, .pcx-compare-static button, .pcx-modal button, .pcx-compare-bar button { text-transform: none; letter-spacing: normal; }
+.pcx-catalog button, .pcx-single button, .pcx-modal button, .pcx-compare-bar button { text-transform: none; letter-spacing: normal; }
 
 /* Fallback page wrapper (archive / single templates): always paints the
    plugin background so a dark theme never shows dark text on dark. */
@@ -1711,24 +1293,3 @@ a.pcx-demo-admin-btn,
 a.pcx-demo-admin-btn:hover,
 .pcx-demo-admin-btn:hover { filter: brightness(1.06); color: #fff !important; }
 
-/* ---------- Language switcher ---------- */
-.pcx-lang-switcher { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; align-items: center; }
-.pcx-lang-align-right { justify-content: flex-end; }
-.pcx-lang-align-center { justify-content: center; }
-.pcx-lang-align-left { justify-content: flex-start; }
-.pcx-lang-switcher .pcx-lang-link { display: inline-flex; align-items: center; gap: 7px; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--pcx-border, rgba(127,127,127,.35)); background: var(--pcx-surface, transparent); color: var(--pcx-text, inherit); text-decoration: none !important; font: 600 12px/1 var(--pcx-font-body, inherit); letter-spacing: .02em; opacity: .75; transition: opacity .15s, transform .15s, box-shadow .15s; }
-.pcx-lang-switcher .pcx-lang-link:hover { opacity: 1; transform: translateY(-1px); }
-.pcx-lang-switcher .pcx-lang-link.is-current { opacity: 1; border-color: var(--pcx-accent-mid, #4F46E5); box-shadow: 0 0 0 2px color-mix(in srgb, var(--pcx-accent-mid, #4F46E5) 30%, transparent); }
-.pcx-lang-switcher .pcx-lang-icon { display: inline-block; width: 24px; height: 16px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.2); line-height: 0; object-fit: cover; }
-.pcx-lang-switcher .pcx-lang-icon svg { display: block; width: 24px; height: 16px; }
-.pcx-lang-style-flags .pcx-lang-link { padding: 4px; }
-.pcx-sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.pcx-theme-wrap .pcx-lang-switcher { padding-top: 4px; }
-
-/* ---------- Web app install button ---------- */
-.pcx-app-install { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -6px 0 12px; }
-.pcx-app-install-btn { display: inline-flex; align-items: center; gap: 6px; }
-.pcx-app-install-hint { font-size: 13px; opacity: .8; }
-.pcx-lang-align-right + .pcx-app-install { justify-content: flex-end; }
-.pcx-lang-align-center + .pcx-app-install { justify-content: center; }
-@media (display-mode: standalone) { .pcx-app-install { display: none; } }

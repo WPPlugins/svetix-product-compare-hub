@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function svpcx_allowed_html() {
 	$tags  = wp_kses_allowed_html( 'post' );
-	$extra = array( 'button', 'input', 'select', 'option', 'optgroup', 'label', 'aside', 'nav', 'svg', 'path', 'rect', 'circle', 'article' );
+	$extra = array( 'button', 'input', 'select', 'option', 'optgroup', 'label', 'svg', 'path', 'rect', 'circle', 'article' );
 	$attrs = array(
 		'class'                     => true,
 		'id'                        => true,
@@ -42,8 +42,6 @@ function svpcx_allowed_html() {
 		'sizes'                     => true,
 		'loading'                   => true,
 		'decoding'                  => true,
-		'hreflang'                  => true,
-		'lang'                      => true,
 		'rel'                       => true,
 		'target'                    => true,
 		'colspan'                   => true,
@@ -57,7 +55,7 @@ function svpcx_allowed_html() {
 		'stroke-linejoin'           => true,
 		'd'                         => true,
 		'x'                         => true,
-		'y'                       => true,
+		'y'                         => true,
 		'rx'                        => true,
 		'cx'                        => true,
 		'cy'                        => true,
@@ -67,36 +65,25 @@ function svpcx_allowed_html() {
 		'aria-expanded'             => true,
 		'aria-controls'             => true,
 		'aria-hidden'               => true,
-		'aria-checked'              => true,
 		'aria-current'              => true,
 		'data-pcx-catalog'          => true,
 		'data-pcx-models'           => true,
 		'data-pcx-grid'             => true,
 		'data-pcx-filter'           => true,
 		'data-pcx-model-select'     => true,
-		'data-pcx-gallery'          => true,
-		'data-pcx-thumbs'           => true,
-		'data-pcx-color-name'       => true,
-		'data-pcx-term'             => true,
 		'data-pcx-card'             => true,
 		'data-pcx-compare-checkbox' => true,
 		'data-pcx-single'           => true,
 		'data-pcx-add-compare'      => true,
-		'data-pcx-lang-switcher'    => true,
-		'data-gallery-json'         => true,
 		'data-per-page'             => true,
 		'data-preset-brand'         => true,
 		'data-preset-category'      => true,
 		'data-page'                 => true,
 		'data-max-pages'            => true,
-		'data-idx'                  => true,
 		'data-brand'                => true,
 		'data-id'                   => true,
 		'data-name'                 => true,
-		'data-slug'                 => true,
-		'data-lang'                 => true,
 		'data-remove'               => true,
-		'data-search'               => true,
 	);
 
 	foreach ( $extra as $tag ) {

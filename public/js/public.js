@@ -1,8 +1,8 @@
 /*!
  * Product Compare Hub — public script (vanilla JS, no dependencies).
- * Handles: glossary popups, compare selection and floating bar (persisted in
- * localStorage), color switcher / gallery / lightbox on the product page,
- * AJAX filters and live search in the catalog, "load more".
+ * Handles: compare selection and floating bar (persisted in localStorage),
+ * the comparison modal, AJAX filters and live search in the catalog,
+ * "load more".
  */
 ( function () {
 	'use strict';
@@ -78,25 +78,6 @@
 			qsa( '.pcx-modal-overlay.is-open' ).forEach( closeOverlay );
 		}
 	} );
-
-	/* ------------------------------------------------------------------ */
-	/* Popup glossario: un'icona "i" qualsiasi, ovunque nella pagina       */
-	/* ------------------------------------------------------------------ */
-	function initGlossary() {
-		document.addEventListener( 'click', function ( e ) {
-			var btn = e.target.closest( '.pcx-info-btn' );
-			if ( ! btn ) return;
-			var overlay = qs( '#pcx-info-overlay' );
-			if ( ! overlay ) return;
-			var term  = btn.getAttribute( 'data-pcx-term' );
-			var entry = svpcxData.glossary ? svpcxData.glossary[ term ] : null;
-			var titleEl = qs( '#pcx-info-title', overlay );
-			var textEl  = qs( '#pcx-info-text', overlay );
-			if ( titleEl ) titleEl.textContent = entry ? entry.label : ( btn.getAttribute( 'aria-label' ) || '' );
-			if ( textEl ) textEl.textContent = entry ? entry.text : '';
-			openOverlay( overlay );
-		} );
-	}
 
 	/* ------------------------------------------------------------------ */
 	/* Confronto: stato condiviso, barra flottante e tabella in modale     */
@@ -177,7 +158,6 @@
 		var body = new URLSearchParams();
 		body.append( 'action', 'svpcx_get_compare' );
 		body.append( 'nonce', svpcxData.nonce );
-		body.append( 'svpcx_lang', svpcxData.lang || '' );
 		compareItems.forEach( function ( it ) { body.append( 'ids[]', it.id ); } );
 
 		fetch( svpcxData.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body } )
@@ -224,12 +204,12 @@
 		document.addEventListener( 'click', function ( e ) {
 			var addBtn = e.target.closest( '[data-pcx-add-compare]' );
 			if ( ! addBtn ) return;
-			var activeImg = qs( '.pcx-gallery-image.is-active' ) || qs( '.pcx-gallery-image' );
-			var titleEl   = qs( '.pcx-single-title' );
+			var heroImg = qs( '.pcx-hero-image' );
+			var titleEl = qs( '.pcx-single-title' );
 			var ok = addItem( {
 				id:    addBtn.getAttribute( 'data-pcx-add-compare' ),
 				name:  titleEl ? titleEl.textContent.trim() : '',
-				thumb: activeImg ? activeImg.src : '',
+				thumb: heroImg ? heroImg.src : '',
 			} );
 			if ( ok ) {
 				addBtn.classList.add( 'is-added' );
@@ -253,212 +233,6 @@
 		var clearBtn = qs( '#pcx-compare-bar-clear' );
 		if ( openBtn ) openBtn.addEventListener( 'click', openCompareModal );
 		if ( clearBtn ) clearBtn.addEventListener( 'click', clearItems );
-	}
-
-	/* ------------------------------------------------------------------ */
-	/* Galleria immagini + selettore colore nella scheda prodotto          */
-	/* ------------------------------------------------------------------ */
-	function setGalleryImages( gallery, urls ) {
-		var main = qs( '.pcx-gallery-main', gallery );
-		if ( ! main ) return;
-
-		qsa( '.pcx-gallery-image, .pcx-gallery-empty', main ).forEach( function ( n ) { n.remove(); } );
-
-		if ( ! urls.length ) {
-			var empty = document.createElement( 'div' );
-			empty.className = 'pcx-gallery-empty';
-			main.appendChild( empty );
-		}
-
-		urls.forEach( function ( url, i ) {
-			var img = document.createElement( 'img' );
-			img.src       = url;
-			img.alt       = '';
-			img.className = 'pcx-gallery-image' + ( 0 === i ? ' is-active' : '' );
-			img.setAttribute( 'data-idx', i );
-			main.appendChild( img );
-		} );
-
-		var thumbsWrap = qs( '[data-pcx-thumbs]', gallery );
-		if ( thumbsWrap ) {
-			if ( urls.length > 1 ) {
-				thumbsWrap.innerHTML = urls.map( function ( url, i ) {
-					return '<button type="button" class="pcx-gallery-thumb' + ( 0 === i ? ' is-active' : '' ) + '" data-idx="' + i + '"><img src="' + url + '" alt=""></button>';
-				} ).join( '' );
-				thumbsWrap.hidden = false;
-			} else {
-				thumbsWrap.innerHTML = '';
-				thumbsWrap.hidden = true;
-			}
-		}
-
-		// Il colore appena scelto potrebbe non avere immagini (dato ancora
-		// incompleto): il badge "ingrandisci" non deve restare visibile senza
-		// nulla da ingrandire (vedi PCH_Render::gallery_zoom_hint()).
-		var zoomHint = qs( '.pcx-gallery-zoom-hint', main );
-		if ( zoomHint ) zoomHint.hidden = ! urls.length;
-	}
-
-	function initGalleries() {
-		qsa( '[data-pcx-gallery]' ).forEach( function ( gallery ) {
-			var galleryData = {};
-			try {
-				galleryData = JSON.parse( gallery.getAttribute( 'data-gallery-json' ) || '{}' );
-			} catch ( e ) { /* JSON non valido: nessuna galleria per colore disponibile */ }
-
-			gallery.addEventListener( 'click', function ( e ) {
-				var swatch = e.target.closest( '.pcx-swatch' );
-				if ( swatch ) {
-					var slug = swatch.getAttribute( 'data-slug' );
-					var name = swatch.getAttribute( 'data-name' );
-					qsa( '.pcx-swatch', gallery ).forEach( function ( s ) {
-						var active = s === swatch;
-						s.classList.toggle( 'is-active', active );
-						s.setAttribute( 'aria-checked', active ? 'true' : 'false' );
-					} );
-					var nameEl = qs( '[data-pcx-color-name]', gallery );
-					if ( nameEl ) nameEl.textContent = name;
-					setGalleryImages( gallery, galleryData[ slug ] || [] );
-					return;
-				}
-
-				var thumb = e.target.closest( '.pcx-gallery-thumb' );
-				if ( thumb ) {
-					var idx = thumb.getAttribute( 'data-idx' );
-					qsa( '.pcx-gallery-image', gallery ).forEach( function ( img ) {
-						img.classList.toggle( 'is-active', img.getAttribute( 'data-idx' ) === idx );
-					} );
-					qsa( '.pcx-gallery-thumb', gallery ).forEach( function ( t ) {
-						t.classList.toggle( 'is-active', t === thumb );
-					} );
-				}
-			} );
-		} );
-	}
-
-	/* ------------------------------------------------------------------ */
-	/* Lightbox: ingrandimento immagine dalla scheda prodotto. Funziona sia   */
-	/* con la galleria a colori (.pcx-gallery[data-pcx-gallery]) sia con la   */
-	/* variante senza colori (un solo .pcx-gallery-image, senza swatch):      */
-	/* legge sempre le immagini presenti IN QUEL MOMENTO in .pcx-gallery-main,*/
-	/* quindi segue automaticamente il colore già scelto, senza bisogno di    */
-	/* tenere uno stato duplicato.                                            */
-	/* ------------------------------------------------------------------ */
-	function initLightbox() {
-		var overlay = qs( '#pcx-lightbox-overlay' );
-		if ( ! overlay ) return;
-
-		var stage     = qs( '.pcx-lightbox-stage', overlay );
-		var stageImg  = qs( '#pcx-lightbox-image', overlay );
-		var counterEl = qs( '#pcx-lightbox-counter', overlay );
-		var prevBtn   = qs( '#pcx-lightbox-prev', overlay );
-		var nextBtn   = qs( '#pcx-lightbox-next', overlay );
-		var images    = [];
-		var colorName = '';
-		var current   = 0;
-
-		function render() {
-			if ( ! stageImg || ! images.length ) return;
-			stageImg.src = images[ current ];
-			var multi = images.length > 1;
-			if ( prevBtn ) prevBtn.hidden = ! multi;
-			if ( nextBtn ) nextBtn.hidden = ! multi;
-			if ( counterEl ) {
-				counterEl.hidden = ! multi;
-				var pos = ( current + 1 ) + ' / ' + images.length;
-				counterEl.textContent = colorName ? ( colorName + ' — ' + pos ) : pos;
-			}
-		}
-
-		function show( delta ) {
-			if ( images.length < 2 ) return;
-			current = ( current + delta + images.length ) % images.length;
-			render();
-		}
-
-		function openFrom( main, startSrc ) {
-			images = qsa( '.pcx-gallery-image', main ).map( function ( img ) { return img.src; } );
-			if ( ! images.length ) return;
-			var galleryRoot = main.closest( '.pcx-gallery' );
-			var nameEl      = galleryRoot ? qs( '[data-pcx-color-name]', galleryRoot ) : null;
-			colorName       = nameEl ? nameEl.textContent.trim() : '';
-			var startIdx    = images.indexOf( startSrc );
-			current = -1 !== startIdx ? startIdx : 0;
-			render();
-			openOverlay( overlay );
-		}
-
-		document.addEventListener( 'click', function ( e ) {
-			var img  = e.target.closest( '.pcx-gallery-image' );
-			var hint = e.target.closest( '.pcx-gallery-zoom-hint' );
-			if ( ! img && ! hint ) return;
-			var main = ( img || hint ).closest( '.pcx-gallery-main' );
-			if ( ! main ) return;
-			var startImg = img || qs( '.pcx-gallery-image.is-active', main ) || qs( '.pcx-gallery-image', main );
-			openFrom( main, startImg ? startImg.src : '' );
-		} );
-
-		if ( prevBtn ) prevBtn.addEventListener( 'click', function () { show( -1 ); } );
-		if ( nextBtn ) nextBtn.addEventListener( 'click', function () { show( 1 ); } );
-
-		// Le due frecce sono bottoni piccoli e rotondi: un micro-tremore del
-		// mouse proprio sul bordo puo' far "entrare e uscire" il cursore dal
-		// bottone piu' volte in meno di un decimo di secondo, facendo
-		// sfarfallare velocemente lo sfondo colorato dell'effetto hover
-		// (segnalato dal vivo dalla cliente 20/9/2026 - "tasto destra
-		// sinistra... si sposta e sfarfalla" - confermato analizzando
-		// fotogramma per fotogramma il video inviato: fino a 3 cambi in
-		// ~150ms proprio nell'istante in cui il cursore arriva sul bottone).
-		// La posizione dei bottoni NON cambia mai (verificato nello stesso
-		// video): il problema e' solo visivo, nel lampeggio del colore.
-		//
-		// Soluzione: l'aspetto "in hover" si accende subito al primo
-		// ingresso (nessun ritardo, resta reattivo), ma si spegne solo dopo
-		// una breve pausa (100ms) SENZA che il cursore sia rientrato nel
-		// frattempo. Un rimbalzo piu' breve di cosi' (come il tremore
-		// misurato nel video) annulla il proprio spegnimento prima ancora di
-		// partire, quindi il colore resta acceso senza sfarfallare. Se per
-		// qualunque motivo questo JS non dovesse partire, resta comunque
-		// l'effetto hover tramite CSS puro (":hover", vedi public.css) come
-		// prima - un po' piu' soggetto allo sfarfallio, ma mai assente.
-		function addHoverStability( btn ) {
-			if ( ! btn ) return;
-			var leaveTimer = null;
-			btn.addEventListener( 'mouseenter', function () {
-				if ( leaveTimer ) { clearTimeout( leaveTimer ); leaveTimer = null; }
-				btn.classList.add( 'is-hovering' );
-			} );
-			btn.addEventListener( 'mouseleave', function () {
-				if ( leaveTimer ) clearTimeout( leaveTimer );
-				leaveTimer = setTimeout( function () {
-					btn.classList.remove( 'is-hovering' );
-					leaveTimer = null;
-				}, 100 );
-			} );
-		}
-		addHoverStability( prevBtn );
-		addHoverStability( nextBtn );
-
-		document.addEventListener( 'keydown', function ( e ) {
-			if ( ! overlay.classList.contains( 'is-open' ) ) return;
-			if ( 'ArrowLeft' === e.key ) show( -1 );
-			if ( 'ArrowRight' === e.key ) show( 1 );
-		} );
-
-		// Scorrimento a swipe su touch (mobile): stessa soglia di 40px usata
-		// tipicamente per distinguere uno swipe intenzionale da un tocco.
-		var touchStartX = null;
-		if ( stage ) {
-			stage.addEventListener( 'touchstart', function ( e ) {
-				touchStartX = e.changedTouches[ 0 ].clientX;
-			}, { passive: true } );
-			stage.addEventListener( 'touchend', function ( e ) {
-				if ( null === touchStartX ) return;
-				var dx = e.changedTouches[ 0 ].clientX - touchStartX;
-				if ( Math.abs( dx ) > 40 ) show( dx < 0 ? 1 : -1 );
-				touchStartX = null;
-			}, { passive: true } );
-		}
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -622,7 +396,6 @@
 			var body = new URLSearchParams();
 			body.append( 'action', 'svpcx_filter_catalog' );
 			body.append( 'nonce', svpcxData.nonce );
-			body.append( 'svpcx_lang', svpcxData.lang || '' );
 			body.append( 'search', f.search );
 			body.append( 'paged', page );
 			body.append( 'per_page', perPage );
@@ -717,82 +490,11 @@
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* Web app (PWA): service worker + install button                      */
-	/* ------------------------------------------------------------------ */
-	var deferredInstall = null;
-	function initPwa() {
-		var cfg = svpcxData.pwa || {};
-		if ( ! cfg.enabled ) { return; }
-		if ( 'serviceWorker' in navigator && window.isSecureContext ) {
-			navigator.serviceWorker.register( cfg.swUrl ).catch( function () {} );
-		}
-		if ( ! cfg.showButton ) { return; }
-		var standalone = window.matchMedia( '(display-mode: standalone)' ).matches || window.navigator.standalone === true;
-		if ( standalone ) { return; }
-		var host = qs( '.pcx-catalog' ) || qs( '.pcx-single' ) || qs( '.pcx-compare-static' );
-		if ( ! host ) { return; }
-		var isIOS = /iphone|ipad|ipod/i.test( navigator.userAgent ) && ! window.MSStream;
-		var box = document.createElement( 'div' );
-		box.className = 'pcx-app-install';
-		box.hidden = true;
-		box.innerHTML = '<button type="button" class="pcx-btn pcx-btn-ghost pcx-btn-sm pcx-app-install-btn">' +
-			'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> ' +
-			'<span></span></button><span class="pcx-app-install-hint" hidden></span>';
-		var btn  = qs( '.pcx-app-install-btn', box );
-		var hint = qs( '.pcx-app-install-hint', box );
-		qs( 'span', btn ).textContent = svpcxData.i18n.installApp;
-		var switcher = qs( '.pcx-lang-switcher', host );
-		if ( switcher ) { switcher.parentNode.insertBefore( box, switcher.nextSibling ); } else { host.insertBefore( box, host.firstChild ); }
-
-		window.addEventListener( 'beforeinstallprompt', function ( e ) {
-			e.preventDefault();
-			deferredInstall = e;
-			box.hidden = false;
-		} );
-		window.addEventListener( 'appinstalled', function () {
-			qs( 'span', btn ).textContent = svpcxData.i18n.installed;
-			btn.disabled = true;
-			hint.hidden = true;
-		} );
-		if ( isIOS ) {
-			box.hidden = false;
-		}
-		btn.addEventListener( 'click', function () {
-			if ( deferredInstall ) {
-				deferredInstall.prompt();
-				deferredInstall.userChoice.then( function () { deferredInstall = null; } );
-				return;
-			}
-			hint.textContent = ( isIOS ? svpcxData.i18n.iosHint : svpcxData.i18n.installHint );
-			hint.hidden = ! hint.hidden;
-		} );
-	}
-
-	/* ------------------------------------------------------------------ */
 	/* Bootstrap                                                            */
 	/* ------------------------------------------------------------------ */
-	/* If a cached copy of the page was served in another language than the
-	   one remembered in the cookie, reload it with the language in the URL. */
-	( function () {
-		try {
-			var m = document.cookie.match( /(?:^|; )svpcx_lang=([a-z]{2})/ );
-			if ( m && svpcxData.lang && m[1] !== svpcxData.lang && window.location.search.indexOf( 'svpcx_lang=' ) === -1 && ! window.pcxLangReloaded ) {
-				var u = new URL( window.location.href );
-				u.searchParams.set( 'svpcx_lang', m[1] );
-				window.location.replace( u.toString() );
-			}
-		} catch ( e ) {}
-	} )();
-
 	document.addEventListener( 'DOMContentLoaded', function () {
-		initPwa();
-		initGlossary();
-		wireOverlay( 'pcx-info-overlay', 'pcx-info-close' );
 		wireOverlay( 'pcx-compare-overlay', 'pcx-compare-close' );
-		wireOverlay( 'pcx-lightbox-overlay', 'pcx-lightbox-close' );
 		initCompare();
-		initGalleries();
-		initLightbox();
 		initVariantPills();
 		initCatalog();
 		syncCheckboxes();

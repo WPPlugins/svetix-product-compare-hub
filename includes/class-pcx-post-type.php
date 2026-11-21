@@ -28,9 +28,9 @@ class SVPCX_Post_Type {
 		add_filter( 'manage_edit-' . SVPCX_POST_TYPE . '_sortable_columns', array( $this, 'add_sortable_columns' ) );
 		add_action( 'pre_get_posts', array( $this, 'fetch_all_for_admin_sort' ) );
 		add_filter( 'the_posts', array( $this, 'apply_admin_default_sort' ), 10, 2 );
-		// Products are edited with the classic editor: the attribute, color and
-		// gallery panels are far easier to use as full-width meta boxes than
-		// inside the block editor's collapsed "Meta Boxes" drawer.
+		// Products are edited with the classic editor: the attribute panels are
+		// far easier to use as full-width meta boxes than inside the block
+		// editor's collapsed "Meta Boxes" drawer.
 		add_filter( 'use_block_editor_for_post_type', array( $this, 'use_classic_editor' ), 10, 2 );
 	}
 

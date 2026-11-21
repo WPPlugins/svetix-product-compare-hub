@@ -1,7 +1,9 @@
 <?php
 /**
- * Features available in this edition. Products and side-by-side comparison
- * are unlimited, and the language switcher is included.
+ * Lite edition: products and side-by-side comparison are unlimited and
+ * nothing is gated. The class is kept so the Pro edition (a separate plugin)
+ * and third-party code can read the same limits API; here every value is
+ * "unlimited" and is_pro() is always false.
  *
  * @package Product_Compare_Hub
  */
@@ -26,16 +28,15 @@ class SVPCX_Limits {
 	/**
 	 * Current limits. 0 = unlimited.
 	 *
-	 * @return array max_products, max_compare, multi_language
+	 * @return array max_products, max_compare
 	 */
 	public static function get() {
 		$defaults = array(
-			'max_products'   => 0,
-			'max_compare'    => 0,
-			'multi_language' => true,
+			'max_products' => 0,
+			'max_compare'  => 0,
 		);
 		/**
-		 * Filter the product, comparison and language limits.
+		 * Filter the product and comparison limits.
 		 *
 		 * @param array $limits Limits.
 		 */
@@ -43,8 +44,13 @@ class SVPCX_Limits {
 		return wp_parse_args( is_array( $limits ) ? $limits : array(), $defaults );
 	}
 
+	/**
+	 * The Lite edition never reports itself as Pro.
+	 *
+	 * @return bool
+	 */
 	public static function is_pro() {
-		return self::multi_language();
+		return false;
 	}
 
 	public static function max_products() {
@@ -53,10 +59,6 @@ class SVPCX_Limits {
 
 	public static function max_compare() {
 		return (int) self::get()['max_compare'];
-	}
-
-	public static function multi_language() {
-		return ! empty( self::get()['multi_language'] );
 	}
 
 	/**

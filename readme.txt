@@ -1,37 +1,37 @@
-=== Product Compare Hub ===
+=== Product Compare Hub – Product Comparison Table & Catalog ===
 Contributors: svetlanaristanovic
-Tags: catalog, comparison, specifications, filters, glossary
+Tags: product comparison, compare products, comparison table, product catalog, specifications
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Catalog with search, filters and comparison. Free and fully functional. No support included: updates only.
+Compare products side by side in a table, with a catalog, live search and filters. Free Lite edition. Updates only, no support.
 
 == Description ==
 
-**No support is included.** The free plugin and the separate Pro plugin include plugin updates only. There is no support by email, no support on the WordPress.org forum, and no support during the 7-day Pro trial.
+[youtube https://www.youtube.com/watch?v=XUMady4FDnU]
+
+**No support is included.** The Lite plugin and the separate Pro plugin include plugin updates only. There is no support by email, no support on the WordPress.org forum, and no support during the 7-day Pro trial.
 
 **Product Compare Hub** turns WordPress into a product catalog with comparison — for laptops, headphones, bikes, coffee machines, phones, services, anything that has specifications. You decide which characteristics describe your products; the plugin builds the product editor, the filters, the spec sheets and the comparison table around them. No coding, no page builder required: one shortcode.
 
 = What visitors get =
 
 * **Live search and filters** by brand, category and every attribute you flagged as a filter, with a result counter and "load more".
-* **Product pages** with an image gallery, color switcher, lightbox, full spec sheet grouped by attribute group, highlights and related products.
-* **Side-by-side comparison**: visitors pick as many products as you allow and open a comparison table (optionally showing only the differences). There is no built-in cap.
-* **Glossary popups**: a small "i" next to technical terms explains them in plain words.
-* **12 color themes** (light and dark), three layouts (toolbar filters, sidebar filters, full width) and a look that adapts to your theme.
+* **Product pages** with one main image, description, price, release date and the full spec sheet grouped by attribute group.
+* **Side-by-side comparison**: visitors pick as many products as you allow and open a comparison table with every attribute. There is no built-in cap.
+* **3 colour themes** (one light, one dark, one neutral) and a toolbar layout that adapts to your theme. System fonts, no external requests.
 * Every product also gets its own page automatically (SEO friendly URLs you can rename).
 
 = What you get in the admin =
 
 * **Your own attribute schema**: groups (Display, Performance, Battery, Materials…) and attributes of type text, number with unit, list of values, yes/no or long text. Drag to reorder. Tick "Filter" to offer an attribute as a catalog filter and "Card" to show it on the catalog card.
-* **Products** with name, subtitle, short and long description, brand, category, release date, price, highlights, colors/variants with an image gallery per color, and a main catalog image.
+* **Unlimited products** with name, subtitle, short and long description, brand, category, release date, price and one main image.
 * **Brands and categories** as regular WordPress taxonomies.
-* **Glossary** of technical terms linked to attributes.
-* **Catalog order** by date, name or price — or drag products and brands by hand.
+* **Catalog order** by release date, name, date added or price.
 * **Sample catalog**: 20 fictional products installed at the start so you can see everything working right away (removable with one click).
 * A built-in **"How it works"** guide.
 
@@ -40,20 +40,29 @@ Catalog with search, filters and comparison. Free and fully functional. No suppo
 * `[svpcx_catalog]` — the full catalog with search, filters and comparison.
 * `[svpcx_catalog category="laptops" per_page="8"]` — a filtered catalog (also `brand="..."`).
 * `[svpcx_product id="123"]` — one product's page inside any page.
-* `[svpcx_compare ids="12,15"]` — a fixed comparison table.
-* `[svpcx_lang_switcher]` — the language flags.
 
 = Free edition vs Pro =
 
-This plugin, as hosted on WordPress.org, is free and fully functional. It includes **unlimited products**, all attribute types, filters, glossary, 12 themes, the flag language switcher (English, Italian, French, German and Serbian), product pages and **unlimited side-by-side comparison**. Nothing in this package is locked behind a license, a trial, a time limit or a quota.
+This plugin, as hosted on WordPress.org, is the **Lite edition**. It is free and fully functional within its scope: **unlimited products**, your own attribute schema with every attribute type, live search and filters, product pages with one main image, **unlimited side-by-side comparison** of all attributes, 3 colour themes, the toolbar layout, brands and categories, catalog order by date, name or price, the sample catalog and the two shortcodes above. Nothing in this package is locked behind a license, a trial, a time limit or a quota; the interface follows your WordPress site language and community translations.
 
-**The installable web app** (home-screen icon, full screen) is a separate plugin, not included here. [Live demo](https://svetix.ch/spacetool/).
+A separate **Pro plugin** is sold from our site and is not part of this package. It adds:
 
-A separate Pro plugin is sold from our site and is not part of this package. It can be tried for **7 days**. That trial includes **plugin updates only**. **It does not include support**, by email or on the WordPress.org forum.
+* 5 interface languages (English, Italian, French, German, Serbian) with a per-visitor flag switcher.
+* 12 colour themes plus custom accent colours.
+* 3 layouts: toolbar filters, sidebar filters, full width.
+* Colour variants with an image gallery per colour and a lightbox.
+* A glossary of technical terms with "i" popups next to attributes.
+* "Show only differences" in the comparison table.
+* Related products and highlights on the product page.
+* Manual drag & drop ordering of products and brands.
+* The fixed comparison shortcode `[svpcx_compare ids="12,15"]`.
+* An installable web app (home-screen icon, full screen).
+
+Pro can be tried for **7 days**. Pro includes **plugin updates only**: **no support** (by email or on the WordPress.org forum) and **no refunds**. [Live demo](https://svetix.ch/spacetool/).
 
 = Privacy =
 
-The plugin does not collect personal data from visitors. The language choice is stored in a cookie on the visitor's browser only. See "External services" for the two optional connections (Freemius and Google Fonts), both off until you turn them on.
+The plugin does not collect personal data from visitors and sets no cookies. See "External services" for the one optional connection (Freemius), off until you turn it on.
 
 == Installation ==
 
@@ -67,7 +76,7 @@ The plugin does not collect personal data from visitors. The language choice is 
 
 = Is support included? =
 
-No. Free and Pro include plugin updates only. There is no support by email, no support on this forum, and no support during the 7-day Pro trial.
+No. Lite and Pro include plugin updates only. There is no support by email, no support on this forum, and no support during the 7-day Pro trial.
 
 = Can I compare products of different kinds? =
 
@@ -87,36 +96,42 @@ Yes, in Compare Hub > Settings ("URL slug of product pages").
 
 = Does it work with block themes? =
 
-Yes, with both classic and block (FSE) themes. The catalog follows the width given by your theme, or can be set to full width.
+Yes, with both classic and block (FSE) themes.
 
 = Which languages are included? =
 
-English, Italian, French, German and Serbian, with a flag switcher so each visitor picks theirs. The choice is remembered in a cookie.
+The Lite edition speaks the language of your WordPress site: its strings are translatable through translate.wordpress.org and language packs are installed automatically when available. The per-visitor flag switcher with five bundled languages is part of the Pro plugin.
 
-= What happens to my data if I switch from Pro back to free? =
+= What happens to my data if I switch from Pro back to Lite? =
 
-Nothing is deleted. The catalog stays online. The installable web app, if you use that separate plugin, is the only piece that is not in this package.
+Nothing is deleted. Products, attributes, brands, categories and settings stay in the database; the catalog, product pages and comparison keep working. Only the Pro-specific pieces (colour galleries, glossary popups, extra themes and layouts, language switcher) stop being displayed until Pro is active again.
 
 == External services ==
 
-The catalog itself never sends visitor data anywhere: products, attributes and settings stay in your WordPress database. Two optional connections exist, both off until you turn them on.
+The catalog itself never sends visitor data anywhere: products, attributes and settings stay in your WordPress database, fonts come from the visitor's system and no cookie is set. One optional connection exists, off until you turn it on.
 
-**Freemius** (bundled SDK, `vendor/freemius`) manages the optional upgrade to the separate Pro plugin, its licenses and its updates. The Pro trial lasts 7 days and includes plugin updates only. It does not include support, by email or on the WordPress.org forum. On activation Freemius shows an opt-in screen: only if you accept, basic site and usage data (site URL, WordPress/PHP version, plugin version, admin e-mail) are sent to Freemius. You can skip the opt-in and this free plugin works fully without any external connection. Service by Freemius, Inc.: terms https://freemius.com/terms/ – privacy policy https://freemius.com/privacy/
-
-**Google Fonts** (`https://fonts.googleapis.com`) can load the Space Grotesk and Manrope font families for the catalog. It is disabled by default. An administrator enables it in Compare Hub > Settings. When enabled, the visitor's browser requests those font files from Google. No other data is sent by the plugin. Service by Google: https://developers.google.com/fonts/faq/privacy
+**Freemius** (bundled SDK, `vendor/freemius`) manages the optional upgrade to the separate Pro plugin, its licenses and its updates. The Pro trial lasts 7 days and includes plugin updates only. It does not include support, by email or on the WordPress.org forum. On activation Freemius shows an opt-in screen: only if you accept, basic site and usage data (site URL, WordPress/PHP version, plugin version, admin e-mail) are sent to Freemius. You can skip the opt-in and this Lite plugin works fully without any external connection. Service by Freemius, Inc.: terms https://freemius.com/terms/ – privacy policy https://freemius.com/privacy/
 
 Links to the Pro checkout (https://checkout.freemius.com) and to the demo (https://svetix.ch/spacetool/) open only when you click them.
 
 == Screenshots ==
 
 1. The catalog: live search, filters and product cards with "Compare".
-2. Side-by-side comparison table with glossary popups.
-3. Product page with gallery, color switcher and grouped spec sheet.
+2. Side-by-side comparison table.
+3. Product page with main image and grouped spec sheet.
 4. Attribute schema editor: groups, attributes, types, filter and card flags.
 5. Product editor with the fields generated from your attributes.
-6. Settings: themes, layout, languages, comparison.
+6. Settings: theme, toolbar style, images, comparison.
 
 == Changelog ==
+
+= 1.3.0 =
+* Lite edition: the free package now contains the catalog, filters, product pages with one main image, the side-by-side comparison, 3 colour themes and the toolbar layout. Products and comparison stay unlimited.
+* Moved to the separate Pro plugin: flag language switcher and bundled translations, 9 of the 12 colour themes and custom accent colours, sidebar and full-width layouts, colour variants with galleries and lightbox, glossary popups, "show only differences", related products and highlights, manual drag & drop ordering, `[svpcx_compare]`, the web app.
+* Catalog can be ordered by price.
+* Google Fonts option removed: the catalog uses the visitor's system fonts, so the plugin makes no external request.
+* Interface language follows the WordPress site language (standard translation files from translate.wordpress.org).
+* Existing data is kept: a saved theme or layout that no longer exists falls back to the default, and a product whose only picture was in a colour gallery gets it as main image.
 
 = 1.2.5 =
 * Comparison is unlimited. This package does not cap the number of products.
@@ -167,6 +182,9 @@ Links to the Pro checkout (https://checkout.freemius.com) and to the demo (https
 * First release.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Lite edition. Colour variants and galleries, the glossary, the extra themes and layouts and the flag language switcher moved to the separate Pro plugin. Nothing is deleted: your products, attributes, settings and colour data stay in the database, and a product whose picture was in a colour gallery keeps it as main image. Products and comparison remain unlimited. No support: updates only.
 
 = 1.2.5 =
 Unlimited comparison. No feature is locked in this free package. No support is included: updates only.
