@@ -2,17 +2,15 @@
 Contributors: svetlanaristanovic
 Tags: product comparison, compare products, comparison table, product catalog, specifications
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Compare products side by side in a table, with a catalog, live search and filters. Free Lite edition. Updates only, no support.
 
 == Description ==
-
-[youtube https://www.youtube.com/watch?v=XUMady4FDnU]
 
 **No support is included.** The Lite plugin and the separate Pro plugin include plugin updates only. There is no support by email, no support on the WordPress.org forum, and no support during the 7-day Pro trial.
 
@@ -124,6 +122,10 @@ Links to the Pro checkout (https://checkout.freemius.com) and to the demo (https
 6. Settings: theme, toolbar style, images, comparison.
 
 == Changelog ==
+
+= 1.3.1 =
+* New filter bar style "Inline" (Settings → Filter bar style): filters always visible as dropdown buttons, options as on/off switches.
+* New color theme "SvetX (white, blue-red line)": white background, thin blue-to-red line on cards, filter panel and compare window, blue buttons, neutral grey table headers.
 
 = 1.3.0 =
 * Lite edition: the free package now contains the catalog, filters, product pages with one main image, the side-by-side comparison, 3 colour themes and the toolbar layout. Products and comparison stay unlimited.

@@ -257,6 +257,7 @@ class SVPCX_Admin {
 			'dark'     => __( 'Dark contrast bar', 'svetix-product-compare-hub' ),
 			'soft'     => __( 'Soft card — search and Filters in one block', 'svetix-product-compare-hub' ),
 			'glass'    => __( 'Floating glass — blurred effect', 'svetix-product-compare-hub' ),
+			'inline'   => __( 'Inline — always-visible dropdown filters with on/off switches', 'svetix-product-compare-hub' ),
 		);
 	}
 
@@ -329,6 +330,13 @@ class SVPCX_Admin {
 				'text' => '#F2F1F7', 'text_soft' => '#B7B3C9', 'text_faint' => '#7C7896',
 				'accent_from' => '#8B5CF6', 'accent_mid' => '#6366F1', 'accent_to' => '#22D3EE',
 			),
+			'svetx'  => array(
+				'label' => __( 'SvetX (white, blue-red line)', 'svetix-product-compare-hub' ), 'dark' => false,
+				'bg' => '#FFFFFF', 'surface' => '#FFFFFF', 'surface_alt' => '#F3F4F6', 'border' => '#E5E7EB',
+				'text' => '#111827', 'text_soft' => '#4B5563', 'text_faint' => '#9CA3AF',
+				'accent_from' => '#1D4E89', 'accent_mid' => '#1D4E89', 'accent_to' => '#1D4E89',
+				'filter_accent' => '#E10600', 'line' => 'linear-gradient(90deg,#1D4E89,#E10600)',
+			),
 			'mono'   => array(
 				'label' => __( 'Monochrome (neutral)', 'svetix-product-compare-hub' ), 'dark' => false,
 				'bg' => '#F6F6F5', 'surface' => '#FFFFFF', 'surface_alt' => '#ECECE9', 'border' => '#DEDEDA',
@@ -368,6 +376,9 @@ class SVPCX_Admin {
 			$vars['--pcx-shadow']    = '0 10px 30px -12px rgba(0,0,0,.55)';
 			$vars['--pcx-shadow-lg'] = '0 24px 60px -16px rgba(0,0,0,.65)';
 		}
+		if ( ! empty( $t['filter_accent'] ) ) {
+			$vars['--pcx-filter-accent'] = $t['filter_accent'];
+		}
 		foreach ( array( 'radius_sm', 'radius', 'radius_lg', 'radius_pill' ) as $r ) {
 			if ( isset( $t[ $r ] ) ) {
 				$vars[ '--pcx-' . str_replace( '_', '-', $r ) ] = $t[ $r ];
@@ -381,7 +392,34 @@ class SVPCX_Admin {
 		foreach ( self::theme_css_vars( $settings ) as $name => $value ) {
 			$body .= esc_html( $name ) . ':' . esc_html( $value ) . ';';
 		}
-		return self::theme_selector_list() . '{' . $body . '}';
+		return self::theme_selector_list() . '{' . $body . '}' . self::theme_extra_css( $settings );
+	}
+
+	/**
+	 * Extra rules for themes that declare a 'line' (thin colored line on top of cards,
+	 * filter panel and compare window, neutral grey table headers). Only the SvetX theme
+	 * uses it; every other theme gets an empty string, so nothing changes for them.
+	 */
+	public static function theme_extra_css( $settings ) {
+		$themes = self::color_themes();
+		$key    = isset( $settings['color_theme'] ) ? $settings['color_theme'] : '';
+		if ( empty( $themes[ $key ]['line'] ) ) {
+			return '';
+		}
+		$line = $themes[ $key ]['line'];
+		if ( ! preg_match( '/^linear-gradient\([#0-9a-zA-Z,.%\s]+\)$/', $line ) ) {
+			return '';
+		}
+		$css  = '.pcx-card,.pcx-filters,.pcx-modal{position:relative}';
+		$css .= '.pcx-card::before,.pcx-filters::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:' . $line . ';z-index:3;pointer-events:none}';
+		$css .= '.pcx-modal{background:' . $line . ' top/100% 4px no-repeat,var(--pcx-surface)}';
+		$css .= '.pcx-card:hover{border-color:var(--pcx-border)}';
+		$css .= '.pcx-card-media{background:var(--pcx-surface-alt)}';
+		$css .= '.pcx-badge{background:#111}';
+		$css .= '.pcx-modal table thead th,.pcx-compare-static table thead th{background:var(--pcx-surface-alt);color:#374151;text-transform:uppercase;letter-spacing:.06em}';
+		$css .= '.pcx-modal tbody th,.pcx-modal td:first-child,.pcx-compare-static tbody th,.pcx-compare-static td:first-child{background:#F6F7F9}';
+		$css .= '.pcx-modal td[colspan],.pcx-modal th[colspan],.pcx-compare-static td[colspan],.pcx-compare-static th[colspan]{color:var(--pcx-accent-mid)}';
+		return $css;
 	}
 
 	/* ------------------------------------------------------------------ */

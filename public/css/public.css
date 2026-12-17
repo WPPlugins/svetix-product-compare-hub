@@ -1293,3 +1293,194 @@ a.pcx-demo-admin-btn,
 a.pcx-demo-admin-btn:hover,
 .pcx-demo-admin-btn:hover { filter: brightness(1.06); color: #fff !important; }
 
+/* ---- "inline": pannello filtri SEMPRE visibile (niente pulsante        */
+/* "Filtri" da aprire, vedi PCX_Shortcodes che per questo stile salta il  */
+/* rendering di #pcx-filter-toggle), ogni gruppo (Marca/Modello/RAM/      */
+/* Memoria interna) e' un pulsante a tendina indipendente con pannello    */
+/* flottante (costruito da public.js SOLO quando il contenitore ha questa */
+/* classe, spostando i nodi html esistenti: vedi "Stile barra filtri In   */
+/* linea" in public.js). Marca/RAM/Memoria interna diventano righe con    */
+/* interruttore on/off invece delle pillole, stile Impostazioni iPhone.   */
+/* Il colore di accento usa var(--pcx-filter-accent, var(--pcx-accent-    */
+/* mid)): sugli altri temi (che non dichiarano filter_accent) ricade sul  */
+/* normale accent_mid del tema scelto, nessuna differenza; il tema        */
+/* "SvetiX Attuale" dichiara filter_accent = rosso esatto del pulsante     */
+/* home page (vedi PCX_Admin::color_themes()), diverso dal grigio di      */
+/* accent_mid in quel tema. Angoli squadrati (non var(--pcx-radius-sm)):  */
+/* firma visiva propria di questo stile, a specchio dei pulsanti reali    */
+/* della home page di svetix.ch (dove risultano squadrati), indipendente  */
+/* dalla scala di arrotondamento del tema colore attivo - stessa logica   */
+/* con cui "dark"/"glass" qui sopra hanno un proprio sfondo fisso. */
+.pcx-toolbar-style-inline .pcx-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 10px 14px;
+}
+.pcx-toolbar-style-inline .pcx-filter-group {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+}
+.pcx-inline-trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	position: relative;
+	overflow: hidden;
+	border: 1.5px solid color-mix(in srgb, var(--pcx-text) 32%, transparent);
+	border-radius: 0;
+	background: var(--pcx-surface);
+	color: var(--pcx-text);
+	padding: 10px 16px;
+	font-family: var(--pcx-font-body);
+	font-weight: 500;
+	letter-spacing: .15px;
+	font-size: calc(14px * var(--pcx-scale, 1));
+	line-height: 1.2;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: border-color .18s ease, color .18s ease;
+}
+.pcx-inline-trigger:hover {
+	border-color: color-mix(in srgb, var(--pcx-text-soft) 45%, var(--pcx-border));
+}
+.pcx-filter-group.pcx-inline-open .pcx-inline-trigger {
+	border-color: var(--pcx-filter-accent, var(--pcx-accent-mid));
+	color: var(--pcx-filter-accent, var(--pcx-accent-mid));
+}
+/* Striscia diagonale rossa (sheen) al passaggio del mouse: stesso effetto
+   gia' verificato sui pulsanti della home page di svetix.ch ("Catalogo
+   e confronto" ecc.), non un'ombra/sollevamento. */
+.pcx-inline-trigger::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -30%;
+	width: 40%;
+	height: 100%;
+	background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--pcx-filter-accent, var(--pcx-accent-mid)) 45%, transparent), transparent);
+	transform: skewX(-20deg);
+	opacity: 0;
+	transition: opacity .38s cubic-bezier(.22,1,.36,1), left .55s cubic-bezier(.22,1,.36,1);
+	pointer-events: none;
+}
+.pcx-inline-trigger:hover::after {
+	opacity: 1;
+	left: 120%;
+}
+.pcx-inline-chevron {
+	width: 7px;
+	height: 7px;
+	flex: 0 0 auto;
+	margin-top: -4px;
+	border-right: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: rotate(45deg);
+	transition: transform .15s ease;
+}
+.pcx-filter-group.pcx-inline-open .pcx-inline-chevron {
+	margin-top: 2px;
+	transform: rotate(-135deg);
+}
+.pcx-inline-panel {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	margin-top: 8px;
+	min-width: 220px;
+	max-height: 60vh;
+	overflow: auto;
+	padding: 10px;
+	background: var(--pcx-surface);
+	border: 1px solid var(--pcx-border);
+	border-radius: var(--pcx-radius);
+	box-shadow: var(--pcx-shadow);
+	z-index: 60;
+}
+.pcx-filter-group.pcx-inline-open .pcx-inline-panel {
+	display: block;
+}
+@media (max-width: 640px) {
+	.pcx-inline-panel { left: 0; right: auto; min-width: min(280px, calc(100vw - 48px)); }
+}
+.pcx-toolbar-style-inline #pcx-filters-reset {
+	border: none;
+	border-radius: 0;
+	background: none;
+	padding: 11px 4px;
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	/* !important: stessa necessita' gia' verificata dal vivo sul sito -
+	   il tema del sito applica ai pulsanti un colore di base con una
+	   specificita' che altrimenti vince su questa sola proprieta'. */
+	color: var(--pcx-filter-accent, var(--pcx-accent-mid)) !important;
+}
+/* Marca/RAM/Memoria interna: da pillole a righe con interruttore on/off,
+   stile Impostazioni iPhone. Il menu "Modello" resta una <select> nativa
+   dentro il proprio pannello flottante, non viene toccato da queste
+   regole (nessun .pcx-check al suo interno). */
+.pcx-toolbar-style-inline .pcx-filter-options {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+.pcx-toolbar-style-inline .pcx-check {
+	display: flex;
+	width: 100%;
+}
+.pcx-toolbar-style-inline .pcx-check span {
+	width: 100%;
+	gap: 10px;
+	padding: 10px 8px;
+	border: none;
+	background: none;
+	border-radius: 9px;
+	box-shadow: none;
+}
+.pcx-toolbar-style-inline .pcx-check:hover span {
+	background: color-mix(in srgb, var(--pcx-text-soft) 10%, transparent);
+	border-color: transparent;
+}
+.pcx-toolbar-style-inline .pcx-check input:checked + span {
+	background: none;
+	background-image: none;
+	border: none;
+	box-shadow: none;
+	color: var(--pcx-text);
+}
+.pcx-toolbar-style-inline .pcx-check span::before {
+	display: none;
+}
+.pcx-toolbar-style-inline .pcx-check span::after {
+	content: "";
+	width: calc(42px * var(--pcx-scale, 1));
+	height: calc(25px * var(--pcx-scale, 1));
+	border-radius: 999px;
+	flex: 0 0 auto;
+	margin-left: auto;
+	background:
+		radial-gradient(circle at center, #fff 46%, transparent 48%) 3px center / 17px 17px no-repeat,
+		color-mix(in srgb, var(--pcx-text-soft) 40%, var(--pcx-surface) 60%);
+	transition: background-position .18s ease, background-color .18s ease;
+}
+.pcx-toolbar-style-inline .pcx-check input:checked + span::after {
+	background:
+		radial-gradient(circle at center, #fff 46%, transparent 48%) 22px center / 17px 17px no-repeat,
+		var(--pcx-filter-accent, var(--pcx-accent-mid));
+}
+.pcx-toolbar-style-inline .pcx-check input:focus-visible + span {
+	outline: none;
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--pcx-filter-accent, var(--pcx-accent-mid)) 22%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+	.pcx-toolbar-style-inline .pcx-check span,
+	.pcx-toolbar-style-inline .pcx-check span::after,
+	.pcx-inline-trigger::after {
+		transition: none;
+	}
+}

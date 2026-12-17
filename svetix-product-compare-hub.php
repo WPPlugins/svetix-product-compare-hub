@@ -3,7 +3,7 @@
  * Plugin Name:       Product Compare Hub – Product Comparison Table & Catalog
  * Plugin URI:        https://svetix.ch/spacetool/
  * Description:       Product catalog with search, filters and side-by-side comparison for any kind of product: define your own attribute groups, add products and let visitors filter and compare them. Lite edition.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            SvetiX
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SVPCX_VERSION', '1.3.0' );
+define( 'SVPCX_VERSION', '1.3.1' );
 define( 'SVPCX_PLUGIN_FILE', __FILE__ );
 define( 'SVPCX_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SVPCX_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

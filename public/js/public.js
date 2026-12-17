@@ -288,6 +288,80 @@
 			} );
 		} );
 
+		/* -------------------------------------------------------------- */
+		/* Stile barra filtri "In linea" (vedi PCX_Admin::toolbar_styles() */
+		/* e .pcx-toolbar-style-inline in public.css): ogni gruppo diventa */
+		/* un pulsante a tendina indipendente con pannello flottante,      */
+		/* invece di restare dentro il pannello unico sempre aperto.       */
+		/* Attivo SOLO quando il contenitore ha questa classe: per tutti   */
+		/* gli altri stili (minimal/gradient/dark/soft/glass) il markup    */
+		/* resta quello di sempre, questa funzione non interviene affatto. */
+		/* Sposta i nodi DOM esistenti (h4, .pcx-filter-options/.pcx-     */
+		/* dropdown, pulsante info) invece di ricrearli: gli <input>/      */
+		/* <select> restano gli stessi elementi a cui vengono agganciati   */
+		/* i listener più sotto in questa stessa funzione, solo spostati.  */
+		if ( root.classList.contains( 'pcx-toolbar-style-inline' ) && filtersPanel && ! filtersPanel.dataset.pcxInlineBuilt ) {
+			filtersPanel.dataset.pcxInlineBuilt = '1';
+
+			var closeAllInlineGroups = function () {
+				qsa( '.pcx-filter-group.pcx-inline-open', filtersPanel ).forEach( function ( g ) {
+					g.classList.remove( 'pcx-inline-open' );
+					var t = qs( '.pcx-inline-trigger', g );
+					if ( t ) t.setAttribute( 'aria-expanded', 'false' );
+				} );
+			};
+
+			qsa( ':scope > .pcx-filter-group', filtersPanel ).forEach( function ( group ) {
+				var h4 = qs( ':scope > h4', group );
+				if ( ! h4 ) return;
+
+				var infoBtn = qs( '.pcx-info-btn', h4 );
+				var labelText = '';
+				Array.prototype.forEach.call( h4.childNodes, function ( n ) { if ( n.nodeType === 3 ) labelText += n.textContent; } );
+				labelText = labelText.trim();
+
+				var trigger = document.createElement( 'button' );
+				trigger.type = 'button';
+				trigger.className = 'pcx-inline-trigger';
+				trigger.setAttribute( 'aria-expanded', 'false' );
+				var labelSpan = document.createElement( 'span' );
+				labelSpan.textContent = labelText;
+				trigger.appendChild( labelSpan );
+				var chevron = document.createElement( 'span' );
+				chevron.className = 'pcx-inline-chevron';
+				chevron.setAttribute( 'aria-hidden', 'true' );
+				trigger.appendChild( chevron );
+
+				var panel = document.createElement( 'div' );
+				panel.className = 'pcx-inline-panel';
+				qsa( ':scope > *', group ).forEach( function ( child ) {
+					if ( child !== h4 && child !== infoBtn ) panel.appendChild( child );
+				} );
+				h4.remove();
+
+				group.appendChild( trigger );
+				if ( infoBtn ) group.appendChild( infoBtn );
+				group.appendChild( panel );
+
+				trigger.addEventListener( 'click', function ( e ) {
+					e.stopPropagation();
+					var isOpen = group.classList.contains( 'pcx-inline-open' );
+					closeAllInlineGroups();
+					if ( ! isOpen ) {
+						group.classList.add( 'pcx-inline-open' );
+						trigger.setAttribute( 'aria-expanded', 'true' );
+					}
+				} );
+			} );
+
+			document.addEventListener( 'click', function ( e ) {
+				if ( ! filtersPanel.contains( e.target ) ) closeAllInlineGroups();
+			} );
+			document.addEventListener( 'keydown', function ( e ) {
+				if ( 'Escape' === e.key ) closeAllInlineGroups();
+			} );
+		}
+
 		function checkedValues( checks ) {
 			return checks.filter( function ( c ) { return c.checked; } ).map( function ( c ) { return c.value; } );
 		}

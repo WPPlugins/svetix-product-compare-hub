@@ -337,12 +337,14 @@ class SVPCX_Shortcodes {
 					<?php echo wp_kses( SVPCX_Render::icon( 'search' ), svpcx_allowed_html() ); ?>
 					<input type="search" id="pcx-search-input" placeholder="<?php echo esc_attr( $settings['search_placeholder'] ); ?>" aria-label="<?php esc_attr_e( 'Search products', 'svetix-product-compare-hub' ); ?>">
 				</div>
+				<?php if ( 'inline' !== $toolbar_style ) : ?>
 				<button type="button" class="pcx-filter-toggle" id="pcx-filter-toggle" aria-expanded="false" aria-controls="pcx-filters">
 					<?php echo wp_kses( SVPCX_Render::icon( 'filter' ), svpcx_allowed_html() ); ?>
 					<span class="pcx-filter-toggle-label"><?php esc_html_e( 'Filters', 'svetix-product-compare-hub' ); ?></span>
 					<span class="pcx-filter-toggle-count" id="pcx-filter-toggle-count" hidden>0</span>
 					<?php echo wp_kses( SVPCX_Render::icon( 'chevron', 'pcx-filter-toggle-chevron' ), svpcx_allowed_html() ); ?>
 				</button>
+				<?php endif; ?>
 			</div>
 			<div class="pcx-filters" id="pcx-filters">
 				<?php self::render_filter_groups( $options, $preset_brand, $preset_category ); ?>
